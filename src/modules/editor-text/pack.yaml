@@ -1,0 +1,240 @@
+# Cursor marked with "|", selection anchor with "~". Optional: clipboard, undo/redo (marked texts, most recent last).
+version: "0.2"
+items:
+  # Moving
+  - id: editor.end
+    usefulness: 95
+    tags: [line]
+    input: End
+    explain: Jump to line end
+    setup:
+      text: "This can cause tingling, burning, soreness, or rough |feeling on tongue and lips."
+  - id: editor.home
+    usefulness: 92
+    tags: [line]
+    input: Home
+    explain: Jump to line start
+    setup:
+      text: "Pineapple can cause mouth irritation due to |bromelain."
+  - id: editor.word-left
+    usefulness: 90
+    tags: [word-motion]
+    input: Ctrl+Left
+    explain: Back one word
+    setup:
+      text: "rough feeling on tongue |and lips."
+  - id: editor.word-right
+    usefulness: 90
+    tags: [word-motion]
+    input: Ctrl+Right
+    explain: Forward one word
+    setup:
+      text: "rough feeling |on tongue and lips."
+  - id: editor.line-up
+    usefulness: 85
+    tags: [line]
+    input: Up
+    explain: Up one line
+    setup:
+      text: "Bromelain breaks down proteins.\nAcidic juice adds to |the sting."
+  - id: editor.line-down
+    usefulness: 85
+    tags: [line]
+    input: Down
+    explain: Down one line
+    setup:
+      text: "Bromelain breaks |down proteins.\nAcidic juice adds to the sting."
+  - id: editor.doc-start
+    usefulness: 70
+    tags: [document]
+    input: Ctrl+Home
+    explain: Jump to document start
+    setup:
+      text: "First line.\nSecond line with the |cursor.\nThird line."
+  - id: editor.doc-end
+    usefulness: 70
+    tags: [document]
+    input: Ctrl+End
+    explain: Jump to document end
+    setup:
+      text: "First line.\nSecond |line.\nThird line."
+
+  # Selecting
+  - id: editor.select-all
+    usefulness: 95
+    tags: [selection]
+    input: Ctrl+A
+    explain: Select everything
+    setup:
+      text: "Pineapple can cause |mouth irritation.\nIt fades quickly."
+  - id: editor.select-to-end
+    usefulness: 85
+    tags: [selection, line]
+    input: Shift+End
+    explain: Select to line end
+    setup:
+      text: "Pineapple can cause |mouth irritation due to bromelain."
+  - id: editor.select-to-start
+    usefulness: 82
+    tags: [selection, line]
+    input: Shift+Home
+    explain: Select to line start
+    setup:
+      text: "Pineapple can cause mouth| irritation due to bromelain."
+  - id: editor.select-word-left
+    usefulness: 80
+    tags: [selection, word-motion]
+    input: Ctrl+Shift+Left
+    explain: Select previous word
+    setup:
+      text: "rough feeling on tongue| and lips."
+  - id: editor.select-word-right
+    usefulness: 80
+    tags: [selection, word-motion]
+    input: Ctrl+Shift+Right
+    explain: Select next word
+    setup:
+      text: "rough feeling on |tongue and lips."
+  - id: editor.select-to-doc-end
+    usefulness: 55
+    tags: [selection, document]
+    input: Ctrl+Shift+End
+    explain: Select to document end
+    setup:
+      text: "Keep this line.\nDrop |from here\nto the very end."
+  - id: editor.select-line
+    usefulness: 65
+    tags: [selection, line, vscode]
+    input: Ctrl+L
+    explain: Select whole line
+    setup:
+      text: "First line.\nSecond |line.\nThird line."
+
+  # Deleting
+  - id: editor.backspace
+    usefulness: 90
+    tags: [delete]
+    input: Backspace
+    explain: Delete previous character
+    setup:
+      text: "Pineapplee| can sting."
+  - id: editor.delete
+    usefulness: 85
+    tags: [delete]
+    input: Delete
+    explain: Delete next character
+    setup:
+      text: "Pineapple |ccan sting."
+  - id: editor.delete-word-left
+    usefulness: 80
+    tags: [delete, word-motion]
+    input: Ctrl+Backspace
+    explain: Delete previous word
+    setup:
+      text: "rough feeling on tongue tongue| and lips."
+  - id: editor.delete-word-right
+    usefulness: 70
+    tags: [delete, word-motion]
+    input: Ctrl+Delete
+    explain: Delete next word
+    setup:
+      text: "rough feeling |very on tongue and lips."
+  - id: editor.delete-to-line-start
+    usefulness: 60
+    tags: [delete, line, sequence]
+    input: Shift+Home Backspace
+    explain: Delete to line start
+    setup:
+      text: "Delete all of this |Keep this."
+
+  # Clipboard and history
+  - id: editor.copy
+    usefulness: 98
+    tags: [clipboard]
+    input: Ctrl+C
+    explain: Copy selection
+    setup:
+      text: "Pineapple contains ~bromelain|, an enzyme."
+  - id: editor.paste
+    usefulness: 98
+    tags: [clipboard]
+    input: Ctrl+V
+    explain: Paste
+    setup:
+      text: "Pineapple contains |, an enzyme."
+      clipboard: "bromelain"
+  - id: editor.cut
+    usefulness: 95
+    tags: [clipboard]
+    input: Ctrl+X
+    explain: Cut selection
+    setup:
+      text: "Pineapple can cause ~severe |mouth irritation."
+  - id: editor.cut-line
+    usefulness: 50
+    tags: [clipboard, line, vscode]
+    input: Ctrl+X
+    explain: Cut whole line
+    setup:
+      text: "Keep this line.\nCut |this line.\nKeep this too."
+  - id: editor.undo
+    usefulness: 95
+    tags: [history]
+    input: Ctrl+Z
+    explain: Undo last change
+    setup:
+      text: "The quick fox|"
+      undo: ["The quick brown fox|"]
+  - id: editor.redo
+    usefulness: 75
+    tags: [history]
+    input: Ctrl+Y
+    accept: [Ctrl+Shift+Z]
+    explain: Redo
+    setup:
+      text: "The quick brown fox|"
+      redo: ["The quick brown fox jumps|"]
+
+  # Lines (VS Code)
+  - id: editor.move-line-up
+    usefulness: 60
+    tags: [line, vscode]
+    input: Alt+Up
+    explain: Move line up
+    setup:
+      text: "2. Peel it.\n1. Buy a |pineapple.\n3. Eat it."
+  - id: editor.move-line-down
+    usefulness: 60
+    tags: [line, vscode]
+    input: Alt+Down
+    explain: Move line down
+    setup:
+      text: "1. Buy a pineapple.\n3. Eat |it.\n2. Peel it."
+  - id: editor.copy-line-down
+    usefulness: 55
+    tags: [line, vscode]
+    input: Shift+Alt+Down
+    explain: Duplicate line below
+    setup:
+      text: "item: |pineapple\ntotal: 1"
+  - id: editor.delete-line
+    usefulness: 60
+    tags: [line, delete, vscode]
+    input: Ctrl+Shift+K
+    explain: Delete whole line
+    setup:
+      text: "Keep this line.\nRemove |this line.\nKeep this too."
+  - id: editor.insert-line-below
+    usefulness: 55
+    tags: [line, vscode]
+    input: Ctrl+Enter
+    explain: New line below
+    setup:
+      text: "First |line.\nThird line."
+  - id: editor.insert-line-above
+    usefulness: 45
+    tags: [line, vscode]
+    input: Ctrl+Shift+Enter
+    explain: New line above
+    setup:
+      text: "Second line|.\nThird line."

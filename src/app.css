@@ -1,0 +1,117 @@
+:root {
+  --bg: #111317;
+  --fg: #e6e6e6;
+  --muted: #6b7280;
+  --accent: #7dd3fc;
+  --ok: #4ade80;
+  --wrong: #f87171;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+
+.stage {
+  padding: 2rem;
+  border: 1px solid #2a2e36;
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+
+.stage.ok {
+  border-color: var(--ok);
+}
+
+.stage.wrong {
+  border-color: var(--wrong);
+}
+
+.stage.paused {
+  opacity: 0.4;
+}
+
+.explain {
+  text-align: center;
+  margin: 0;
+}
+
+.tier {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-left: 0.4rem;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+nav,
+.controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stage.you {
+  border-style: dashed;
+}
+
+.replay {
+  margin-top: 0.75rem;
+}
+
+.feedback {
+  text-align: center;
+  min-height: 1.4em;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+# input = the taught LaTeX source. Matching is normalised: whitespace and braces around one token are ignored.
+version: "0.1"
+items:
+  # Structures
+  - { id: latex.frac, usefulness: 98, tags: [structure], input: '\frac{a}{b}', explain: Fraction }
+  - { id: latex.sup, usefulness: 98, tags: [script], input: 'x^{2}', explain: Superscript }
+  - { id: latex.sub, usefulness: 97, tags: [script], input: 'x_{i}', explain: Subscript }
+  - { id: latex.sqrt, usefulness: 92, tags: [structure], input: '\sqrt{x}', explain: Square root }
+  - { id: latex.nth-root, usefulness: 70, tags: [structure], input: '\sqrt[n]{x}', explain: nth root }
+  - { id: latex.sum, usefulness: 90, tags: [operator], input: '\sum_{i=1}^{n}', explain: Summation }
+  - { id: latex.int, usefulness: 88, tags: [operator], input: '\int_{a}^{b} f(x)\,dx', explain: Definite integral }
+  - { id: latex.prod, usefulness: 65, tags: [operator], input: '\prod_{i=1}^{n}', explain: Product }
+  - { id: latex.lim, usefulness: 80, tags: [operator], input: '\lim_{x \to 0}', explain: Limit }
+  - { id: latex.partial, usefulness: 75, tags: [structure], input: '\frac{\partial f}{\partial x}', explain: Partial derivative }
+  - { id: latex.binom, usefulness: 55, tags: [structure], input: '\binom{n}{k}', explain: Binomial coefficient }
+  - { id: latex.left-right, usefulness: 65, tags: [structure], input: '\left( \frac{a}{b} \right)', explain: Auto-sized brackets }
+  - { id: latex.composite, usefulness: 50, tags: [composite], input: '\frac{x^2+1}{\sqrt{x+3}}', explain: Fraction over a root }
+
+  # Symbols
+  - { id: latex.alpha, usefulness: 88, tags: [greek], input: '\alpha', explain: Alpha }
+  - { id: latex.beta, usefulness: 85, tags: [greek], input: '\beta', explain: Beta }
+  - { id: latex.theta, usefulness: 82, tags: [greek], input: '\theta', explain: Theta }
+  - { id: latex.lambda, usefulness: 80, tags: [greek], input: '\lambda', explain: Lambda }
+  - { id: latex.pi, usefulness: 85, tags: [greek], input: '\pi', explain: Pi }
+  - { id: latex.epsilon, usefulness: 80, tags: [greek], input: '\epsilon', explain: Epsilon }
+  - { id: latex.infty, usefulness: 85, tags: [symbol], input: '\infty', explain: Infinity }
+  - { id: latex.mathbb, usefulness: 72, tags: [symbol], input: '\mathbb{R}', explain: Blackboard bold R }
+
+  # Relations and operators
+  - { id: latex.leq, usefulness: 85, tags: [relation], input: 'x \leq y', explain: Less or equal }
+  - { id: latex.neq, usefulness: 85, tags: [relation], input: 'x \neq y', explain: Not equal }
+  - { id: latex.approx, usefulness: 75, tags: [relation], input: 'x \approx y', explain: Approximately equal }
+  - { id: latex.in, usefulness: 80, tags: [relation, sets], input: 'x \in A', explain: Element of }
+  - { id: latex.subseteq, usefulness: 65, tags: [relation, sets], input: 'A \subseteq B', explain: Subset or equal }
+  - { id: latex.to, usefulness: 78, tags: [arrow], input: 'f: A \to B', explain: Function arrow }
+  - { id: latex.cdot, usefulness: 78, tags: [operator], input: 'a \cdot b', explain: Centered dot }
+  - { id: latex.times, usefulness: 75, tags: [operator], input: 'a \times b', explain: Times sign }
+  - { id: latex.forall, usefulness: 62, tags: [logic], input: '\forall x \exists y', explain: For all, exists }
+
+  # Accents
+  - { id: latex.vec, usefulness: 60, tags: [accent], input: '\vec{v}', explain: Vector arrow }
+  - { id: latex.hat, usefulness: 58, tags: [accent], input: '\hat{x}', explain: Hat accent }
+  - { id: latex.bar, usefulness: 58, tags: [accent], input: '\bar{x}', explain: Bar accent }
+
+  # Rare (low usefulness on purpose)
+  - { id: latex.substack, usefulness: 15, tags: [operator, rare], input: '\sum_{\substack{i<n \\ j<m}}', explain: Stacked limits }
+  - { id: latex.xleftrightarrow, usefulness: 10, tags: [arrow, rare], input: '\xleftrightarrow{f}', explain: Annotated two-way arrow }
