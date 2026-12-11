@@ -30,7 +30,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let settings = $state(loadSettings());
-  let skill = $state.raw<Skill<S>>(SKILLS.find((s) => s.module.id === settings.module) ?? SKILLS[0]);
+  let skill = $state.raw<Skill<S>>(SKILLS.find((s) => s.id === settings.module) ?? SKILLS[0]);
   let ready = $state(false);
 
   // Session
@@ -55,6 +55,8 @@
   let userState = $state.raw<S | null>(null);
   let answerShown = $state(true);
   let paused = $state(false);
+  /** Focused hidden textarea: dead keys and input methods (IME) only compose text inside an editable element. */
+  let sink: HTMLTextAreaElement;
   let feedback = $state<{ kind: 'ok' | 'wrong'; message: string } | null>(null);
 
   const frames = $derived(item ? demoFrames(item) : []);
@@ -86,7 +88,7 @@
     ready = false;
     item = null;
     clearTimeout(revealTimer);
-    history = buildHistory(await moduleAttempts(skill.module.id));
+    history = buildHistory(await moduleAttempts(skill.id));
     sessionId = crypto.randomUUID();
     seed = Math.floor(Math.random() * 2 ** 32);
     rand = mulberry32(seed);
@@ -109,7 +111,7 @@
     judge =
       next.answer.kind === 'keys'
         ? new KeysJudge(next.answer.input, next.answer.accept)
-        : new TextJudge(next.answer.text, skill.module.matches!);
+        : new TextJudge(next.answer.text, skill.module.matches!, skill.module.isError);
     tShow = Date.now();
     tFirstKey = null;
     frameIndex = 0;
@@ -117,7 +119,8 @@
     feedback = null;
 
     clearTimeout(revealTimer);
-    const level = revealLevel(history.get(next.id));
+    // Typing shows the expected text in the view itself, so there is nothing to reveal.
+    const level = skill.module.answerInView ? 'visible' : revealLevel(history.get(next.id));
     answerShown = level === 'visible';
     everShown = answerShown;
     if (level === 'delayed') revealTimer = setTimeout(() => reveal(true), REVEAL_DELAY_MS);
@@ -129,6 +132,7 @@
   }
 
   onMount(() => {
+    sink.focus();
     requestPersistentStorage();
     void startSession();
   });
@@ -155,7 +159,7 @@
 
   function switchSkill(next: Skill<S>) {
     skill = next;
-    update({ module: next.module.id });
+    update({ module: next.id });
     void startSession();
   }
 
@@ -173,7 +177,7 @@
     feedback = { kind: 'ok', message: j.preferred ? '✓ Correct' : `✓ Accepted — preferred: ${preferredLabel}` };
     const attempt: Attempt = {
       itemId: it.id,
-      module: skill.module.id,
+      module: skill.id,
       sessionId,
       seed,
       packVersion: skill.pack.version,
@@ -213,7 +217,7 @@
   async function importData(file: File) {
     const added = await importAttempts(await file.text());
     alert(`Imported ${added} attempts.`);
-    history = buildHistory(await moduleAttempts(skill.module.id));
+    history = buildHistory(await moduleAttempts(skill.id));
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -227,14 +231,31 @@
       }
       return;
     }
+    // Let dead keys and IME composition reach the sink; the composed text arrives via compositionend.
+    if (textModule && (e.isComposing || e.key === 'Dead' || e.keyCode === 229)) return;
     e.preventDefault();
     if (id === PAUSE_CHORD) return togglePause();
-    if (!ready || paused || feedback || !item || !judge) return;
     if (id === 'Tab') return reveal(!answerShown);
 
     const input: KeyInput = { chord, text: textModule ? textFromEvent(e) : null };
     if (textModule && input.text === null && id !== 'Backspace') return;
+    handleInput(input);
+  }
 
+  function onCompositionEnd(e: CompositionEvent) {
+    sink.value = '';
+    if (textModule) for (const ch of e.data) handleInput(inputFromText(ch));
+  }
+
+  /** Text inserted without composition (some input methods, on-screen keyboards); normal keys never get here. */
+  function onSinkInput(e: Event) {
+    if (!(e instanceof InputEvent) || e.isComposing || e.inputType !== 'insertText') return;
+    sink.value = '';
+    if (textModule && e.data) for (const ch of e.data) handleInput(inputFromText(ch));
+  }
+
+  function handleInput(input: KeyInput) {
+    if (!ready || paused || feedback || finished || !item || !judge) return;
     const now = Date.now();
     tFirstKey ??= now;
     const before = userState ?? item.setup;
@@ -247,7 +268,10 @@
       void finish(now);
     } else if (result === 'wrong') {
       const noEffect = JSON.stringify(after) === JSON.stringify(before);
-      feedback = { kind: 'wrong', message: `✗ You pressed ${chordLabels(chord).join('+')}${noEffect ? ' — no effect' : ''}` };
+      feedback = {
+        kind: 'wrong',
+        message: `✗ You pressed ${chordLabels(input.chord).join('+')}${noEffect ? ' — no effect' : ''}`,
+      };
       setTimeout(() => {
         userState = null;
         feedback = null;
@@ -255,24 +279,40 @@
     }
   }
 
+  /** Buttons must not keep focus: Space/Enter would click them, and the sink needs focus for dead keys. */
   function blurAfterClick(e: MouseEvent) {
     (e.currentTarget as HTMLElement).blur();
+    sink.focus();
   }
 </script>
 
-<svelte:window onkeydown={onKeydown} onblur={() => !finished && (paused = true)} />
+<svelte:window
+  onkeydown={onKeydown}
+  onblur={() => !finished && (paused = true)}
+  onfocus={() => sink.focus()}
+  onpointerup={() => sink.focus()}
+/>
+
+<textarea
+  bind:this={sink}
+  class="ime-sink"
+  aria-hidden="true"
+  tabindex="-1"
+  oncompositionend={onCompositionEnd}
+  oninput={onSinkInput}
+></textarea>
 
 <main>
   <header>
     <span class="brand">KeyKata</span>
     <nav>
-      {#each SKILLS as s (s.module.id)}
+      {#each SKILLS as s (s.id)}
         <button
           class:active={s === skill}
           onclick={(e) => {
             blurAfterClick(e);
             if (s !== skill) switchSkill(s);
-          }}>{s.module.title}</button
+          }}>{s.title}</button
         >
       {/each}
     </nav>
@@ -321,14 +361,16 @@
 
     <p class="explain">{item.explain} <span class="tier">{tier(item.usefulness)}</span></p>
     <p class="feedback" role="status">{feedback?.message ?? ''}</p>
-    <Keycaps answer={item.answer} progress={frame.progress} shown={answerShown} />
+    {#if !skill.module.answerInView}
+      <Keycaps answer={item.answer} progress={frame.progress} shown={answerShown} />
+    {/if}
 
     <footer>
       {#if paused}
         Paused · Ctrl+Alt+P to resume
       {:else}
-        {attempts.length + 1}{settings.sessionLength ? ` / ${settings.sessionLength}` : ''} · Tab toggles the answer ·
-        Ctrl+Alt+P pauses
+        {attempts.length + 1}{settings.sessionLength ? ` / ${settings.sessionLength}` : ''} ·
+        {skill.module.answerInView ? '' : 'Tab toggles the answer · '}Ctrl+Alt+P pauses
       {/if}
     </footer>
   {/if}

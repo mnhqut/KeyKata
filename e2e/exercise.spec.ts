@@ -31,6 +31,7 @@ test('latex: typing the source completes the exercise', async ({ page }) => {
   await page.getByRole('button', { name: 'LaTeX' }).click();
   for (let i = 1; i <= 2; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
     await page.keyboard.type(await page.locator('.answer .source').innerText());
     await expect(feedback(page)).toHaveText('✓ Correct');
   }
@@ -55,4 +56,38 @@ test('pause chord and session summary', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Session done' })).toBeVisible();
   await page.keyboard.press('Enter');
   await expect(page.locator('footer')).toContainText('1 / 10');
+});
+
+test('typing EN: a wrong character blocks until fixed', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Typing EN' }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
+    const target = await page.locator('.stage.you .words').innerText();
+    await page.keyboard.type('#');
+    await expect(page.locator('.stage.you .typo')).toHaveText('✗ typed #');
+    await page.keyboard.type(target);
+    await expect(feedback(page)).toHaveText('✓ Correct');
+  }
+});
+
+test('typing FR: composed characters (dead keys, input methods) are accepted', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Typing FR' }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
+    const target = await page.locator('.stage.you .words').innerText();
+    // A dead-key sequence such as ^ then e ends in one compositionend carrying "ê".
+    await page.locator('.ime-sink').evaluate((sink, text) => {
+      for (const ch of text) sink.dispatchEvent(new CompositionEvent('compositionend', { data: ch, bubbles: true }));
+    }, target);
+    await expect(feedback(page)).toHaveText('✓ Correct');
+  }
+  await expect(page.locator('footer')).toContainText('4 / 20');
+  await expect(feedback(page)).toHaveText('');
+  // Accented text inserted without composition (Playwright sends non-US characters this way).
+  await page.keyboard.type(await page.locator('.stage.you .words').innerText());
+  await expect(feedback(page)).toHaveText('✓ Correct');
 });

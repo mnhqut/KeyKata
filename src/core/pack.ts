@@ -27,6 +27,10 @@ export function hashText(text: string): string {
   return (h >>> 0).toString(16).padStart(8, '0');
 }
 
+function prepare<S>(module: SkillModule<S>, setup: S, answer: Answer): S {
+  return module.prepare ? module.prepare(setup, answer) : setup;
+}
+
 export function loadPack<S>(module: SkillModule<S>, yamlText: string): Pack<S> {
   const raw = PackSchema.parse(parse(yamlText));
   const ids = new Set<string>();
@@ -46,7 +50,7 @@ export function loadPack<S>(module: SkillModule<S>, yamlText: string): Pack<S> {
         usefulness: item.usefulness,
         explain: item.explain,
         answer,
-        setup: module.setupSchema.parse(item.setup),
+        setup: prepare(module, module.setupSchema.parse(item.setup), answer),
       };
     }),
   };

@@ -25,8 +25,14 @@ export interface SkillModule<S> {
   setupSchema: z.ZodType<S, unknown>;
   /** Pure: the same function drives the demo replay and the user's input. */
   apply(state: S, input: KeyInput): S;
+  /** Builds the starting state from the pack's setup and the answer, for modules whose state needs the target. */
+  prepare?(setup: S, answer: Answer): S;
   /** Text modules: is the typed state an accepted answer for `target`? */
   matches?(state: S, target: string): boolean;
+  /** Text modules: does this input count as an error? Default: Backspace (a correction). */
+  isError?(input: KeyInput, after: S): boolean;
+  /** The view itself shows the expected input (typing), so there is no separate answer reference to reveal. */
+  answerInView?: boolean;
   /** Milliseconds per demo step at 1× speed. */
   demoStepMs: number;
   View: Component<{ state: S; demo: boolean }>;

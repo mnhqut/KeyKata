@@ -1,0 +1,40 @@
+# input = exact text to type. Usefulness ≈ word frequency rank in everyday English.
+version: "0.1"
+items:
+  # Top words
+  - { id: typing.en.the, usefulness: 100, tags: [word, top], input: 'the', explain: Most common word }
+  - { id: typing.en.and, usefulness: 99, tags: [word, top], input: 'and', explain: Top-10 word }
+  - { id: typing.en.that, usefulness: 97, tags: [word, top], input: 'that', explain: Top-10 word }
+  - { id: typing.en.have, usefulness: 96, tags: [word, top], input: 'have', explain: Top-10 word }
+  - { id: typing.en.with, usefulness: 95, tags: [word, top], input: 'with', explain: Top-20 word }
+  - { id: typing.en.this, usefulness: 95, tags: [word, top], input: 'this', explain: Top-20 word }
+  - { id: typing.en.from, usefulness: 93, tags: [word, top], input: 'from', explain: Top-50 word }
+  - { id: typing.en.they, usefulness: 93, tags: [word, top], input: 'they', explain: Top-50 word }
+  - { id: typing.en.would, usefulness: 90, tags: [word], input: 'would', explain: Top-50 word }
+  - { id: typing.en.there, usefulness: 90, tags: [word], input: 'there', explain: Top-50 word }
+  - { id: typing.en.their, usefulness: 88, tags: [word], input: 'their', explain: Often mistyped as "thier" }
+  - { id: typing.en.which, usefulness: 88, tags: [word], input: 'which', explain: Top-100 word }
+  - { id: typing.en.about, usefulness: 87, tags: [word], input: 'about', explain: Top-100 word }
+  - { id: typing.en.people, usefulness: 85, tags: [word], input: 'people', explain: Top-100 word }
+  - { id: typing.en.because, usefulness: 85, tags: [word], input: 'because', explain: Top-100 word }
+  - { id: typing.en.through, usefulness: 78, tags: [word], input: 'through', explain: Silent letters }
+  - { id: typing.en.should, usefulness: 80, tags: [word], input: 'should', explain: Top-200 word }
+  - { id: typing.en.important, usefulness: 72, tags: [word], input: 'important', explain: Long common word }
+
+  # Tricky letter patterns
+  - { id: typing.en.necessary, usefulness: 55, tags: [word, spelling], input: 'necessary', explain: One c, double s }
+  - { id: typing.en.different, usefulness: 75, tags: [word, double], input: 'different', explain: Double f }
+  - { id: typing.en.minimum, usefulness: 45, tags: [word, alternating], input: 'minimum', explain: Alternating m, i, n }
+  - { id: typing.en.address, usefulness: 60, tags: [word, double], input: 'address', explain: Double d, double s }
+  - { id: typing.en.keyboard, usefulness: 50, tags: [word], input: 'keyboard', explain: Fitting, isn't it }
+
+  # Phrases, capitals and punctuation
+  - { id: typing.en.of-the, usefulness: 92, tags: [phrase], input: 'of the', explain: Most common word pair }
+  - { id: typing.en.i-think, usefulness: 80, tags: [phrase, capital], input: 'I think that', explain: Capital I }
+  - { id: typing.en.dont, usefulness: 85, tags: [word, apostrophe], input: "don't", explain: Apostrophe }
+  - { id: typing.en.its, usefulness: 82, tags: [word, apostrophe], input: "it's", explain: It is }
+  - { id: typing.en.for-example, usefulness: 70, tags: [phrase, punctuation], input: 'for example,', explain: Comma after phrase }
+  - { id: typing.en.question, usefulness: 65, tags: [phrase, capital, punctuation], input: 'What do you mean?', explain: Question with capital }
+  - { id: typing.en.email, usefulness: 55, tags: [symbol], input: 'name@example.com', explain: Email address }
+  - { id: typing.en.parentheses, usefulness: 50, tags: [symbol], input: 'see (page 3)', explain: Parentheses and digit }
+  - { id: typing.en.quote, usefulness: 45, tags: [symbol], input: 'she said "yes"', explain: Double quotes }

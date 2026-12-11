@@ -38,7 +38,9 @@ export class KeysJudge<S> implements Judge<S> {
   }
 }
 
-/** Text: free typing until the module accepts the state; every Backspace counts as an error. */
+const isBackspace = (input: KeyInput) => input.text === null && input.chord.code === 'Backspace';
+
+/** Text: free typing until the module accepts the state; errors as the module defines them (default: Backspace). */
 export class TextJudge<S> implements Judge<S> {
   errors = 0;
   preferred = true;
@@ -47,11 +49,12 @@ export class TextJudge<S> implements Judge<S> {
   constructor(
     private target: string,
     private matches: (state: S, target: string) => boolean,
+    private isError: (input: KeyInput, after: S) => boolean = isBackspace,
   ) {}
 
   press(input: KeyInput, after: S, t: number): PressResult {
     this.keystrokes.push({ key: input.text ?? chordId(input.chord), t });
-    if (input.text === null && input.chord.code === 'Backspace') this.errors++;
+    if (this.isError(input, after)) this.errors++;
     return this.matches(after, this.target) ? 'done' : 'progress';
   }
 }

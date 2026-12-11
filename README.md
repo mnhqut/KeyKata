@@ -1,6 +1,6 @@
 # KeyKata
 
-A visual, keyboard-only trainer for keyboard skills: editor shortcuts, LaTeX, typing and more. Each exercise loops a demo of the expected input, replayed through a real simulator, and the user reproduces it. The full product spec and all design decisions are in [devDoc/ideas.md](devDoc/ideas.md) (§11).
+A visual, keyboard-only trainer for keyboard skills: editor shortcuts, LaTeX, typing and more. Each exercise loops a demo of the expected input, replayed through a real simulator, and the user reproduces it.
 
 ## Run
 
@@ -31,11 +31,11 @@ src/
 ├── modules/
 │   ├── index.ts           module and pack registry
 │   ├── editor-text/       cursor, selection, deletion, clipboard, undo/redo, VS Code line commands (32 items)
-│   └── latex/             KaTeX partial rendering, normalised matching (35 items)
+│   ├── latex/             KaTeX partial rendering, normalised matching (35 items)
+│   └── typing/            words and phrases, errors block until fixed; English and French packs (32 + 34 items)
 ├── ui/                    Keycaps (answer reference), Summary (end of session)
 └── App.svelte             session and exercise loop: demo replay, reveal, input, feedback, attempt saving
 e2e/                       Playwright tests driving the app with real key presses
-devDoc/                    product spec and design decisions
 ```
 
 ## Adding a skill module
@@ -46,9 +46,12 @@ A module implements `SkillModule<S>` from `src/core/types.ts`:
 - `setupSchema`: a Zod schema for the item's starting state.
 - `apply(state, input)`: a pure function. The same function drives the looping demo and the user's input, so the demo always shows real behaviour.
 - `View`: a Svelte component that renders a state; `demo` tells it whether it is drawing the demo or the user's attempt.
+- Optional for text modules: `prepare` (build the starting state from the answer), `isError` (default: Backspace counts as an error), `answerInView` (the view already shows the expected text, so there is no answer reference).
 
-Content goes in a YAML pack, registered in `src/modules/index.ts`.
+Content goes in a YAML pack. A skill in `src/modules/index.ts` pairs a module with one pack, so one module can back several skills (Typing EN and Typing FR).
+
+Text modules receive characters from key presses and, for dead keys and input methods, from a hidden focused textarea (`compositionend`).
 
 ## Not built yet
 
-Typing module, statistics screen (uPlot), modes other than learning (review, blind, daily seed), Leitner weighting, usefulness slider and per-user overrides, mastery levels and streaks, command palette, Mac key variants, and the Tauri desktop wrapper. See §11 and §12 of [devDoc/ideas.md](devDoc/ideas.md).
+Vietnamese typing and the Telex trainer, statistics screen (uPlot), modes other than learning (review, blind, daily seed), Leitner weighting, usefulness slider and per-user overrides, mastery levels and streaks, command palette, Mac key variants, and the Tauri desktop wrapper.

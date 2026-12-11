@@ -1,0 +1,48 @@
+# input = exact text to type, diacritics included. Usefulness ≈ frequency in everyday French.
+version: "0.1"
+items:
+  # Top words
+  - { id: typing.fr.de, usefulness: 100, tags: [word, top], input: 'de', explain: of / from }
+  - { id: typing.fr.est, usefulness: 98, tags: [word, top], input: 'est', explain: is }
+  - { id: typing.fr.pas, usefulness: 97, tags: [word, top], input: 'pas', explain: not }
+  - { id: typing.fr.pour, usefulness: 95, tags: [word, top], input: 'pour', explain: for }
+  - { id: typing.fr.avec, usefulness: 93, tags: [word, top], input: 'avec', explain: with }
+  - { id: typing.fr.mais, usefulness: 92, tags: [word, top], input: 'mais', explain: but }
+  - { id: typing.fr.aussi, usefulness: 85, tags: [word], input: 'aussi', explain: also }
+  - { id: typing.fr.toujours, usefulness: 80, tags: [word], input: 'toujours', explain: always }
+
+  # é and è
+  - { id: typing.fr.ete, usefulness: 92, tags: [word, accent-aigu], input: 'été', explain: summer / been }
+  - { id: typing.fr.deja, usefulness: 85, tags: [word, accent-aigu, accent-grave], input: 'déjà', explain: already }
+  - { id: typing.fr.tres, usefulness: 90, tags: [word, accent-grave], input: 'très', explain: very }
+  - { id: typing.fr.apres, usefulness: 88, tags: [word, accent-grave], input: 'après', explain: after }
+  - { id: typing.fr.premiere, usefulness: 75, tags: [word, accent-grave], input: 'première', explain: first (feminine) }
+  - { id: typing.fr.eleve, usefulness: 65, tags: [word, accent-aigu, accent-grave], input: 'élève', explain: pupil }
+  - { id: typing.fr.reseau, usefulness: 60, tags: [word, accent-aigu], input: 'réseau', explain: network }
+
+  # à, ù, ç
+  - { id: typing.fr.a, usefulness: 99, tags: [word, accent-grave, top], input: 'à', explain: to / at }
+  - { id: typing.fr.ou, usefulness: 90, tags: [word, accent-grave], input: 'où', explain: where }
+  - { id: typing.fr.voila, usefulness: 70, tags: [word, accent-grave], input: 'voilà', explain: there it is }
+  - { id: typing.fr.ca, usefulness: 92, tags: [word, cedilla], input: 'ça', explain: that }
+  - { id: typing.fr.francais, usefulness: 80, tags: [word, cedilla], input: 'français', explain: French }
+  - { id: typing.fr.garcon, usefulness: 60, tags: [word, cedilla], input: 'garçon', explain: boy }
+
+  # Circumflex (dead key on many layouts)
+  - { id: typing.fr.etre, usefulness: 95, tags: [word, circumflex, accent-aigu], input: 'être', explain: to be }
+  - { id: typing.fr.meme, usefulness: 88, tags: [word, circumflex], input: 'même', explain: same / even }
+  - { id: typing.fr.bientot, usefulness: 70, tags: [word, circumflex], input: 'bientôt', explain: soon }
+  - { id: typing.fr.fenetre, usefulness: 60, tags: [word, circumflex], input: 'fenêtre', explain: window }
+  - { id: typing.fr.hopital, usefulness: 55, tags: [word, circumflex], input: 'hôpital', explain: hospital }
+  - { id: typing.fr.ile, usefulness: 50, tags: [word, circumflex], input: 'île', explain: island }
+
+  # Diaeresis and ligature (rare)
+  - { id: typing.fr.noel, usefulness: 40, tags: [word, diaeresis], input: 'Noël', explain: Christmas }
+  - { id: typing.fr.naive, usefulness: 30, tags: [word, diaeresis], input: 'naïve', explain: naive (feminine) }
+  - { id: typing.fr.coeur, usefulness: 25, tags: [word, ligature, rare], input: 'cœur', explain: heart }
+
+  # Phrases, elision
+  - { id: typing.fr.cest, usefulness: 96, tags: [phrase, apostrophe], input: "c'est", explain: it is }
+  - { id: typing.fr.il-y-a, usefulness: 90, tags: [phrase], input: 'il y a', explain: there is }
+  - { id: typing.fr.lete, usefulness: 60, tags: [phrase, apostrophe, accent-aigu], input: "l'été dernier", explain: last summer }
+  - { id: typing.fr.question, usefulness: 70, tags: [phrase, capital, punctuation], input: 'Ça va ?', explain: How are you? }
