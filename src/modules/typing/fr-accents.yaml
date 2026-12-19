@@ -1,0 +1,229 @@
+# Generated from wordfreq (CC BY-SA 4.0) with glosses from Wiktionary via kaikki.org (CC BY-SA).
+# Words grouped by their rarest accented character, the same number per group; usefulness is the rank inside
+# the group, so every character gets the same share of practice. Real frequency only orders a group.
+version: "2"
+items:
+  - { id: 'typing.fr-acc.était', usefulness: 100, tags: [acute, é], input: 'était', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.été', usefulness: 95, tags: [acute, é], input: 'été', explain: 'être (to be); summer' }
+  - { id: 'typing.fr-acc.année', usefulness: 90, tags: [acute, é], input: 'année', explain: 'year' }
+  - { id: 'typing.fr-acc.années', usefulness: 85, tags: [acute, é], input: 'années', explain: 'année (year)' }
+  - { id: 'typing.fr-acc.état', usefulness: 80, tags: [acute, é], input: 'état', explain: 'state, condition' }
+  - { id: 'typing.fr-acc.également', usefulness: 75, tags: [acute, é], input: 'également', explain: 'equally' }
+  - { id: 'typing.fr-acc.étaient', usefulness: 70, tags: [acute, é], input: 'étaient', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.société', usefulness: 65, tags: [acute, é], input: 'société', explain: 'society' }
+  - { id: 'typing.fr-acc.général', usefulness: 60, tags: [acute, é], input: 'général', explain: 'general; general, usual' }
+  - { id: 'typing.fr-acc.équipe', usefulness: 55, tags: [acute, é], input: 'équipe', explain: 'team' }
+  - { id: 'typing.fr-acc.passé', usefulness: 50, tags: [acute, é], input: 'passé', explain: 'passer (to pass; to go past); past' }
+  - { id: 'typing.fr-acc.président', usefulness: 45, tags: [acute, é], input: 'président', explain: 'présider (to preside; to chair; to head); president' }
+  - { id: 'typing.fr-acc.début', usefulness: 40, tags: [acute, é], input: 'début', explain: 'start, beginning' }
+  - { id: 'typing.fr-acc.idée', usefulness: 35, tags: [acute, é], input: 'idée', explain: 'idea' }
+  - { id: 'typing.fr-acc.étais', usefulness: 30, tags: [acute, é], input: 'étais', explain: 'être (to be); étai (a stay)' }
+  - { id: 'typing.fr-acc.après', usefulness: 100, tags: [grave, è], input: 'après', explain: 'after, later than in time; afterwards' }
+  - { id: 'typing.fr-acc.très', usefulness: 95, tags: [grave, è], input: 'très', explain: 'very' }
+  - { id: 'typing.fr-acc.première', usefulness: 90, tags: [grave, è], input: 'première', explain: 'premiere, première; premier (first)' }
+  - { id: 'typing.fr-acc.mère', usefulness: 85, tags: [grave, è], input: 'mère', explain: 'mother' }
+  - { id: 'typing.fr-acc.près', usefulness: 80, tags: [grave, è], input: 'près', explain: 'attached to, connects a person or an…; near' }
+  - { id: 'typing.fr-acc.père', usefulness: 75, tags: [grave, è], input: 'père', explain: 'father' }
+  - { id: 'typing.fr-acc.dès', usefulness: 70, tags: [grave, è], input: 'dès', explain: 'Audio' }
+  - { id: 'typing.fr-acc.problème', usefulness: 65, tags: [grave, è], input: 'problème', explain: 'problem' }
+  - { id: 'typing.fr-acc.système', usefulness: 60, tags: [grave, è], input: 'système', explain: 'system' }
+  - { id: 'typing.fr-acc.dernière', usefulness: 55, tags: [grave, è], input: 'dernière', explain: 'dernier (last)' }
+  - { id: 'typing.fr-acc.manière', usefulness: 50, tags: [grave, è], input: 'manière', explain: 'manner, way' }
+  - { id: 'typing.fr-acc.deuxième', usefulness: 45, tags: [grave, è], input: 'deuxième', explain: 'second' }
+  - { id: 'typing.fr-acc.siècle', usefulness: 40, tags: [grave, è], input: 'siècle', explain: 'century' }
+  - { id: 'typing.fr-acc.frère', usefulness: 35, tags: [grave, è], input: 'frère', explain: 'brother' }
+  - { id: 'typing.fr-acc.derrière', usefulness: 30, tags: [grave, è], input: 'derrière', explain: 'behind; rear of an object' }
+  - { id: 'typing.fr-acc.à', usefulness: 100, tags: [grave, à], input: 'à', explain: 'to' }
+  - { id: 'typing.fr-acc.là', usefulness: 95, tags: [grave, à], input: 'là', explain: 'there' }
+  - { id: 'typing.fr-acc.déjà', usefulness: 90, tags: [acute, grave, à], input: 'déjà', explain: 'already, before' }
+  - { id: 'typing.fr-acc.jusqu''à', usefulness: 85, tags: [grave, à], input: 'jusqu''à', explain: 'until' }
+  - { id: 'typing.fr-acc.voilà', usefulness: 80, tags: [grave, à], input: 'voilà', explain: 'it has been, ago; there' }
+  - { id: 'typing.fr-acc.delà', usefulness: 75, tags: [grave, à], input: 'delà', explain: 'beyond' }
+  - { id: 'typing.fr-acc.çà', usefulness: 70, tags: [cedilla, grave, à], input: 'çà', explain: 'so, well, then; hither' }
+  - { id: 'typing.fr-acc.deçà', usefulness: 65, tags: [cedilla, grave, à], input: 'deçà', explain: 'over here, on this side' }
+  - { id: 'typing.fr-acc.celà', usefulness: 60, tags: [grave, à], input: 'celà', explain: 'alternative form of cela' }
+  - { id: 'typing.fr-acc.revoilà', usefulness: 55, tags: [grave, à], input: 'revoilà', explain: 'here' }
+  - { id: 'typing.fr-acc.holà', usefulness: 50, tags: [grave, à], input: 'holà', explain: 'hey, oi' }
+  - { id: 'typing.fr-acc.màj', usefulness: 45, tags: [grave, à], input: 'màj', explain: 'initialism of mise à jour' }
+  - { id: 'typing.fr-acc.jà', usefulness: 40, tags: [grave, à], input: 'jà', explain: 'already' }
+  - { id: 'typing.fr-acc.où', usefulness: 100, tags: [grave, ù], input: 'où', explain: 'where' }
+  - { id: 'typing.fr-acc.jusqu''où', usefulness: 95, tags: [grave, ù], input: 'jusqu''où', explain: 'how far' }
+  - { id: 'typing.fr-acc.grâce', usefulness: 100, tags: [circumflex, â], input: 'grâce', explain: 'grace, charm' }
+  - { id: 'typing.fr-acc.âge', usefulness: 95, tags: [circumflex, â], input: 'âge', explain: 'age' }
+  - { id: 'typing.fr-acc.théâtre', usefulness: 90, tags: [acute, circumflex, â], input: 'théâtre', explain: 'theatre' }
+  - { id: 'typing.fr-acc.âme', usefulness: 85, tags: [circumflex, â], input: 'âme', explain: 'soul' }
+  - { id: 'typing.fr-acc.château', usefulness: 80, tags: [circumflex, â], input: 'château', explain: 'castle' }
+  - { id: 'typing.fr-acc.bâtiment', usefulness: 75, tags: [circumflex, â], input: 'bâtiment', explain: 'building, edifice' }
+  - { id: 'typing.fr-acc.bâtiments', usefulness: 70, tags: [circumflex, â], input: 'bâtiments', explain: 'bâtiment (building, edifice)' }
+  - { id: 'typing.fr-acc.tâche', usefulness: 65, tags: [circumflex, â], input: 'tâche', explain: 'tâcher (to try, attempt, endeavour); task' }
+  - { id: 'typing.fr-acc.hâte', usefulness: 60, tags: [circumflex, â], input: 'hâte', explain: 'hâter (to speed up, hasten); haste; impatience' }
+  - { id: 'typing.fr-acc.lâche', usefulness: 55, tags: [circumflex, â], input: 'lâche', explain: 'lâcher (to release; to loosen; to let…); coward' }
+  - { id: 'typing.fr-acc.dégâts', usefulness: 50, tags: [acute, circumflex, â], input: 'dégâts', explain: 'dégât (damage)' }
+  - { id: 'typing.fr-acc.âgé', usefulness: 45, tags: [acute, circumflex, â], input: 'âgé', explain: 'old; elderly' }
+  - { id: 'typing.fr-acc.gâteau', usefulness: 40, tags: [circumflex, â], input: 'gâteau', explain: 'a sponge cake, i.e. a cake made with a…' }
+  - { id: 'typing.fr-acc.crâne', usefulness: 35, tags: [circumflex, â], input: 'crâne', explain: 'crâner (to show off); skull, cranium' }
+  - { id: 'typing.fr-acc.lâcher', usefulness: 30, tags: [circumflex, â], input: 'lâcher', explain: 'to release; to loosen; to let go; synonym of lâchage' }
+  - { id: 'typing.fr-acc.être', usefulness: 100, tags: [circumflex, ê], input: 'être', explain: 'to be; being, thing, creature' }
+  - { id: 'typing.fr-acc.même', usefulness: 95, tags: [circumflex, ê], input: 'même', explain: 'same; even' }
+  - { id: 'typing.fr-acc.tête', usefulness: 90, tags: [circumflex, ê], input: 'tête', explain: 'head' }
+  - { id: 'typing.fr-acc.êtes', usefulness: 85, tags: [circumflex, ê], input: 'êtes', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.mêmes', usefulness: 80, tags: [circumflex, ê], input: 'mêmes', explain: 'même (same)' }
+  - { id: 'typing.fr-acc.intérêt', usefulness: 75, tags: [acute, circumflex, ê], input: 'intérêt', explain: 'interest' }
+  - { id: 'typing.fr-acc.arrêter', usefulness: 70, tags: [circumflex, ê], input: 'arrêter', explain: 'to stop, to come to a standstill; to…' }
+  - { id: 'typing.fr-acc.prêt', usefulness: 65, tags: [circumflex, ê], input: 'prêt', explain: 'loan; ready' }
+  - { id: 'typing.fr-acc.arrête', usefulness: 60, tags: [circumflex, ê], input: 'arrête', explain: 'arrêter (to stop, to come to a…)' }
+  - { id: 'typing.fr-acc.fête', usefulness: 55, tags: [circumflex, ê], input: 'fête', explain: 'fêter (to celebrate); winter holidays' }
+  - { id: 'typing.fr-acc.arrêté', usefulness: 50, tags: [acute, circumflex, ê], input: 'arrêté', explain: 'arrêter (to stop, to come to a…)' }
+  - { id: 'typing.fr-acc.enquête', usefulness: 45, tags: [circumflex, ê], input: 'enquête', explain: 'enquêter (to investigate)' }
+  - { id: 'typing.fr-acc.rêve', usefulness: 40, tags: [circumflex, ê], input: 'rêve', explain: 'rêver (to dream); dream' }
+  - { id: 'typing.fr-acc.arrêt', usefulness: 35, tags: [circumflex, ê], input: 'arrêt', explain: 'stopping, checking, arrest' }
+  - { id: 'typing.fr-acc.intérêts', usefulness: 30, tags: [acute, circumflex, ê], input: 'intérêts', explain: 'intérêt (interest)' }
+  - { id: 'typing.fr-acc.maître', usefulness: 100, tags: [circumflex, î], input: 'maître', explain: 'master' }
+  - { id: 'typing.fr-acc.connaître', usefulness: 95, tags: [circumflex, î], input: 'connaître', explain: 'to know' }
+  - { id: 'typing.fr-acc.île', usefulness: 90, tags: [circumflex, î], input: 'île', explain: 'island' }
+  - { id: 'typing.fr-acc.chaîne', usefulness: 85, tags: [circumflex, î], input: 'chaîne', explain: 'chaîner (to chain); chain' }
+  - { id: 'typing.fr-acc.connaît', usefulness: 80, tags: [circumflex, î], input: 'connaît', explain: 'connaître (to know)' }
+  - { id: 'typing.fr-acc.boîte', usefulness: 75, tags: [circumflex, î], input: 'boîte', explain: 'box' }
+  - { id: 'typing.fr-acc.paraît', usefulness: 70, tags: [circumflex, î], input: 'paraît', explain: 'paraître (to appear)' }
+  - { id: 'typing.fr-acc.plaît', usefulness: 65, tags: [circumflex, î], input: 'plaît', explain: 'plaire (to please, to appeal to)' }
+  - { id: 'typing.fr-acc.apparaît', usefulness: 60, tags: [circumflex, î], input: 'apparaît', explain: 'apparaître (to appear)' }
+  - { id: 'typing.fr-acc.entraîneur', usefulness: 55, tags: [circumflex, î], input: 'entraîneur', explain: 'trainer' }
+  - { id: 'typing.fr-acc.reconnaître', usefulness: 50, tags: [circumflex, î], input: 'reconnaître', explain: 'to recognise' }
+  - { id: 'typing.fr-acc.entraînement', usefulness: 45, tags: [circumflex, î], input: 'entraînement', explain: 'training' }
+  - { id: 'typing.fr-acc.îles', usefulness: 40, tags: [circumflex, î], input: 'îles', explain: 'île (island)' }
+  - { id: 'typing.fr-acc.maîtrise', usefulness: 35, tags: [circumflex, î], input: 'maîtrise', explain: 'maîtriser (to master, have authority…); mastery' }
+  - { id: 'typing.fr-acc.reconnaît', usefulness: 30, tags: [circumflex, î], input: 'reconnaît', explain: 'reconnaître (to recognise)' }
+  - { id: 'typing.fr-acc.côté', usefulness: 100, tags: [acute, circumflex, ô], input: 'côté', explain: 'as for, in terms of; side' }
+  - { id: 'typing.fr-acc.plutôt', usefulness: 95, tags: [circumflex, ô], input: 'plutôt', explain: 'rather, instead' }
+  - { id: 'typing.fr-acc.rôle', usefulness: 90, tags: [circumflex, ô], input: 'rôle', explain: 'role' }
+  - { id: 'typing.fr-acc.contrôle', usefulness: 85, tags: [circumflex, ô], input: 'contrôle', explain: 'contrôler (to check or examine); control' }
+  - { id: 'typing.fr-acc.bientôt', usefulness: 80, tags: [circumflex, ô], input: 'bientôt', explain: 'soon' }
+  - { id: 'typing.fr-acc.hôtel', usefulness: 75, tags: [circumflex, ô], input: 'hôtel', explain: 'mansion, town house, hotel' }
+  - { id: 'typing.fr-acc.tôt', usefulness: 70, tags: [circumflex, ô], input: 'tôt', explain: 'early' }
+  - { id: 'typing.fr-acc.hôpital', usefulness: 65, tags: [circumflex, ô], input: 'hôpital', explain: 'hospital' }
+  - { id: 'typing.fr-acc.drôle', usefulness: 60, tags: [circumflex, ô], input: 'drôle', explain: 'child, kid, lad; funny, amusing' }
+  - { id: 'typing.fr-acc.côte', usefulness: 55, tags: [circumflex, ô], input: 'côte', explain: 'rib' }
+  - { id: 'typing.fr-acc.côtés', usefulness: 50, tags: [acute, circumflex, ô], input: 'côtés', explain: 'côté (side)' }
+  - { id: 'typing.fr-acc.chômage', usefulness: 45, tags: [circumflex, ô], input: 'chômage', explain: 'idleness' }
+  - { id: 'typing.fr-acc.impôt', usefulness: 40, tags: [circumflex, ô], input: 'impôt', explain: 'tax' }
+  - { id: 'typing.fr-acc.impôts', usefulness: 35, tags: [circumflex, ô], input: 'impôts', explain: 'impôt (tax)' }
+  - { id: 'typing.fr-acc.contrôler', usefulness: 30, tags: [circumflex, ô], input: 'contrôler', explain: 'to check or examine' }
+  - { id: 'typing.fr-acc.sûr', usefulness: 100, tags: [circumflex, û], input: 'sûr', explain: 'sure, certain' }
+  - { id: 'typing.fr-acc.août', usefulness: 95, tags: [circumflex, û], input: 'août', explain: 'August' }
+  - { id: 'typing.fr-acc.dû', usefulness: 90, tags: [circumflex, û], input: 'dû', explain: 'devoir (must, to have to, should)' }
+  - { id: 'typing.fr-acc.goût', usefulness: 85, tags: [circumflex, û], input: 'goût', explain: 'taste, flavour' }
+  - { id: 'typing.fr-acc.sûrement', usefulness: 80, tags: [circumflex, û], input: 'sûrement', explain: 'surely, certainly' }
+  - { id: 'typing.fr-acc.coût', usefulness: 75, tags: [circumflex, û], input: 'coût', explain: 'cost, price' }
+  - { id: 'typing.fr-acc.coûte', usefulness: 70, tags: [circumflex, û], input: 'coûte', explain: 'coûter (to cost)' }
+  - { id: 'typing.fr-acc.sûre', usefulness: 65, tags: [circumflex, û], input: 'sûre', explain: 'sûr (sure, certain)' }
+  - { id: 'typing.fr-acc.coûts', usefulness: 60, tags: [circumflex, û], input: 'coûts', explain: 'coût (cost, price)' }
+  - { id: 'typing.fr-acc.sûreté', usefulness: 55, tags: [acute, circumflex, û], input: 'sûreté', explain: 'safety' }
+  - { id: 'typing.fr-acc.goûts', usefulness: 50, tags: [circumflex, û], input: 'goûts', explain: 'goût (taste, flavour)' }
+  - { id: 'typing.fr-acc.brûler', usefulness: 45, tags: [circumflex, û], input: 'brûler', explain: 'to burn' }
+  - { id: 'typing.fr-acc.goûter', usefulness: 40, tags: [circumflex, û], input: 'goûter', explain: 'to taste, to try; nuncheon' }
+  - { id: 'typing.fr-acc.sûrs', usefulness: 35, tags: [circumflex, û], input: 'sûrs', explain: 'sûr (sure, certain)' }
+  - { id: 'typing.fr-acc.coûté', usefulness: 30, tags: [acute, circumflex, û], input: 'coûté', explain: 'coûter (to cost)' }
+  - { id: 'typing.fr-acc.noël', usefulness: 100, tags: [diaeresis, ë], input: 'noël', explain: 'A Christmas gift' }
+  - { id: 'typing.fr-acc.israël', usefulness: 95, tags: [diaeresis, ë], input: 'Israël', explain: 'Israel' }
+  - { id: 'typing.fr-acc.raphaël', usefulness: 90, tags: [diaeresis, ë], input: 'Raphaël', explain: 'Raphael' }
+  - { id: 'typing.fr-acc.citroën', usefulness: 85, tags: [diaeresis, ë], input: 'Citroën', explain: 'a surname' }
+  - { id: 'typing.fr-acc.joël', usefulness: 80, tags: [diaeresis, ë], input: 'Joël', explain: 'Joel' }
+  - { id: 'typing.fr-acc.aiguë', usefulness: 75, tags: [diaeresis, ë], input: 'aiguë', explain: 'aigu (sharp, pointy)' }
+  - { id: 'typing.fr-acc.michaël', usefulness: 70, tags: [diaeresis, ë], input: 'Michaël', explain: 'a male given name from Latin, variant…' }
+  - { id: 'typing.fr-acc.canoë', usefulness: 65, tags: [diaeresis, ë], input: 'canoë', explain: 'canoe' }
+  - { id: 'typing.fr-acc.gaël', usefulness: 60, tags: [diaeresis, ë], input: 'Gaël', explain: 'a male given name' }
+  - { id: 'typing.fr-acc.ambiguë', usefulness: 55, tags: [diaeresis, ë], input: 'ambiguë', explain: 'ambigu (ambiguous)' }
+  - { id: 'typing.fr-acc.joëlle', usefulness: 50, tags: [diaeresis, ë], input: 'Joëlle', explain: 'a female given name, female equivalent…' }
+  - { id: 'typing.fr-acc.mickaël', usefulness: 45, tags: [diaeresis, ë], input: 'Mickaël', explain: 'alternative spelling of Michaël' }
+  - { id: 'typing.fr-acc.gaëlle', usefulness: 40, tags: [diaeresis, ë], input: 'Gaëlle', explain: 'a female given name, masculine…' }
+  - { id: 'typing.fr-acc.gaëtan', usefulness: 35, tags: [diaeresis, ë], input: 'Gaëtan', explain: 'alternative spelling of Gaétan' }
+  - { id: 'typing.fr-acc.aiguës', usefulness: 30, tags: [diaeresis, ë], input: 'aiguës', explain: 'aigu (sharp, pointy)' }
+  - { id: 'typing.fr-acc.laïcité', usefulness: 100, tags: [acute, diaeresis, ï], input: 'laïcité', explain: 'secularity' }
+  - { id: 'typing.fr-acc.thaïlande', usefulness: 95, tags: [diaeresis, ï], input: 'Thaïlande', explain: 'Thailand' }
+  - { id: 'typing.fr-acc.maïs', usefulness: 90, tags: [diaeresis, ï], input: 'maïs', explain: 'corn, maize' }
+  - { id: 'typing.fr-acc.héroïne', usefulness: 85, tags: [acute, diaeresis, ï], input: 'héroïne', explain: 'heroine; heroin' }
+  - { id: 'typing.fr-acc.haïti', usefulness: 80, tags: [diaeresis, ï], input: 'Haïti', explain: 'Haiti' }
+  - { id: 'typing.fr-acc.coïncidence', usefulness: 75, tags: [diaeresis, ï], input: 'coïncidence', explain: 'coincidence' }
+  - { id: 'typing.fr-acc.cocaïne', usefulness: 70, tags: [diaeresis, ï], input: 'cocaïne', explain: 'cocaine' }
+  - { id: 'typing.fr-acc.laïque', usefulness: 65, tags: [diaeresis, ï], input: 'laïque', explain: 'layman, layperson; lay, secular' }
+  - { id: 'typing.fr-acc.égoïste', usefulness: 60, tags: [acute, diaeresis, ï], input: 'égoïste', explain: 'egoist; selfish; egotistic' }
+  - { id: 'typing.fr-acc.caraïbes', usefulness: 55, tags: [diaeresis, ï], input: 'Caraïbes', explain: 'Caribbean' }
+  - { id: 'typing.fr-acc.moïse', usefulness: 50, tags: [diaeresis, ï], input: 'moïse', explain: 'Moses basket' }
+  - { id: 'typing.fr-acc.naïf', usefulness: 45, tags: [diaeresis, ï], input: 'naïf', explain: 'naive, dewy-eyed; gullible' }
+  - { id: 'typing.fr-acc.ambiguïté', usefulness: 40, tags: [acute, diaeresis, ï], input: 'ambiguïté', explain: 'ambiguity' }
+  - { id: 'typing.fr-acc.naïve', usefulness: 35, tags: [diaeresis, ï], input: 'naïve', explain: 'naïf (naive, dewy-eyed; gullible)' }
+  - { id: 'typing.fr-acc.dubaï', usefulness: 30, tags: [diaeresis, ï], input: 'Dubaï', explain: 'Dubai' }
+  - { id: 'typing.fr-acc.emmaüs', usefulness: 100, tags: [diaeresis, ü], input: 'Emmaüs', explain: 'Emmaus' }
+  - { id: 'typing.fr-acc.führer', usefulness: 95, tags: [diaeresis, ü], input: 'führer', explain: 'the Führer, the title of Adolf Hitler…' }
+  - { id: 'typing.fr-acc.aigüe', usefulness: 90, tags: [diaeresis, ü], input: 'aigüe', explain: 'aigu (sharp, pointy)' }
+  - { id: 'typing.fr-acc.saül', usefulness: 85, tags: [diaeresis, ü], input: 'Saül', explain: 'Saul' }
+  - { id: 'typing.fr-acc.ambigüité', usefulness: 80, tags: [acute, diaeresis, ü], input: 'ambigüité', explain: 'post-1990 spelling of ambiguïté' }
+  - { id: 'typing.fr-acc.ambigüe', usefulness: 75, tags: [diaeresis, ü], input: 'ambigüe', explain: 'ambigu (ambiguous)' }
+  - { id: 'typing.fr-acc.capharnaüm', usefulness: 70, tags: [diaeresis, ü], input: 'capharnaüm', explain: 'shambles' }
+  - { id: 'typing.fr-acc.haüy', usefulness: 65, tags: [diaeresis, ü], input: 'Haüy', explain: 'a surname' }
+  - { id: 'typing.fr-acc.aigües', usefulness: 60, tags: [diaeresis, ü], input: 'aigües', explain: 'aigu (sharp, pointy)' }
+  - { id: 'typing.fr-acc.l''haÿ-les-roses', usefulness: 100, tags: [diaeresis, ÿ], input: 'L''Haÿ-les-Roses', explain: 'town near Paris' }
+  - { id: 'typing.fr-acc.louÿs', usefulness: 95, tags: [diaeresis, ÿ], input: 'Louÿs', explain: 'Pierre Louÿs, writer' }
+  - { id: 'typing.fr-acc.aÿ', usefulness: 90, tags: [diaeresis, ÿ], input: 'Aÿ', explain: 'champagne village' }
+  - { id: 'typing.fr-acc.ça', usefulness: 100, tags: [cedilla, ç], input: 'ça', explain: 'that; id' }
+  - { id: 'typing.fr-acc.français', usefulness: 95, tags: [cedilla, ç], input: 'français', explain: 'French' }
+  - { id: 'typing.fr-acc.façon', usefulness: 90, tags: [cedilla, ç], input: 'façon', explain: 'way; manner; fashion' }
+  - { id: 'typing.fr-acc.française', usefulness: 85, tags: [cedilla, ç], input: 'française', explain: 'français (French)' }
+  - { id: 'typing.fr-acc.françois', usefulness: 80, tags: [cedilla, ç], input: 'François', explain: 'a male given name, equivalent to…' }
+  - { id: 'typing.fr-acc.reçu', usefulness: 75, tags: [cedilla, ç], input: 'reçu', explain: 'recevoir (to receive); receipt' }
+  - { id: 'typing.fr-acc.françaises', usefulness: 70, tags: [cedilla, ç], input: 'françaises', explain: 'français (French)' }
+  - { id: 'typing.fr-acc.garçon', usefulness: 65, tags: [cedilla, ç], input: 'garçon', explain: 'boy' }
+  - { id: 'typing.fr-acc.reçoit', usefulness: 60, tags: [cedilla, ç], input: 'reçoit', explain: 'recevoir (to receive)' }
+  - { id: 'typing.fr-acc.garçons', usefulness: 55, tags: [cedilla, ç], input: 'garçons', explain: 'garçon (boy)' }
+  - { id: 'typing.fr-acc.conçu', usefulness: 50, tags: [cedilla, ç], input: 'conçu', explain: 'concevoir (to conceive)' }
+  - { id: 'typing.fr-acc.leçon', usefulness: 45, tags: [cedilla, ç], input: 'leçon', explain: 'lesson' }
+  - { id: 'typing.fr-acc.déçu', usefulness: 40, tags: [acute, cedilla, ç], input: 'déçu', explain: 'décevoir (to disappoint); disappointed' }
+  - { id: 'typing.fr-acc.leçons', usefulness: 35, tags: [cedilla, ç], input: 'leçons', explain: 'leçon (lesson)' }
+  - { id: 'typing.fr-acc.façons', usefulness: 30, tags: [cedilla, ç], input: 'façons', explain: 'façon (way; manner; fashion)' }
+  - { id: 'typing.fr-acc.cœur', usefulness: 100, tags: [ligature, œ], input: 'cœur', explain: 'heart' }
+  - { id: 'typing.fr-acc.œuvre', usefulness: 95, tags: [ligature, œ], input: 'œuvre', explain: 'work, book, piece' }
+  - { id: 'typing.fr-acc.sœur', usefulness: 90, tags: [ligature, œ], input: 'sœur', explain: 'sister' }
+  - { id: 'typing.fr-acc.œil', usefulness: 85, tags: [ligature, œ], input: 'œil', explain: 'eye, organ that is sensitive to light…' }
+  - { id: 'typing.fr-acc.œuvres', usefulness: 80, tags: [ligature, œ], input: 'œuvres', explain: 'œuvre (work, book, piece)' }
+  - { id: 'typing.fr-acc.sœurs', usefulness: 75, tags: [ligature, œ], input: 'sœurs', explain: 'sœur (sister)' }
+  - { id: 'typing.fr-acc.œufs', usefulness: 70, tags: [ligature, œ], input: 'œufs', explain: 'œuf (egg)' }
+  - { id: 'typing.fr-acc.cœurs', usefulness: 65, tags: [ligature, œ], input: 'cœurs', explain: 'cœur (heart)' }
+  - { id: 'typing.fr-acc.œuf', usefulness: 60, tags: [ligature, œ], input: 'œuf', explain: 'egg' }
+  - { id: 'typing.fr-acc.manœuvre', usefulness: 55, tags: [ligature, œ], input: 'manœuvre', explain: 'manœuvrer (to maneuver); move, movement' }
+  - { id: 'typing.fr-acc.vœux', usefulness: 50, tags: [ligature, œ], input: 'vœux', explain: 'vœu (vow)' }
+  - { id: 'typing.fr-acc.chœur', usefulness: 45, tags: [ligature, œ], input: 'chœur', explain: 'chorus' }
+  - { id: 'typing.fr-acc.bœuf', usefulness: 40, tags: [ligature, œ], input: 'bœuf', explain: 'ox' }
+  - { id: 'typing.fr-acc.mœurs', usefulness: 35, tags: [ligature, œ], input: 'mœurs', explain: 'mores, customs' }
+  - { id: 'typing.fr-acc.nœud', usefulness: 30, tags: [ligature, œ], input: 'nœud', explain: 'knot' }
+  - { id: 'typing.fr-acc.lætitia', usefulness: 100, tags: [ligature, æ], input: 'Lætitia', explain: 'a female given name, equivalent to…' }
+  - { id: 'typing.fr-acc.ex æquo', usefulness: 95, tags: [ligature, æ], input: 'ex æquo', explain: 'tied, equal' }
+  - { id: 'typing.fr-acc.cæcum', usefulness: 90, tags: [ligature, æ], input: 'cæcum', explain: 'caecum' }
+  - { id: 'typing.fr-acc.curriculum vitæ', usefulness: 85, tags: [ligature, æ], input: 'curriculum vitæ', explain: 'CV' }
+  - { id: 'typing.fr-acc.et cætera', usefulness: 80, tags: [ligature, æ], input: 'et cætera', explain: 'and so on' }
+  - { id: 'typing.fr-acc.était.cap', usefulness: 100, tags: [capital, acute, É], input: 'Était', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.été.cap', usefulness: 95, tags: [capital, acute, É], input: 'Été', explain: 'être (to be); summer' }
+  - { id: 'typing.fr-acc.état.cap', usefulness: 90, tags: [capital, acute, É], input: 'État', explain: 'state, condition' }
+  - { id: 'typing.fr-acc.également.cap', usefulness: 85, tags: [capital, acute, É], input: 'Également', explain: 'equally' }
+  - { id: 'typing.fr-acc.étaient.cap', usefulness: 80, tags: [capital, acute, É], input: 'Étaient', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.équipe.cap', usefulness: 75, tags: [capital, acute, É], input: 'Équipe', explain: 'team' }
+  - { id: 'typing.fr-acc.à.cap', usefulness: 100, tags: [capital, grave, À], input: 'À', explain: 'to' }
+  - { id: 'typing.fr-acc.à bientôt.cap', usefulness: 95, tags: [capital, circumflex, grave, À], input: 'À bientôt', explain: 'see you soon' }
+  - { id: 'typing.fr-acc.à demain.cap', usefulness: 90, tags: [capital, grave, À], input: 'À demain', explain: 'see you tomorrow' }
+  - { id: 'typing.fr-acc.à plus.cap', usefulness: 85, tags: [capital, grave, À], input: 'À plus', explain: 'see you' }
+  - { id: 'typing.fr-acc.ça.cap', usefulness: 100, tags: [capital, cedilla, Ç], input: 'Ça', explain: 'that; id' }
+  - { id: 'typing.fr-acc.çà.cap', usefulness: 95, tags: [capital, cedilla, grave, Ç], input: 'Çà', explain: 'so, well, then; hither' }
+  - { id: 'typing.fr-acc.ça va.cap', usefulness: 90, tags: [capital, cedilla, Ç], input: 'Ça va', explain: 'how are you / fine' }
+  - { id: 'typing.fr-acc.ça dépend.cap', usefulness: 85, tags: [capital, acute, cedilla, Ç], input: 'Ça dépend', explain: 'it depends' }
+  - { id: 'typing.fr-acc.ère.cap', usefulness: 100, tags: [capital, grave, È], input: 'Ère', explain: 'era' }
+  - { id: 'typing.fr-acc.ès.cap', usefulness: 95, tags: [capital, grave, È], input: 'Ès', explain: 'contraction of en + les, literally “in…' }
+  - { id: 'typing.fr-acc.ères.cap', usefulness: 90, tags: [capital, grave, È], input: 'Ères', explain: 'ère (era)' }
+  - { id: 'typing.fr-acc.ève.cap', usefulness: 85, tags: [capital, grave, È], input: 'Ève', explain: 'Eve' }
+  - { id: 'typing.fr-acc.être.cap', usefulness: 100, tags: [capital, circumflex, Ê], input: 'Être', explain: 'to be; being, thing, creature' }
+  - { id: 'typing.fr-acc.êtes.cap', usefulness: 95, tags: [capital, circumflex, Ê], input: 'Êtes', explain: 'être (to be)' }
+  - { id: 'typing.fr-acc.êtres.cap', usefulness: 90, tags: [capital, circumflex, Ê], input: 'Êtres', explain: 'être (being, thing, creature)' }
+  - { id: 'typing.fr-acc.œuvre.cap', usefulness: 100, tags: [capital, ligature, Œ], input: 'Œuvre', explain: 'work, book, piece' }
+  - { id: 'typing.fr-acc.œil.cap', usefulness: 95, tags: [capital, ligature, Œ], input: 'Œil', explain: 'eye, organ that is sensitive to light…' }
+  - { id: 'typing.fr-acc.œuvres.cap', usefulness: 90, tags: [capital, ligature, Œ], input: 'Œuvres', explain: 'œuvre (work, book, piece)' }
+  - { id: 'typing.fr-acc.œufs.cap', usefulness: 85, tags: [capital, ligature, Œ], input: 'Œufs', explain: 'œuf (egg)' }
+  - { id: 'typing.fr-acc.œuf.cap', usefulness: 80, tags: [capital, ligature, Œ], input: 'Œuf', explain: 'egg' }
+  - { id: 'typing.fr-acc.œuvrer.cap', usefulness: 75, tags: [capital, ligature, Œ], input: 'Œuvrer', explain: 'to work' }

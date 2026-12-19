@@ -13,6 +13,7 @@ export function mulberry32(seed: number): () => number {
 export interface Weighted {
   id: string;
   usefulness: number;
+  template?: string;
 }
 
 export interface PoolOptions {
@@ -20,12 +21,28 @@ export interface PoolOptions {
   alpha: number;
   /** Only the N most useful items are eligible. */
   topN?: number;
+  /** Per-item multiplier (weakness); missing ids count as 1. */
+  boost?: Map<string, number>;
+  /** Template items together get this share of the total weight, split by their own weights. */
+  templateShare?: number;
 }
 
-/** Weights = usefulness^α over the top-N pool. The spaced-repetition multiplier plugs in here later. */
-export function buildWeights<T extends Weighted>(items: T[], { alpha, topN }: PoolOptions): Map<string, number> {
+/** Weights = usefulness^α × boost over the top-N pool. The spaced-repetition multiplier plugs in here later. */
+export function buildWeights<T extends Weighted>(
+  items: T[],
+  { alpha, topN, boost, templateShare }: PoolOptions,
+): Map<string, number> {
   const pool = [...items].sort((a, b) => b.usefulness - a.usefulness || a.id.localeCompare(b.id)).slice(0, topN ?? items.length);
-  return new Map(pool.map((item) => [item.id, Math.max(item.usefulness, 1) ** alpha]));
+  const weights = new Map(pool.map((item) => [item.id, Math.max(item.usefulness, 1) ** alpha * (boost?.get(item.id) ?? 1)]));
+  if (templateShare === undefined) return weights;
+  const isTemplate = new Set(pool.filter((i) => i.template !== undefined).map((i) => i.id));
+  let templates = 0;
+  let rest = 0;
+  for (const [id, w] of weights) isTemplate.has(id) ? (templates += w) : (rest += w);
+  if (templates === 0 || rest === 0) return weights;
+  const scale = (templateShare / (1 - templateShare)) * (rest / templates);
+  for (const id of isTemplate) weights.set(id, weights.get(id)! * scale);
+  return weights;
 }
 
 export function pick(rand: () => number, weights: Map<string, number>): string {

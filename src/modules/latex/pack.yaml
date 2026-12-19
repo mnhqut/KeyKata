@@ -1,7 +1,9 @@
-# input = the taught LaTeX source. Matching is normalised: whitespace and braces around one token are ignored.
-version: "0.1"
+# Generated from Math StackExchange posts (StackMathQA, CC BY 4.0; posts CC BY-SA).
+# input = the taught LaTeX source. Matching is normalised: whitespace, braces around one token and
+# synonyms (\le = \leq) are ignored.
+# usefulness = log of how many posts contain the formula shape (letters and digits merged).
+version: "1"
 items:
-  # Structures
   - { id: latex.frac, usefulness: 98, tags: [structure], input: '\frac{a}{b}', explain: Fraction }
   - { id: latex.sup, usefulness: 98, tags: [script], input: 'x^{2}', explain: Superscript }
   - { id: latex.sub, usefulness: 97, tags: [script], input: 'x_{i}', explain: Subscript }
@@ -15,33 +17,304 @@ items:
   - { id: latex.binom, usefulness: 55, tags: [structure], input: '\binom{n}{k}', explain: Binomial coefficient }
   - { id: latex.left-right, usefulness: 65, tags: [structure], input: '\left( \frac{a}{b} \right)', explain: Auto-sized brackets }
   - { id: latex.composite, usefulness: 50, tags: [composite], input: '\frac{x^2+1}{\sqrt{x+3}}', explain: Fraction over a root }
-
-  # Symbols
-  - { id: latex.alpha, usefulness: 88, tags: [greek], input: '\alpha', explain: Alpha }
-  - { id: latex.beta, usefulness: 85, tags: [greek], input: '\beta', explain: Beta }
-  - { id: latex.theta, usefulness: 82, tags: [greek], input: '\theta', explain: Theta }
-  - { id: latex.lambda, usefulness: 80, tags: [greek], input: '\lambda', explain: Lambda }
-  - { id: latex.pi, usefulness: 85, tags: [greek], input: '\pi', explain: Pi }
-  - { id: latex.epsilon, usefulness: 80, tags: [greek], input: '\epsilon', explain: Epsilon }
-  - { id: latex.infty, usefulness: 85, tags: [symbol], input: '\infty', explain: Infinity }
-  - { id: latex.mathbb, usefulness: 72, tags: [symbol], input: '\mathbb{R}', explain: Blackboard bold R }
-
-  # Relations and operators
-  - { id: latex.leq, usefulness: 85, tags: [relation], input: 'x \leq y', explain: Less or equal }
-  - { id: latex.neq, usefulness: 85, tags: [relation], input: 'x \neq y', explain: Not equal }
-  - { id: latex.approx, usefulness: 75, tags: [relation], input: 'x \approx y', explain: Approximately equal }
-  - { id: latex.in, usefulness: 80, tags: [relation, sets], input: 'x \in A', explain: Element of }
-  - { id: latex.subseteq, usefulness: 65, tags: [relation, sets], input: 'A \subseteq B', explain: Subset or equal }
+  - { id: latex.cases, usefulness: 60, tags: [structure], input: 'f(x) = \begin{cases} 1 & x > 0 \\ 0 & x \leq 0 \end{cases}', explain: Cases }
   - { id: latex.to, usefulness: 78, tags: [arrow], input: 'f: A \to B', explain: Function arrow }
   - { id: latex.cdot, usefulness: 78, tags: [operator], input: 'a \cdot b', explain: Centered dot }
   - { id: latex.times, usefulness: 75, tags: [operator], input: 'a \times b', explain: Times sign }
   - { id: latex.forall, usefulness: 62, tags: [logic], input: '\forall x \exists y', explain: For all, exists }
-
-  # Accents
   - { id: latex.vec, usefulness: 60, tags: [accent], input: '\vec{v}', explain: Vector arrow }
   - { id: latex.hat, usefulness: 58, tags: [accent], input: '\hat{x}', explain: Hat accent }
   - { id: latex.bar, usefulness: 58, tags: [accent], input: '\bar{x}', explain: Bar accent }
-
-  # Rare (low usefulness on purpose)
   - { id: latex.substack, usefulness: 15, tags: [operator, rare], input: '\sum_{\substack{i<n \\ j<m}}', explain: Stacked limits }
   - { id: latex.xleftrightarrow, usefulness: 10, tags: [arrow, rare], input: '\xleftrightarrow{f}', explain: Annotated two-way arrow }
+  - { id: 'latex.x^2', usefulness: 100, input: 'x^2', explain: 'Superscript' }
+  - { id: 'latex.a_1', usefulness: 87, input: 'a_1', explain: 'Subscript' }
+  - { id: 'latex.\frac{1}{2}', usefulness: 86, input: '\frac{1}{2}', explain: 'Fraction' }
+  - { id: 'latex.a_n', usefulness: 83, input: 'a_n', explain: 'Subscript' }
+  - { id: 'latex.\sqrt{2}', usefulness: 80, input: '\sqrt{2}', explain: 'Root' }
+  - { id: 'latex.x^n', usefulness: 78, input: 'x^n', explain: 'Superscript' }
+  - { id: 'latex.2^2', usefulness: 77, input: '2^2', explain: 'Superscript' }
+  - { id: 'latex.\frac{1}{x}', usefulness: 76, input: '\frac{1}{x}', explain: 'Fraction' }
+  - { id: 'latex.\sin^2', usefulness: 72, input: '\sin^2', explain: 'Sine, Superscript' }
+  - { id: 'latex.\sum_{n=1}^\infty', usefulness: 72, input: '\sum_{n=1}^\infty', explain: 'Sum, Infinity, Superscript' }
+  - { id: 'latex.\cos^2', usefulness: 71, input: '\cos^2', explain: 'Cosine, Superscript' }
+  - { id: 'latex.\frac{\pi}{2}', usefulness: 71, input: '\frac{\pi}{2}', explain: 'Fraction, Pi' }
+  - { id: 'latex.\mathbb{R}', usefulness: 70, input: '\mathbb{R}', explain: 'Blackboard bold' }
+  - { id: 'latex.\sum_{k=1}^n', usefulness: 68, input: '\sum_{k=1}^n', explain: 'Sum, Superscript, Subscript' }
+  - { id: 'latex.\frac{1}{x^2}', usefulness: 68, input: '\frac{1}{x^2}', explain: 'Fraction, Superscript' }
+  - { id: 'latex.a_{n+1}', usefulness: 68, input: 'a_{n+1}', explain: 'Subscript' }
+  - { id: 'latex.\lim_{n \to \infty}', usefulness: 67, input: '\lim_{n \to \infty}', explain: 'Limit, Arrow / tends to, Infinity' }
+  - { id: 'latex.\int_0^1', usefulness: 66, input: '\int_0^1', explain: 'Integral, Superscript, Subscript' }
+  - { id: 'latex.\dfrac{1}{2}', usefulness: 65, input: '\dfrac{1}{2}', explain: 'Display fraction' }
+  - { id: 'latex.\pmod{3}', usefulness: 64, input: '\pmod{3}', explain: 'Mod in parentheses' }
+  - { id: 'latex.\frac{x^2}{2}', usefulness: 64, input: '\frac{x^2}{2}', explain: 'Fraction, Superscript' }
+  - { id: 'latex.n \geq 1', usefulness: 64, input: 'n \geq 1', explain: 'Greater or equal' }
+  - { id: 'latex.x_1^2', usefulness: 64, input: 'x_1^2', explain: 'Superscript, Subscript' }
+  - { id: 'latex.\int_0^\infty', usefulness: 63, input: '\int_0^\infty', explain: 'Integral, Infinity, Superscript' }
+  - { id: 'latex.\mathrm{d}', usefulness: 63, input: '\mathrm{d}', explain: 'Upright' }
+  - { id: 'latex.\sqrt{10}', usefulness: 62, input: '\sqrt{10}', explain: 'Root' }
+  - { id: 'latex.\pi^2', usefulness: 62, input: '\pi^2', explain: 'Pi, Superscript' }
+  - { id: 'latex.\frac{2\pi}{3}', usefulness: 61, input: '\frac{2\pi}{3}', explain: 'Fraction, Pi' }
+  - { id: 'latex.\mathbf{A}', usefulness: 61, input: '\mathbf{A}', explain: 'Bold' }
+  - { id: 'latex.\binom{4}{2}', usefulness: 61, input: '\binom{4}{2}', explain: 'Binomial' }
+  - { id: 'latex.\text{and}', usefulness: 61, input: '\text{and}', explain: 'Text in math' }
+  - { id: 'latex.\sqrt{1-x^2}', usefulness: 61, input: '\sqrt{1-x^2}', explain: 'Root, Superscript' }
+  - { id: 'latex.\frac{1}{\sqrt{2}}', usefulness: 60, input: '\frac{1}{\sqrt{2}}', explain: 'Fraction, Root' }
+  - { id: 'latex.\tan^2', usefulness: 60, input: '\tan^2', explain: 'Tangent, Superscript' }
+  - { id: 'latex.\sum_{cyc}', usefulness: 59, input: '\sum_{cyc}', explain: 'Sum, Subscript' }
+  - { id: 'latex.\sqrt{x^2+1}', usefulness: 59, input: '\sqrt{x^2+1}', explain: 'Root, Superscript' }
+  - { id: 'latex.\pmod{11}', usefulness: 59, input: '\pmod{11}', explain: 'Mod in parentheses' }
+  - { id: 'latex.\sqrt{x^2+y^2}', usefulness: 59, input: '\sqrt{x^2+y^2}', explain: 'Root, Superscript' }
+  - { id: 'latex.n \in \mathbb{N}', usefulness: 58, input: 'n \in \mathbb{N}', explain: 'Element of, Blackboard bold' }
+  - { id: 'latex.a_n^2', usefulness: 58, input: 'a_n^2', explain: 'Superscript, Subscript' }
+  - { id: 'latex.\tan^{-1}', usefulness: 58, input: '\tan^{-1}', explain: 'Tangent, Superscript' }
+  - { id: 'latex.\sec^2', usefulness: 57, input: '\sec^2', explain: 'Secant, Superscript' }
+  - { id: 'latex.\frac{\sqrt{3}}{2}', usefulness: 57, input: '\frac{\sqrt{3}}{2}', explain: 'Fraction, Root' }
+  - { id: 'latex.\text{or}', usefulness: 57, input: '\text{or}', explain: 'Text in math' }
+  - { id: 'latex.\dfrac{1}{x}', usefulness: 56, input: '\dfrac{1}{x}', explain: 'Display fraction' }
+  - { id: 'latex.5^\circ', usefulness: 56, input: '5^\circ', explain: 'Composition / degree, Superscript' }
+  - { id: 'latex.\alpha^2', usefulness: 56, input: '\alpha^2', explain: 'Alpha, Superscript' }
+  - { id: 'latex.\frac{1}{2^2}', usefulness: 56, input: '\frac{1}{2^2}', explain: 'Fraction, Superscript' }
+  - { id: 'latex.\pmod{p}', usefulness: 55, input: '\pmod{p}', explain: 'Mod in parentheses' }
+  - { id: 'latex.\text{d}', usefulness: 54, input: '\text{d}', explain: 'Text in math' }
+  - { id: 'latex.x \neq 0', usefulness: 54, input: 'x \neq 0', explain: 'Not equal' }
+  - { id: 'latex.\sum_{n \geq 0}', usefulness: 54, input: '\sum_{n \geq 0}', explain: 'Sum, Greater or equal, Subscript' }
+  - { id: 'latex.\binom{n}{2}', usefulness: 54, input: '\binom{n}{2}', explain: 'Binomial' }
+  - { id: 'latex.\mathcal{O}', usefulness: 54, input: '\mathcal{O}', explain: 'Calligraphic' }
+  - { id: 'latex.\log_2', usefulness: 53, input: '\log_2', explain: 'Logarithm, Subscript' }
+  - { id: 'latex.\int_0^x', usefulness: 53, input: '\int_0^x', explain: 'Integral, Superscript, Subscript' }
+  - { id: 'latex.n \to \infty', usefulness: 53, input: 'n \to \infty', explain: 'Arrow / tends to, Infinity' }
+  - { id: 'latex.\dfrac{\pi}{2}', usefulness: 52, input: '\dfrac{\pi}{2}', explain: 'Display fraction, Pi' }
+  - { id: 'latex.\lambda_1', usefulness: 52, input: '\lambda_1', explain: 'Lambda, Subscript' }
+  - { id: 'latex.\frac{1}{\sqrt{n}}', usefulness: 52, input: '\frac{1}{\sqrt{n}}', explain: 'Fraction, Root' }
+  - { id: 'latex.\omega^2', usefulness: 52, input: '\omega^2', explain: 'Omega, Superscript' }
+  - { id: 'latex.\int_0^{\pi/2}', usefulness: 51, input: '\int_0^{\pi/2}', explain: 'Integral, Pi, Superscript' }
+  - { id: 'latex.\sin^{-1}', usefulness: 51, input: '\sin^{-1}', explain: 'Sine, Superscript' }
+  - { id: 'latex.\int_0^{2\pi}', usefulness: 51, input: '\int_0^{2\pi}', explain: 'Integral, Pi, Superscript' }
+  - { id: 'latex.\dfrac{a}{b}', usefulness: 51, input: '\dfrac{a}{b}', explain: 'Display fraction' }
+  - { id: 'latex.\int_0^\pi', usefulness: 51, input: '\int_0^\pi', explain: 'Integral, Pi, Superscript' }
+  - { id: 'latex.\int_0^{\frac{\pi}{2}}', usefulness: 51, input: '\int_0^{\frac{\pi}{2}}', explain: 'Integral, Fraction, Pi' }
+  - { id: 'latex.2 \times 2', usefulness: 50, input: '2 \times 2', explain: 'Times' }
+  - { id: 'latex.\vec{b}', usefulness: 50, input: '\vec{b}', explain: 'Vector arrow' }
+  - { id: 'latex.\frac{\pi^2}{6}', usefulness: 50, input: '\frac{\pi^2}{6}', explain: 'Fraction, Pi, Superscript' }
+  - { id: 'latex.\mathbb{R}^2', usefulness: 50, input: '\mathbb{R}^2', explain: 'Blackboard bold, Superscript' }
+  - { id: 'latex.\dfrac{1}{x^2}', usefulness: 50, input: '\dfrac{1}{x^2}', explain: 'Display fraction, Superscript' }
+  - { id: 'latex.\ln^2', usefulness: 50, input: '\ln^2', explain: 'Natural log, Superscript' }
+  - { id: 'latex.\overline{z}', usefulness: 50, input: '\overline{z}', explain: 'Overline' }
+  - { id: 'latex.\prod_{k=1}^n', usefulness: 50, input: '\prod_{k=1}^n', explain: 'Product, Superscript, Subscript' }
+  - { id: 'latex.\tfrac{1}{2}', usefulness: 50, input: '\tfrac{1}{2}', explain: 'Text fraction' }
+  - { id: 'latex.\beta^2', usefulness: 49, input: '\beta^2', explain: 'Beta, Superscript' }
+  - { id: 'latex.\int_{-\infty}^\infty', usefulness: 49, input: '\int_{-\infty}^\infty', explain: 'Integral, Infinity, Superscript' }
+  - { id: 'latex.\bar{z}', usefulness: 49, input: '\bar{z}', explain: 'Bar' }
+  - { id: 'latex.\frac{\pi}{12}', usefulness: 49, input: '\frac{\pi}{12}', explain: 'Fraction, Pi' }
+  - { id: 'latex.p \equiv 1\pmod{4}', usefulness: 48, input: 'p \equiv 1\pmod{4}', explain: 'Equivalent / congruent, Mod in parentheses' }
+  - { id: 'latex.\theta_1', usefulness: 47, input: '\theta_1', explain: 'Theta, Subscript' }
+  - { id: 'latex.\sqrt{\pi}', usefulness: 47, input: '\sqrt{\pi}', explain: 'Root, Pi' }
+  - { id: 'latex.x \to 0', usefulness: 47, input: 'x \to 0', explain: 'Arrow / tends to' }
+  - { id: 'latex.\alpha_1', usefulness: 47, input: '\alpha_1', explain: 'Alpha, Subscript' }
+  - { id: 'latex.\cos^{-1}', usefulness: 47, input: '\cos^{-1}', explain: 'Cosine, Superscript' }
+  - { id: 'latex.\sum_{i=1}^3', usefulness: 47, input: '\sum_{i=1}^3', explain: 'Sum, Superscript, Subscript' }
+  - { id: 'latex.x,y \in \mathbb{R}', usefulness: 47, input: 'x,y \in \mathbb{R}', explain: 'Element of, Blackboard bold' }
+  - { id: 'latex.\triangle ABC', usefulness: 47, input: '\triangle ABC', explain: 'Triangle' }
+  - { id: 'latex.\lambda^2', usefulness: 46, input: '\lambda^2', explain: 'Lambda, Superscript' }
+  - { id: 'latex.\int_{-1}^1', usefulness: 46, input: '\int_{-1}^1', explain: 'Integral, Superscript, Subscript' }
+  - { id: 'latex.\frac{\pi^2}{12}', usefulness: 46, input: '\frac{\pi^2}{12}', explain: 'Fraction, Pi, Superscript' }
+  - { id: 'latex.\frac{1}{a_n}', usefulness: 45, input: '\frac{1}{a_n}', explain: 'Fraction, Subscript' }
+  - { id: 'latex.\csc^2', usefulness: 45, input: '\csc^2', explain: 'Cosecant, Superscript' }
+  - { id: 'latex.\overline{AB}', usefulness: 45, input: '\overline{AB}', explain: 'Overline' }
+  - { id: 'latex.\frac{\sin x}{x}', usefulness: 45, input: '\frac{\sin x}{x}', explain: 'Fraction, Sine' }
+  - { id: 'latex.\lim_{x \to +\infty}', usefulness: 45, input: '\lim_{x \to +\infty}', explain: 'Limit, Arrow / tends to, Infinity' }
+  - { id: 'latex.\frac{1}{a_1}', usefulness: 45, input: '\frac{1}{a_1}', explain: 'Fraction, Subscript' }
+  - { id: 'latex.\operatorname{Res}', usefulness: 45, input: '\operatorname{Res}', explain: 'Custom operator name' }
+  - { id: 'latex.\lim_{x \to -\infty}', usefulness: 44, input: '\lim_{x \to -\infty}', explain: 'Limit, Arrow / tends to, Infinity' }
+  - { id: 'latex.\cot^2', usefulness: 44, input: '\cot^2', explain: 'Cotangent, Superscript' }
+  - { id: 'latex.e^{i\theta}', usefulness: 44, input: 'e^{i\theta}', explain: 'Theta, Superscript' }
+  - { id: 'latex.\prod_{n=1}^\infty', usefulness: 44, input: '\prod_{n=1}^\infty', explain: 'Product, Infinity, Superscript' }
+  - { id: 'latex.\frac{1}{2 \cdot 3}', usefulness: 43, input: '\frac{1}{2 \cdot 3}', explain: 'Fraction, Centred dot' }
+  - { id: 'latex.\sigma_2', usefulness: 42, input: '\sigma_2', explain: 'Sigma, Subscript' }
+  - { id: 'latex.\mathrm{cyc}', usefulness: 42, input: '\mathrm{cyc}', explain: 'Upright' }
+  - { id: 'latex.a_{n+1}^2', usefulness: 42, input: 'a_{n+1}^2', explain: 'Superscript, Subscript' }
+  - { id: 'latex.\lim_{x \to 0^+}', usefulness: 42, input: '\lim_{x \to 0^+}', explain: 'Limit, Arrow / tends to, Superscript' }
+  - { id: 'latex.\frac{a}{\sqrt{a^2+b^2}}', usefulness: 42, input: '\frac{a}{\sqrt{a^2+b^2}}', explain: 'Fraction, Root, Superscript' }
+  - { id: 'latex.\gamma^2', usefulness: 42, input: '\gamma^2', explain: 'Gamma, Superscript' }
+  - { id: 'latex.\dfrac{x^2}{2}', usefulness: 42, input: '\dfrac{x^2}{2}', explain: 'Display fraction, Superscript' }
+  - { id: 'latex.\dfrac{2\pi}{3}', usefulness: 42, input: '\dfrac{2\pi}{3}', explain: 'Display fraction, Pi' }
+  - { id: 'latex.\sqrt{2\pi}', usefulness: 41, input: '\sqrt{2\pi}', explain: 'Root, Pi' }
+  - { id: 'latex.\operatorname{Re}', usefulness: 41, input: '\operatorname{Re}', explain: 'Custom operator name' }
+  - { id: 'latex.x\gt 0', usefulness: 41, input: 'x\gt 0', explain: 'Greater than' }
+  - { id: 'latex.\dfrac{1}{\sqrt{2}}', usefulness: 41, input: '\dfrac{1}{\sqrt{2}}', explain: 'Display fraction, Root' }
+  - { id: 'latex.\int_0^{+\infty}', usefulness: 41, input: '\int_0^{+\infty}', explain: 'Integral, Infinity, Superscript' }
+  - { id: 'latex.\prod_{k=1}^{n-1}', usefulness: 41, input: '\prod_{k=1}^{n-1}', explain: 'Product, Superscript, Subscript' }
+  - { id: 'latex.\operatorname{Li}_2', usefulness: 41, input: '\operatorname{Li}_2', explain: 'Custom operator name, Subscript' }
+  - { id: 'latex.\epsilon>0', usefulness: 41, input: '\epsilon>0', explain: 'Epsilon' }
+  - { id: 'latex.\rho^2', usefulness: 41, input: '\rho^2', explain: 'Rho, Superscript' }
+  - { id: 'latex.\text{Li}_2', usefulness: 41, input: '\text{Li}_2', explain: 'Text in math, Subscript' }
+  - { id: 'latex.n \times n', usefulness: 40, input: 'n \times n', explain: 'Times' }
+  - { id: 'latex.\gcd(a,b)=1', usefulness: 40, input: '\gcd(a,b)=1', explain: 'GCD' }
+  - { id: 'latex.0 \leq x \leq 1', usefulness: 40, input: '0 \leq x \leq 1', explain: 'Less or equal' }
+  - { id: 'latex.\log_{10}', usefulness: 40, input: '\log_{10}', explain: 'Logarithm, Subscript' }
+  - { id: 'latex.a,b,c \in \mathbb{R}', usefulness: 40, input: 'a,b,c \in \mathbb{R}', explain: 'Element of, Blackboard bold' }
+  - { id: 'latex.\dfrac{\sqrt{3}}{2}', usefulness: 40, input: '\dfrac{\sqrt{3}}{2}', explain: 'Display fraction, Root' }
+  - { id: 'latex.\mathbf{v}_1', usefulness: 40, input: '\mathbf{v}_1', explain: 'Bold, Subscript' }
+  - { id: 'latex.\sum^n_{k=1}', usefulness: 39, input: '\sum^n_{k=1}', explain: 'Sum, Superscript, Subscript' }
+  - { id: 'latex.\frac{a_{n+1}}{a_n}', usefulness: 39, input: '\frac{a_{n+1}}{a_n}', explain: 'Fraction, Subscript' }
+  - { id: 'latex.\sum^\infty_{n=1}', usefulness: 39, input: '\sum^\infty_{n=1}', explain: 'Sum, Infinity, Superscript' }
+  - { id: 'latex.\prod_{cyc}', usefulness: 39, input: '\prod_{cyc}', explain: 'Product, Subscript' }
+  - { id: 'latex.\operatorname{rank}', usefulness: 39, input: '\operatorname{rank}', explain: 'Custom operator name' }
+  - { id: 'latex.\int_{|z|=\epsilon}', usefulness: 38, input: '\int_{|z|=\epsilon}', explain: 'Integral, Epsilon, Subscript' }
+  - { id: 'latex.\frac{1}{\sqrt{1-x^2}}', usefulness: 38, input: '\frac{1}{\sqrt{1-x^2}}', explain: 'Fraction, Root, Superscript' }
+  - { id: 'latex.x,y,z \geq 0', usefulness: 38, input: 'x,y,z \geq 0', explain: 'Greater or equal' }
+  - { id: 'latex.\lim_{x \to a}', usefulness: 38, input: '\lim_{x \to a}', explain: 'Limit, Arrow / tends to, Subscript' }
+  - { id: 'latex.\delta^2', usefulness: 38, input: '\delta^2', explain: 'Delta, Superscript' }
+  - { id: 'latex.\zeta^2', usefulness: 37, input: '\zeta^2', explain: 'Zeta, Superscript' }
+  - { id: 'latex.\sinh^2', usefulness: 37, input: '\sinh^2', explain: 'Hyperbolic sine, Superscript' }
+  - { id: 'latex.\sum_{n=-\infty}^\infty', usefulness: 37, input: '\sum_{n=-\infty}^\infty', explain: 'Sum, Infinity, Superscript' }
+  - { id: 'latex.\cosh^2', usefulness: 37, input: '\cosh^2', explain: 'Hyperbolic cosine, Superscript' }
+  - { id: 'latex.90^\circ', usefulness: 37, input: '90^\circ', explain: 'Composition / degree, Superscript' }
+  - { id: 'latex.\mu_2', usefulness: 37, input: '\mu_2', explain: 'Mu, Subscript' }
+  - { id: 'latex.\cot^{-1}', usefulness: 37, input: '\cot^{-1}', explain: 'Cotangent, Superscript' }
+  - { id: 'latex.\sigma^2', usefulness: 37, input: '\sigma^2', explain: 'Sigma, Superscript' }
+  - { id: 'latex.\tanh^{-1}', usefulness: 36, input: '\tanh^{-1}', explain: 'Hyperbolic tangent, Superscript' }
+  - { id: 'latex.\beta_1', usefulness: 36, input: '\beta_1', explain: 'Beta, Subscript' }
+  - { id: 'latex.\xi^2', usefulness: 36, input: '\xi^2', explain: 'Xi, Superscript' }
+  - { id: 'latex.\frac{1}{\sqrt{1+x^2}}', usefulness: 36, input: '\frac{1}{\sqrt{1+x^2}}', explain: 'Fraction, Root, Superscript' }
+  - { id: 'latex.\sqrt{a_n}', usefulness: 36, input: '\sqrt{a_n}', explain: 'Root, Subscript' }
+  - { id: 'latex.\mathrm{dx}', usefulness: 36, input: '\mathrm{dx}', explain: 'Upright' }
+  - { id: 'latex.\frac{\partial}{\partial x}', usefulness: 36, input: '\frac{\partial}{\partial x}', explain: 'Fraction, Partial' }
+  - { id: 'latex.x \in (0,1)', usefulness: 36, input: 'x \in (0,1)', explain: 'Element of' }
+  - { id: 'latex.\frac{\pi}{2\sqrt{2}}', usefulness: 36, input: '\frac{\pi}{2\sqrt{2}}', explain: 'Fraction, Pi, Root' }
+  - { id: 'latex.\sinh^{-1}', usefulness: 35, input: '\sinh^{-1}', explain: 'Hyperbolic sine, Superscript' }
+  - { id: 'latex.\frac{1}{\sin x}', usefulness: 35, input: '\frac{1}{\sin x}', explain: 'Fraction, Sine' }
+  - { id: 'latex.\lim_{x \to -1}', usefulness: 35, input: '\lim_{x \to -1}', explain: 'Limit, Arrow / tends to, Subscript' }
+  - { id: 'latex.x,y \geq 0', usefulness: 35, input: 'x,y \geq 0', explain: 'Greater or equal' }
+  - { id: 'latex.\phi^2', usefulness: 35, input: '\phi^2', explain: 'Phi, Superscript' }
+  - { id: 'latex.\lim_{x \to \frac{\pi}{2}}', usefulness: 35, input: '\lim_{x \to \frac{\pi}{2}}', explain: 'Limit, Arrow / tends to, Fraction' }
+  - { id: 'latex.\Delta ABC', usefulness: 35, input: '\Delta ABC', explain: 'Capital Delta' }
+  - { id: 'latex.\gamma_1', usefulness: 35, input: '\gamma_1', explain: 'Gamma, Subscript' }
+  - { id: 'latex.\psi_0', usefulness: 35, input: '\psi_0', explain: 'Psi, Subscript' }
+  - { id: 'latex.f:\mathbb{R} \to \mathbb{R}', usefulness: 35, input: 'f:\mathbb{R} \to \mathbb{R}', explain: 'Blackboard bold, Arrow / tends to' }
+  - { id: 'latex.\frac{x}{\sin x}', usefulness: 34, input: '\frac{x}{\sin x}', explain: 'Fraction, Sine' }
+  - { id: 'latex.x \in [0,1]', usefulness: 34, input: 'x \in [0,1]', explain: 'Element of' }
+  - { id: 'latex.\frac{\pi}{\sqrt{2}}', usefulness: 34, input: '\frac{\pi}{\sqrt{2}}', explain: 'Fraction, Pi, Root' }
+  - { id: 'latex.\sqrt{a_1}', usefulness: 34, input: '\sqrt{a_1}', explain: 'Root, Subscript' }
+  - { id: 'latex.\phi_1', usefulness: 34, input: '\phi_1', explain: 'Phi, Subscript' }
+  - { id: 'latex.\mathbb{Q}[x]', usefulness: 34, input: '\mathbb{Q}[x]', explain: 'Blackboard bold' }
+  - { id: 'latex.\frac{\sin x}{\cos x}', usefulness: 34, input: '\frac{\sin x}{\cos x}', explain: 'Fraction, Sine, Cosine' }
+  - { id: 'latex.\pmod{2^n}', usefulness: 34, input: '\pmod{2^n}', explain: 'Mod in parentheses, Superscript' }
+  - { id: 'latex.\dfrac{1}{2^2}', usefulness: 34, input: '\dfrac{1}{2^2}', explain: 'Display fraction, Superscript' }
+  - { id: 'latex.\mu_n', usefulness: 34, input: '\mu_n', explain: 'Mu, Subscript' }
+  - { id: 'latex.\frac{1}{1 \cdot 2 \cdot 3}', usefulness: 33, input: '\frac{1}{1 \cdot 2 \cdot 3}', explain: 'Fraction, Centred dot' }
+  - { id: 'latex.\omega_1', usefulness: 33, input: '\omega_1', explain: 'Omega, Subscript' }
+  - { id: 'latex.3 \mid n', usefulness: 33, input: '3 \mid n', explain: 'Divides' }
+  - { id: 'latex.\varepsilon>0', usefulness: 33, input: '\varepsilon>0', explain: 'Epsilon, variant' }
+  - { id: 'latex.\psi^{(1)}', usefulness: 33, input: '\psi^{(1)}', explain: 'Psi, Superscript' }
+  - { id: 'latex.\frac{-b \pm \sqrt{b^2-4ac}}{2a}', usefulness: 33, input: '\frac{-b \pm \sqrt{b^2-4ac}}{2a}', explain: 'Fraction, Plus-minus, Root' }
+  - { id: 'latex.n\geqslant 1', usefulness: 33, input: 'n\geqslant 1', explain: 'Greater or equal, slanted' }
+  - { id: 'latex.\delta_1', usefulness: 33, input: '\delta_1', explain: 'Delta, Subscript' }
+  - { id: 'latex.p \equiv 1', usefulness: 32, input: 'p \equiv 1', explain: 'Equivalent / congruent' }
+  - { id: 'latex.\sec^{-1}', usefulness: 32, input: '\sec^{-1}', explain: 'Secant, Superscript' }
+  - { id: 'latex.\forall n \in \mathbb{N}', usefulness: 32, input: '\forall n \in \mathbb{N}', explain: 'For all, Element of, Blackboard bold' }
+  - { id: 'latex.\tfrac{\pi}{2}', usefulness: 32, input: '\tfrac{\pi}{2}', explain: 'Text fraction, Pi' }
+  - { id: 'latex.\frac{1 \cdot 3}{2 \cdot 4}', usefulness: 32, input: '\frac{1 \cdot 3}{2 \cdot 4}', explain: 'Fraction, Centred dot' }
+  - { id: 'latex.\varepsilon^2', usefulness: 31, input: '\varepsilon^2', explain: 'Epsilon, variant, Superscript' }
+  - { id: 'latex.\zeta_3', usefulness: 31, input: '\zeta_3', explain: 'Zeta, Subscript' }
+  - { id: 'latex.\vec{AB}', usefulness: 31, input: '\vec{AB}', explain: 'Vector arrow' }
+  - { id: 'latex.\lfloor x\rfloor', usefulness: 31, input: '\lfloor x\rfloor', explain: 'Left floor, Right floor' }
+  - { id: 'latex.p \mid a', usefulness: 31, input: 'p \mid a', explain: 'Divides' }
+  - { id: 'latex.\frac{\sin^2x}{x^2}', usefulness: 31, input: '\frac{\sin^2x}{x^2}', explain: 'Fraction, Sine, Superscript' }
+  - { id: 'latex.\arctan^2', usefulness: 31, input: '\arctan^2', explain: 'Arctangent, Superscript' }
+  - { id: 'latex.\Delta_1', usefulness: 30, input: '\Delta_1', explain: 'Capital Delta, Subscript' }
+  - { id: 'latex.x\not{=}0', usefulness: 30, input: 'x\not{=}0', explain: 'Negation slash' }
+  - { id: 'latex.\angle BAC', usefulness: 30, input: '\angle BAC', explain: 'Angle' }
+  - { id: 'latex.\xi_n', usefulness: 30, input: '\xi_n', explain: 'Xi, Subscript' }
+  - { id: 'latex.\rho_1', usefulness: 29, input: '\rho_1', explain: 'Rho, Subscript' }
+  - { id: 'latex.x\lt 0', usefulness: 29, input: 'x\lt 0', explain: 'Less than' }
+  - { id: 'latex.\frac{1-\cos x}{x^2}', usefulness: 29, input: '\frac{1-\cos x}{x^2}', explain: 'Fraction, Cosine, Superscript' }
+  - { id: 'latex.\bar{z}^2', usefulness: 28, input: '\bar{z}^2', explain: 'Bar, Superscript' }
+  - { id: 'latex.\sin^2x+\cos^2x=1', usefulness: 28, input: '\sin^2x+\cos^2x=1', explain: 'Sine, Cosine, Superscript' }
+  - { id: 'latex.\mathcal{O}_d', usefulness: 28, input: '\mathcal{O}_d', explain: 'Calligraphic, Subscript' }
+  - { id: 'latex.\Gamma_2', usefulness: 28, input: '\Gamma_2', explain: 'Capital Gamma, Subscript' }
+  - { id: 'latex.\arcsin^2', usefulness: 28, input: '\arcsin^2', explain: 'Arcsine, Superscript' }
+  - { id: 'latex.\Gamma^2', usefulness: 28, input: '\Gamma^2', explain: 'Capital Gamma, Superscript' }
+  - { id: 'latex.\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}', usefulness: 27, input: '\int_{-\frac{\pi}{2}}^{\frac{\pi}{2}}', explain: 'Integral, Fraction, Pi' }
+  - { id: 'latex.\frac{2\tan x}{1-\tan^2x}', usefulness: 27, input: '\frac{2\tan x}{1-\tan^2x}', explain: 'Fraction, Tangent, Superscript' }
+  - { id: 'latex.\angle C', usefulness: 27, input: '\angle C', explain: 'Angle' }
+  - { id: 'latex.\cosh^{-1}', usefulness: 27, input: '\cosh^{-1}', explain: 'Hyperbolic cosine, Superscript' }
+  - { id: 'latex.\frac{1}{\sin^4x+\cos^4x}', usefulness: 27, input: '\frac{1}{\sin^4x+\cos^4x}', explain: 'Fraction, Sine, Cosine' }
+  - { id: 'latex.e^{i\frac{2\pi}{3}}', usefulness: 27, input: 'e^{i\frac{2\pi}{3}}', explain: 'Fraction, Pi, Superscript' }
+  - { id: 'latex.\varphi^2', usefulness: 26, input: '\varphi^2', explain: 'Phi, variant, Superscript' }
+  - { id: 'latex.\sqrt{5+\ldots}', usefulness: 26, input: '\sqrt{5+\ldots}', explain: 'Root, Low dots' }
+  - { id: 'latex.\rvert^2', usefulness: 26, input: '\rvert^2', explain: 'Right bar, Superscript' }
+  - { id: 'latex.\frac{a_n}{n^2}', usefulness: 26, input: '\frac{a_n}{n^2}', explain: 'Fraction, Superscript, Subscript' }
+  - { id: 'latex.\frac{\arctan x}{x}', usefulness: 26, input: '\frac{\arctan x}{x}', explain: 'Fraction, Arctangent' }
+  - { id: 'latex.\sum_{k=0}^{\lfloor n/2\rfloor}', usefulness: 26, input: '\sum_{k=0}^{\lfloor n/2\rfloor}', explain: 'Sum, Left floor, Right floor' }
+  - { id: 'latex.x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}', usefulness: 26, input: 'x=\frac{-b \pm \sqrt{b^2-4ac}}{2a}', explain: 'Fraction, Plus-minus, Root' }
+  - { id: 'latex.a^2+b^2+c^2 \geq ab+bc+ca', usefulness: 26, input: 'a^2+b^2+c^2 \geq ab+bc+ca', explain: 'Greater or equal, Superscript' }
+  - { id: 'latex.\varphi_1', usefulness: 26, input: '\varphi_1', explain: 'Phi, variant, Subscript' }
+  - { id: 'latex.\bmod 3', usefulness: 26, input: '\bmod 3', explain: 'Binary mod' }
+  - { id: 'latex.\sqrt{1+\cdots}', usefulness: 25, input: '\sqrt{1+\cdots}', explain: 'Root, Centred dots' }
+  - { id: 'latex.\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}', usefulness: 25, input: '\int_{\frac{\pi}{4}}^{\frac{\pi}{2}}', explain: 'Integral, Fraction, Pi' }
+  - { id: 'latex.\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}', usefulness: 25, input: '\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}', explain: 'Sum, Infinity, Fraction' }
+  - { id: 'latex.\sum_{n=1}^\infty\frac{1}{n^2}', usefulness: 25, input: '\sum_{n=1}^\infty\frac{1}{n^2}', explain: 'Sum, Infinity, Fraction' }
+  - { id: 'latex.A=\begin{pmatrix}a&b\\c&d\end{pmatrix}', usefulness: 25, input: 'A=\begin{pmatrix}a&b\\c&d\end{pmatrix}', explain: 'Matrix' }
+  - { id: 'latex.\lim_{x \to 0}\frac{\sin x}{x}=1', usefulness: 25, input: '\lim_{x \to 0}\frac{\sin x}{x}=1', explain: 'Limit, Arrow / tends to, Fraction' }
+  - { id: 'latex.\mathrm{Res}_{z=0}', usefulness: 25, input: '\mathrm{Res}_{z=0}', explain: 'Upright, Subscript' }
+  - { id: 'latex.(x,y) \to (0,0)', usefulness: 25, input: '(x,y) \to (0,0)', explain: 'Arrow / tends to' }
+  - { id: 'latex.a^2+b^2 \geq 2ab', usefulness: 25, input: 'a^2+b^2 \geq 2ab', explain: 'Greater or equal, Superscript' }
+  - { id: 'latex.\begin{pmatrix}0\\1\end{pmatrix}', usefulness: 25, input: '\begin{pmatrix}0\\1\end{pmatrix}', explain: 'Matrix' }
+  - { id: 'latex.\frac{\ln(k)}{k^2-4}', usefulness: 24, input: '\frac{\ln(k)}{k^2-4}', explain: 'Fraction, Natural log, Superscript' }
+  - { id: 'latex.x_1,x_2,\ldots,x_n', usefulness: 24, input: 'x_1,x_2,\ldots,x_n', explain: 'Low dots, Subscript' }
+  - { id: 'latex.\sin^2\theta+\cos^2\theta=1', usefulness: 24, input: '\sin^2\theta+\cos^2\theta=1', explain: 'Sine, Theta, Cosine' }
+  - { id: 'latex.\gcd(a,b,c)=1', usefulness: 24, input: '\gcd(a,b,c)=1', explain: 'GCD' }
+  - { id: 'latex.\frac{\sin^2x}{\cos^2x}', usefulness: 24, input: '\frac{\sin^2x}{\cos^2x}', explain: 'Fraction, Sine, Cosine' }
+  - { id: 'latex.\frac{\sin(x)}{\cos(x)}', usefulness: 24, input: '\frac{\sin(x)}{\cos(x)}', explain: 'Fraction, Sine, Cosine' }
+  - { id: 'latex.\frac{\sin x}{1+\cos x}', usefulness: 23, input: '\frac{\sin x}{1+\cos x}', explain: 'Fraction, Sine, Cosine' }
+  - { id: 'latex.\int_0^{\frac{1}{\sqrt{2}}}', usefulness: 23, input: '\int_0^{\frac{1}{\sqrt{2}}}', explain: 'Integral, Fraction, Root' }
+  - { id: 'latex.\frac{x_1^2}{a^2}', usefulness: 23, input: '\frac{x_1^2}{a^2}', explain: 'Fraction, Superscript, Subscript' }
+  - { id: 'latex.\frac{\mathrm{d}y}{\mathrm{d}x}', usefulness: 23, input: '\frac{\mathrm{d}y}{\mathrm{d}x}', explain: 'Fraction, Upright' }
+  - { id: 'latex.\frac{x_k}{2^k}', usefulness: 23, input: '\frac{x_k}{2^k}', explain: 'Fraction, Superscript, Subscript' }
+  - { id: 'latex.a\gt b', usefulness: 23, input: 'a\gt b', explain: 'Greater than' }
+  - { id: 'latex.\frac{1-\cos(2x)}{2}', usefulness: 23, input: '\frac{1-\cos(2x)}{2}', explain: 'Fraction, Cosine' }
+  - { id: 'latex.\prod_{i=1}^{n+1}', usefulness: 23, input: '\prod_{i=1}^{n+1}', explain: 'Product, Superscript, Subscript' }
+  - { id: 'latex.\frac{\sin x-x}{x^3}', usefulness: 23, input: '\frac{\sin x-x}{x^3}', explain: 'Fraction, Sine, Superscript' }
+  - { id: 'latex.a,b,c \in \mathbb{R^+}', usefulness: 22, input: 'a,b,c \in \mathbb{R^+}', explain: 'Element of, Blackboard bold, Superscript' }
+  - { id: 'latex.a^2+b^2+c^2 \geq a+b+c', usefulness: 22, input: 'a^2+b^2+c^2 \geq a+b+c', explain: 'Greater or equal, Superscript' }
+  - { id: 'latex.\dfrac{a_{n+1}}{a_n}', usefulness: 22, input: '\dfrac{a_{n+1}}{a_n}', explain: 'Display fraction, Subscript' }
+  - { id: 'latex.\sum_{1 \leq i<j \leq n}', usefulness: 22, input: '\sum_{1 \leq i<j \leq n}', explain: 'Sum, Less or equal, Subscript' }
+  - { id: 'latex.\begin{bmatrix}1\\0\\0\end{bmatrix}', usefulness: 22, input: '\begin{bmatrix}1\\0\\0\end{bmatrix}', explain: 'Matrix' }
+  - { id: 'latex.\sqrt{\cdots}', usefulness: 22, input: '\sqrt{\cdots}', explain: 'Root, Centred dots' }
+  - { id: 'latex.\sim _0', usefulness: 22, input: '\sim _0', explain: 'Similar / distributed as, Subscript' }
+  - { id: 'latex.(x,y) \neq (0,0)', usefulness: 22, input: '(x,y) \neq (0,0)', explain: 'Not equal' }
+  - { id: 'latex.1\bmod 4', usefulness: 22, input: '1\bmod 4', explain: 'Binary mod' }
+  - { id: 'latex.\triangle{ABC}', usefulness: 22, input: '\triangle{ABC}', explain: 'Triangle' }
+  - { id: 'latex.x=r\cos\theta,y=r\sin\theta', usefulness: 22, input: 'x=r\cos\theta,y=r\sin\theta', explain: 'Cosine, Theta, Sine' }
+  - { id: 'latex.\frac{\tan A+\tan B}{1-\tan A\tan B}', usefulness: 22, input: '\frac{\tan A+\tan B}{1-\tan A\tan B}', explain: 'Fraction, Tangent' }
+  - { id: 'latex.\frac{\partial^2u}{\partial x^2}', usefulness: 22, input: '\frac{\partial^2u}{\partial x^2}', explain: 'Fraction, Partial, Superscript' }
+  - { id: 'latex.\frac{x-\sin x}{x^3}', usefulness: 22, input: '\frac{x-\sin x}{x^3}', explain: 'Fraction, Sine, Superscript' }
+  - { id: 'latex.\det A', usefulness: 21, input: '\det A', explain: 'Determinant' }
+  - { id: 'latex.c=\min\{a,b,c\}', usefulness: 21, input: 'c=\min\{a,b,c\}', explain: 'Minimum, Left brace, Right brace' }
+  - { id: 'latex.a\lt b', usefulness: 21, input: 'a\lt b', explain: 'Less than' }
+  - { id: 'latex.\frac{\operatorname{d}y\left(x\right)}{\operatorname{d}x}', usefulness: 20, input: '\frac{\operatorname{d}y\left(x\right)}{\operatorname{d}x}', explain: 'Fraction, Custom operator name, Auto-sized brackets' }
+  - { id: 'latex.x \mapsto \frac{1}{x}', usefulness: 20, input: 'x \mapsto \frac{1}{x}', explain: 'Maps to, Fraction' }
+  - { id: 'latex.P(k) \implies P(k+1)', usefulness: 20, input: 'P(k) \implies P(k+1)', explain: 'Implies' }
+  - { id: 'latex.\sim _\infty', usefulness: 19, input: '\sim _\infty', explain: 'Similar / distributed as, Infinity, Subscript' }
+  - { id: 'latex.f\left(x\right)', usefulness: 19, input: 'f\left(x\right)', explain: 'Auto-sized brackets' }
+  - { id: 'latex.\det A=1', usefulness: 19, input: '\det A=1', explain: 'Determinant' }
+  - { id: 'latex.x \mapsto 1/x', usefulness: 18, input: 'x \mapsto 1/x', explain: 'Maps to' }
+  - { id: 'latex.\forall x', usefulness: 18, input: '\forall x', explain: 'For all' }
+  - { id: 'latex.\lvert x\rvert<1', usefulness: 18, input: '\lvert x\rvert<1', explain: 'Left bar, Right bar' }
+  - { id: 'latex.a\not{=}b', usefulness: 17, input: 'a\not{=}b', explain: 'Negation slash' }
+  - { id: 'latex.c=\min(a,b,c)', usefulness: 17, input: 'c=\min(a,b,c)', explain: 'Minimum' }
+  - { id: 'latex.\csc^{-1}', usefulness: 16, input: '\csc^{-1}', explain: 'Cosecant, Superscript' }
+  - { id: 'latex.x,y,z\geqslant 0', usefulness: 16, input: 'x,y,z\geqslant 0', explain: 'Greater or equal, slanted' }
+  - { id: 'latex.\arcsin x', usefulness: 16, input: '\arcsin x', explain: 'Arcsine' }
+  - { id: 'latex.\therefore\frac{0}{0}=0', usefulness: 15, input: '\therefore\frac{0}{0}=0', explain: 'Therefore, Fraction' }
+  - { id: 'latex.n \in \mathbb{N} \cup \{0\}', usefulness: 14, input: 'n \in \mathbb{N} \cup \{0\}', explain: 'Element of, Blackboard bold, Union' }
+  - { id: 'latex.x \in (-\infty,-2] \cup [1,\infty)', usefulness: 14, input: 'x \in (-\infty,-2] \cup [1,\infty)', explain: 'Element of, Infinity, Union' }
+  - { id: 'latex.\sum_{0\leqslant k}', usefulness: 14, input: '\sum_{0\leqslant k}', explain: 'Sum, Less or equal, slanted, Subscript' }
+  - { id: 'latex.\arccos^2', usefulness: 14, input: '\arccos^2', explain: 'Arccosine, Superscript' }
+  - { id: 'latex.\sin x \approx x', usefulness: 13, input: '\sin x \approx x', explain: 'Sine, Approximately equal' }
+  - { id: 'latex.\sum_{n\leqslant x}', usefulness: 13, input: '\sum_{n\leqslant x}', explain: 'Sum, Less or equal, slanted, Subscript' }
+  - { id: 'latex.\arccos(x)', usefulness: 13, input: '\arccos(x)', explain: 'Arccosine' }
+  - { id: 'latex.\langle x_n\rangle', usefulness: 13, input: '\langle x_n\rangle', explain: 'Left angle bracket, Right angle bracket, Subscript' }
+  - { id: 'latex.\rangle^2', usefulness: 12, input: '\rangle^2', explain: 'Right angle bracket, Superscript' }

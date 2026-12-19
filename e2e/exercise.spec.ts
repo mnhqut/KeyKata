@@ -26,16 +26,18 @@ test('editor shortcuts: correct answers advance, a wrong key explains itself', a
   }
 });
 
-test('latex: typing the source completes the exercise', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'LaTeX' }).click();
-  for (let i = 1; i <= 2; i++) {
-    await expect(page.locator('footer')).toContainText(`${i} / 20`);
-    await expect(feedback(page)).toHaveText('');
-    await page.keyboard.type(await page.locator('.answer .source').innerText());
-    await expect(feedback(page)).toHaveText('✓ Correct');
-  }
-});
+for (const name of ['LaTeX formulas', 'LaTeX symbols', 'LaTeX text']) {
+  test(`${name}: typing the source completes the exercise`, async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name, exact: true }).click();
+    for (let i = 1; i <= 2; i++) {
+      await expect(page.locator('footer')).toContainText(`${i} / 20`);
+      await expect(feedback(page)).toHaveText('');
+      await page.keyboard.type(await page.locator('.answer .source').innerText());
+      await expect(feedback(page)).toHaveText('✓ Correct');
+    }
+  });
+}
 
 test('pause chord and session summary', async ({ page }) => {
   await page.goto('/');

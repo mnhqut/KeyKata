@@ -39,6 +39,13 @@ describe('personal best', () => {
     expect(recordAttempt(history, attempt('x', 1500))).toBe(true);
     expect(history.get('x').bestMs).toBe(1500);
   });
+
+  it('compares template attempts per character, since their text varies', () => {
+    const history = new Map();
+    recordAttempt(history, { ...attempt('t', 2000), text: 'abcd' });
+    expect(recordAttempt(history, { ...attempt('t', 3000), text: 'abcdefgh' })).toBe(true);
+    expect(history.get('t').bestMs).toBe(375);
+  });
 });
 
 describe('summarise', () => {

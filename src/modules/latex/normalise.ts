@@ -16,9 +16,24 @@ export function tokenize(source: string): string[] {
   return tokens;
 }
 
-/** Normalised form: whitespace ignored and braces around a single token removed, so x^2 = x^{2} = x^{ 2 }. */
+/** Commands that render the same: either spelling is accepted. Keep in step with the pack generator. */
+export const SYNONYMS: Record<string, string> = {
+  '\\le': '\\leq',
+  '\\ge': '\\geq',
+  '\\ne': '\\neq',
+  '\\rightarrow': '\\to',
+  '\\gets': '\\leftarrow',
+  '\\lbrace': '\\{',
+  '\\rbrace': '\\}',
+  '\\dots': '\\ldots',
+  '\\wedge': '\\land',
+  '\\vee': '\\lor',
+  '\\Bbb': '\\mathbb',
+};
+
+/** Normalised form: whitespace ignored, braces around a single token removed and synonyms unified, so x^2 = x^{2}. */
 export function normalise(source: string): string[] {
-  const tokens = tokenize(source);
+  const tokens = tokenize(source).map((t) => SYNONYMS[t] ?? t);
   for (let i = 0; i + 2 < tokens.length; ) {
     const single = tokens[i + 1] !== '{' && tokens[i + 1] !== '}';
     if (tokens[i] === '{' && single && tokens[i + 2] === '}') {

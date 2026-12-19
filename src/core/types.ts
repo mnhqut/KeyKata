@@ -13,7 +13,10 @@ export interface SkillItem<S> {
   usefulness: number;
   answer: Answer;
   setup: S;
+  /** Empty when the input speaks for itself (a common word): views then show nothing and labels use the input. */
   explain: string;
+  /** Template items: answer text is drawn from slots when shown (see template.ts); `answer` holds the template. */
+  template?: string;
 }
 
 /** Everything skill-specific lives behind this interface; the core loop never branches on module id. */
@@ -53,4 +56,6 @@ export interface Attempt {
   tDone: number;
   errors: number;
   keystrokes: { key: string; t: number }[];
+  /** Concrete text of a template item; its timing is compared per character because the text varies. */
+  text?: string;
 }

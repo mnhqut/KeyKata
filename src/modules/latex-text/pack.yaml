@@ -1,0 +1,59 @@
+# Document markup (text mode). input = the taught source, typed on one line; runs of whitespace are loosened.
+# usefulness = hand estimate of how often the command appears in papers and notes.
+version: "1"
+items:
+  # Structure
+  - { id: latex-text.section, usefulness: 95, tags: [structure], input: '\section{Introduction}', explain: Section heading }
+  - { id: latex-text.subsection, usefulness: 90, tags: [structure], input: '\subsection{Results}', explain: Subsection heading }
+  - { id: latex-text.subsubsection, usefulness: 55, tags: [structure], input: '\subsubsection{Details}', explain: Third-level heading }
+  - { id: latex-text.section-star, usefulness: 50, tags: [structure], input: '\section*{Acknowledgements}', explain: Unnumbered section }
+  - { id: latex-text.paragraph, usefulness: 40, tags: [structure], input: '\paragraph{Remark} Text follows.', explain: Run-in paragraph heading }
+  - { id: latex-text.title, usefulness: 50, tags: [preamble], input: '\title{Lecture Notes}', explain: Document title }
+  - { id: latex-text.author, usefulness: 45, tags: [preamble], input: '\author{Ada Lovelace}', explain: Author }
+  - { id: latex-text.documentclass, usefulness: 70, tags: [preamble], input: '\documentclass{article}', explain: Document class }
+  - { id: latex-text.usepackage, usefulness: 75, tags: [preamble], input: '\usepackage{amsmath}', explain: Load a package }
+  - { id: latex-text.abstract, usefulness: 50, tags: [environment], input: '\begin{abstract} We study typing. \end{abstract}', explain: Abstract }
+
+  # Emphasis
+  - { id: latex-text.textbf, usefulness: 90, tags: [font], input: '\textbf{important}', explain: Bold }
+  - { id: latex-text.emph, usefulness: 85, tags: [font], input: '\emph{note}', explain: Emphasis }
+  - { id: latex-text.textit, usefulness: 75, tags: [font], input: '\textit{italic}', explain: Italic }
+  - { id: latex-text.texttt, usefulness: 65, tags: [font], input: '\texttt{main.tex}', explain: Typewriter }
+  - { id: latex-text.underline, usefulness: 40, tags: [font], input: '\underline{key point}', explain: Underline }
+  - { id: latex-text.textsc, usefulness: 25, tags: [font], input: '\textsc{Small Caps}', explain: Small capitals }
+
+  # Lists
+  - { id: latex-text.itemize, usefulness: 90, tags: [environment, list], input: '\begin{itemize} \item One \item Two \end{itemize}', explain: Bulleted list }
+  - { id: latex-text.enumerate, usefulness: 85, tags: [environment, list], input: '\begin{enumerate} \item First \item Second \end{enumerate}', explain: Numbered list }
+  - { id: latex-text.description, usefulness: 40, tags: [environment, list], input: '\begin{description} \item[Term] Its meaning. \end{description}', explain: Description list }
+
+  # References
+  - { id: latex-text.cite, usefulness: 85, tags: [reference], input: '\cite{knuth1984}', explain: Citation }
+  - { id: latex-text.label, usefulness: 85, tags: [reference], input: '\label{sec:intro}', explain: Label to refer to }
+  - { id: latex-text.ref, usefulness: 85, tags: [reference], input: 'Section~\ref{sec:intro}', explain: Reference with a non-breaking space }
+  - { id: latex-text.eqref, usefulness: 70, tags: [reference], input: 'by~\eqref{eq:main}', explain: Equation reference }
+  - { id: latex-text.footnote, usefulness: 65, tags: [reference], input: 'Text.\footnote{See the appendix.}', explain: Footnote }
+  - { id: latex-text.href, usefulness: 60, tags: [reference], input: '\href{https://ctan.org}{CTAN}', explain: Link with text }
+  - { id: latex-text.url, usefulness: 55, tags: [reference], input: '\url{https://ctan.org}', explain: Bare link }
+
+  # Math in text
+  - { id: latex-text.inline-math, usefulness: 90, tags: [math], input: 'The area is $\pi r^2$.', explain: Inline math }
+  - { id: latex-text.equation, usefulness: 85, tags: [math, environment], input: '\begin{equation} E = mc^2 \end{equation}', explain: Numbered equation }
+  - { id: latex-text.equation-star, usefulness: 60, tags: [math, environment], input: '\begin{equation*} a^2 + b^2 = c^2 \end{equation*}', explain: Unnumbered equation }
+  - { id: latex-text.align, usefulness: 75, tags: [math, environment], input: '\begin{align} a &= b \\ c &= d \end{align}', explain: Aligned equations }
+
+  # Floats and layout
+  - { id: latex-text.figure, usefulness: 70, tags: [environment, float], input: '\begin{figure} \centering \includegraphics[width=0.5\textwidth]{plot.png} \caption{Results} \end{figure}', explain: Figure with caption }
+  - { id: latex-text.tabular, usefulness: 65, tags: [environment, table], input: '\begin{tabular}{lr} Item & Cost \\ Tea & 3 \end{tabular}', explain: Table }
+  - { id: latex-text.center, usefulness: 50, tags: [environment], input: '\begin{center} Centred text \end{center}', explain: Centred block }
+  - { id: latex-text.quote, usefulness: 40, tags: [environment], input: '\begin{quote} To be or not to be. \end{quote}', explain: Quotation block }
+  - { id: latex-text.linebreak, usefulness: 55, tags: [layout], input: 'First line \\ second line', explain: Line break }
+
+  # Typography
+  - { id: latex-text.quotes, usefulness: 50, tags: [typography], input: '``quoted''''', explain: Curly quotes }
+  - { id: latex-text.en-dash, usefulness: 45, tags: [typography], input: 'pages 10--20', explain: En dash for ranges }
+  - { id: latex-text.em-dash, usefulness: 35, tags: [typography], input: 'Wait---really?', explain: Em dash }
+  - { id: latex-text.percent, usefulness: 55, tags: [typography], input: '50\% of \$10', explain: Escaped percent and dollar }
+  - { id: latex-text.ampersand, usefulness: 45, tags: [typography], input: 'R\&D', explain: Escaped ampersand }
+  - { id: latex-text.ldots, usefulness: 50, tags: [typography], input: 'and so on\ldots', explain: Ellipsis }
+  - { id: latex-text.latex-logo, usefulness: 30, tags: [typography], input: '\LaTeX{} is fun', explain: LaTeX logo }

@@ -6,6 +6,7 @@ import { latex } from '.';
 import { applyLatex } from './model';
 import { normalise, sameLatex, tokenize } from './normalise';
 import packYaml from './pack.yaml?raw';
+import symbolsYaml from './symbols.yaml?raw';
 import { renderPartial } from './render';
 
 describe('normalise', () => {
@@ -16,6 +17,8 @@ describe('normalise', () => {
     ['\\sqrt{x}', '\\sqrt x'],
     ['\\lim_{x \\to 0}', '\\lim_{x\\to 0}'],
     ['{{a}}', 'a'],
+    ['x \\le y', 'x \\leq y'],
+    ['\\Bbb R', '\\mathbb{R}'],
   ])('%s ≡ %s', (a, b) => {
     expect(sameLatex(a, b)).toBe(true);
   });
@@ -58,11 +61,14 @@ describe('applyLatex', () => {
   });
 });
 
-describe('latex pack', () => {
-  const pack = loadPack(latex, packYaml);
+describe.each([
+  ['formulas', packYaml, 250],
+  ['symbols', symbolsYaml, 150],
+])('latex %s pack', (_, yaml, size) => {
+  const pack = loadPack(latex, yaml);
 
-  it('loads about 30 items', () => {
-    expect(pack.items.length).toBeGreaterThanOrEqual(30);
+  it('loads its items', () => {
+    expect(pack.items.length).toBeGreaterThanOrEqual(size);
   });
 
   it.each(pack.items.map((item) => [item.id, item] as const))('%s renders fully', (_, item) => {

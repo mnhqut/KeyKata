@@ -4,14 +4,14 @@
 
   let {
     summary,
-    explain,
+    label,
     newBests,
     remindExport,
     onExport,
     onImport,
   }: {
     summary: SessionSummary;
-    explain: (itemId: string) => string;
+    label: (itemId: string, text?: string) => string;
     newBests: string[];
     remindExport: boolean;
     onExport: () => void;
@@ -30,13 +30,13 @@
   {#if newBests.length}
     <h3>New personal bests</h3>
     <ul>
-      {#each newBests as id (id)}<li>{explain(id)}</li>{/each}
+      {#each newBests as id (id)}<li>{label(id)}</li>{/each}
     </ul>
   {/if}
 
   <h3>Slowest</h3>
   <ul>
-    {#each summary.slowest as a (a.tDone)}<li>{explain(a.itemId)} — {seconds(attemptMs(a))}</li>{/each}
+    {#each summary.slowest as a (a.tDone)}<li>{label(a.itemId, a.text)} — {seconds(attemptMs(a))}</li>{/each}
   </ul>
 
   {#if remindExport}

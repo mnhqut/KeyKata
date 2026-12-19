@@ -1,0 +1,186 @@
+# Generated from Math StackExchange posts (StackMathQA, CC BY 4.0; posts CC BY-SA).
+# input = the taught LaTeX source. Matching is normalised: whitespace, braces around one token and
+# synonyms (\le = \leq) are ignored.
+# usefulness = log of how many posts use the command.
+version: "1"
+items:
+  - { id: latex.sym.sqrt, usefulness: 100, input: '\sqrt{x}', explain: 'Square root' }
+  - { id: latex.sym.sin, usefulness: 92, input: '\sin', explain: 'Sine' }
+  - { id: latex.sym.cos, usefulness: 91, input: '\cos', explain: 'Cosine' }
+  - { id: latex.sym.pi, usefulness: 90, input: '\pi', explain: 'Pi' }
+  - { id: latex.sym.int, usefulness: 89, input: '\int', explain: 'Integral' }
+  - { id: latex.sym.geq, usefulness: 88, input: '\geq', explain: 'Greater or equal' }
+  - { id: latex.sym.sum, usefulness: 88, input: '\sum', explain: 'Sum' }
+  - { id: latex.sym.infty, usefulness: 88, input: '\infty', explain: 'Infinity' }
+  - { id: latex.sym.cdot, usefulness: 86, input: '\cdot', explain: 'Centred dot' }
+  - { id: latex.sym.leq, usefulness: 85, input: '\leq', explain: 'Less or equal' }
+  - { id: latex.sym.to, usefulness: 84, input: '\to', explain: 'Arrow / tends to' }
+  - { id: latex.sym.theta, usefulness: 82, input: '\theta', explain: 'Theta' }
+  - { id: latex.sym.in, usefulness: 80, input: '\in', explain: 'Element of' }
+  - { id: latex.sym.lim, usefulness: 79, input: '\lim', explain: 'Limit' }
+  - { id: latex.sym.equiv, usefulness: 78, input: '\equiv', explain: 'Equivalent / congruent' }
+  - { id: latex.sym.tan, usefulness: 78, input: '\tan', explain: 'Tangent' }
+  - { id: latex.sym.mathbb, usefulness: 78, input: '\mathbb{R}', explain: 'Blackboard bold' }
+  - { id: latex.sym.text, usefulness: 77, input: '\text{if}', explain: 'Text in math' }
+  - { id: latex.sym.alpha, usefulness: 77, input: '\alpha', explain: 'Alpha' }
+  - { id: latex.sym.ln, usefulness: 76, input: '\ln', explain: 'Natural log' }
+  - { id: latex.sym.implies, usefulness: 75, input: '\implies', explain: 'Implies' }
+  - { id: latex.sym.cdots, usefulness: 74, input: '\cdots', explain: 'Centred dots' }
+  - { id: latex.sym.log, usefulness: 72, input: '\log', explain: 'Logarithm' }
+  - { id: latex.sym.pm, usefulness: 72, input: '\pm', explain: 'Plus-minus' }
+  - { id: latex.sym.ldots, usefulness: 71, input: '\ldots', explain: 'Low dots' }
+  - { id: latex.sym.times, usefulness: 71, input: '\times', explain: 'Times' }
+  - { id: latex.sym.neq, usefulness: 68, input: '\neq', explain: 'Not equal' }
+  - { id: latex.sym.Rightarrow, usefulness: 68, input: '\Rightarrow', explain: 'Double arrow right' }
+  - { id: latex.sym.beta, usefulness: 68, input: '\beta', explain: 'Beta' }
+  - { id: latex.sym.mathrm, usefulness: 66, input: '\mathrm{d}', explain: 'Upright' }
+  - { id: latex.sym.lambda, usefulness: 64, input: '\lambda', explain: 'Lambda' }
+  - { id: latex.sym.arctan, usefulness: 63, input: '\arctan', explain: 'Arctangent' }
+  - { id: latex.sym.sec, usefulness: 63, input: '\sec', explain: 'Secant' }
+  - { id: latex.sym.lfloor, usefulness: 62, input: '\lfloor', explain: 'Left floor' }
+  - { id: latex.sym.rfloor, usefulness: 62, input: '\rfloor', explain: 'Right floor' }
+  - { id: latex.sym.epsilon, usefulness: 62, input: '\epsilon', explain: 'Epsilon' }
+  - { id: latex.sym.circ, usefulness: 62, input: '\circ', explain: 'Composition / degree' }
+  - { id: latex.sym.mid, usefulness: 61, input: '\mid', explain: 'Divides' }
+  - { id: latex.sym.phi, usefulness: 61, input: '\phi', explain: 'Phi' }
+  - { id: latex.sym.iff, usefulness: 60, input: '\iff', explain: 'If and only if' }
+  - { id: latex.sym.mathbf, usefulness: 60, input: '\mathbf{x}', explain: 'Bold' }
+  - { id: latex.sym.gamma, usefulness: 59, input: '\gamma', explain: 'Gamma' }
+  - { id: latex.sym.cot, usefulness: 59, input: '\cot', explain: 'Cotangent' }
+  - { id: latex.sym.prod, usefulness: 58, input: '\prod', explain: 'Product' }
+  - { id: latex.sym.delta, usefulness: 58, input: '\delta', explain: 'Delta' }
+  - { id: latex.sym.omega, usefulness: 56, input: '\omega', explain: 'Omega' }
+  - { id: latex.sym.lt, usefulness: 55, input: '\lt', explain: 'Less than' }
+  - { id: latex.sym.operatorname, usefulness: 55, input: '\operatorname{rank}', explain: 'Custom operator name' }
+  - { id: latex.sym.approx, usefulness: 54, input: '\approx', explain: 'Approximately equal' }
+  - { id: latex.sym.gt, usefulness: 54, input: '\gt', explain: 'Greater than' }
+  - { id: latex.sym.zeta, usefulness: 54, input: '\zeta', explain: 'Zeta' }
+  - { id: latex.sym.forall, usefulness: 54, input: '\forall', explain: 'For all' }
+  - { id: latex.sym.Gamma, usefulness: 53, input: '\Gamma', explain: 'Capital Gamma' }
+  - { id: latex.sym.Delta, usefulness: 53, input: '\Delta', explain: 'Capital Delta' }
+  - { id: latex.sym.gcd, usefulness: 53, input: '\gcd', explain: 'GCD' }
+  - { id: latex.sym.overline, usefulness: 53, input: '\overline{z}', explain: 'Overline' }
+  - { id: latex.sym.mathcal, usefulness: 52, input: '\mathcal{F}', explain: 'Calligraphic' }
+  - { id: latex.sym.arcsin, usefulness: 52, input: '\arcsin', explain: 'Arcsine' }
+  - { id: latex.sym.angle, usefulness: 51, input: '\angle', explain: 'Angle' }
+  - { id: latex.sym.bmod, usefulness: 51, input: '\bmod', explain: 'Binary mod' }
+  - { id: latex.sym.varphi, usefulness: 50, input: '\varphi', explain: 'Phi, variant' }
+  - { id: latex.sym.exp, usefulness: 50, input: '\exp', explain: 'Exponential' }
+  - { id: latex.sym.triangle, usefulness: 50, input: '\triangle', explain: 'Triangle' }
+  - { id: latex.sym.sigma, usefulness: 50, input: '\sigma', explain: 'Sigma' }
+  - { id: latex.sym.det, usefulness: 49, input: '\det', explain: 'Determinant' }
+  - { id: latex.sym.sim, usefulness: 49, input: '\sim', explain: 'Similar / distributed as' }
+  - { id: latex.sym.csc, usefulness: 49, input: '\csc', explain: 'Cosecant' }
+  - { id: latex.sym.varepsilon, usefulness: 48, input: '\varepsilon', explain: 'Epsilon, variant' }
+  - { id: latex.sym.geqslant, usefulness: 48, input: '\geqslant', explain: 'Greater or equal, slanted' }
+  - { id: latex.sym.partial, usefulness: 48, input: '\partial', explain: 'Partial' }
+  - { id: latex.sym.psi, usefulness: 48, input: '\psi', explain: 'Psi' }
+  - { id: latex.sym.not, usefulness: 47, input: '\not\equiv', explain: 'Negation slash' }
+  - { id: latex.sym.Leftrightarrow, usefulness: 47, input: '\Leftrightarrow', explain: 'Double arrow both ways' }
+  - { id: latex.sym.rho, usefulness: 47, input: '\rho', explain: 'Rho' }
+  - { id: latex.sym.sinh, usefulness: 47, input: '\sinh', explain: 'Hyperbolic sine' }
+  - { id: latex.sym.cosh, usefulness: 46, input: '\cosh', explain: 'Hyperbolic cosine' }
+  - { id: latex.sym.mu, usefulness: 46, input: '\mu', explain: 'Mu' }
+  - { id: latex.sym.leqslant, usefulness: 46, input: '\leqslant', explain: 'Less or equal, slanted' }
+  - { id: latex.sym.therefore, usefulness: 46, input: '\therefore', explain: 'Therefore' }
+  - { id: latex.sym.bar, usefulness: 45, input: '\bar{x}', explain: 'Bar' }
+  - { id: latex.sym.vec, usefulness: 45, input: '\vec{v}', explain: 'Vector arrow' }
+  - { id: latex.sym.mapsto, usefulness: 45, input: '\mapsto', explain: 'Maps to' }
+  - { id: latex.sym.min, usefulness: 44, input: '\min', explain: 'Minimum' }
+  - { id: latex.sym.Longrightarrow, usefulness: 43, input: '\Longrightarrow', explain: 'Long double arrow' }
+  - { id: latex.sym.vdots, usefulness: 43, input: '\vdots', explain: 'Vertical dots' }
+  - { id: latex.sym.arccos, usefulness: 42, input: '\arccos', explain: 'Arccosine' }
+  - { id: latex.sym.rvert, usefulness: 42, input: '\rvert', explain: 'Right bar' }
+  - { id: latex.sym.lvert, usefulness: 42, input: '\lvert', explain: 'Left bar' }
+  - { id: latex.sym.max, usefulness: 42, input: '\max', explain: 'Maximum' }
+  - { id: latex.sym.cup, usefulness: 41, input: '\cup', explain: 'Union' }
+  - { id: latex.sym.xi, usefulness: 41, input: '\xi', explain: 'Xi' }
+  - { id: latex.sym.rangle, usefulness: 40, input: '\rangle', explain: 'Right angle bracket' }
+  - { id: latex.sym.ell, usefulness: 40, input: '\ell', explain: 'Script l' }
+  - { id: latex.sym.prime, usefulness: 40, input: '\prime', explain: 'Prime' }
+  - { id: latex.sym.rceil, usefulness: 39, input: '\rceil', explain: 'Right ceiling' }
+  - { id: latex.sym.langle, usefulness: 39, input: '\langle', explain: 'Left angle bracket' }
+  - { id: latex.sym.lceil, usefulness: 39, input: '\lceil', explain: 'Left ceiling' }
+  - { id: latex.sym.cap, usefulness: 38, input: '\cap', explain: 'Intersection' }
+  - { id: latex.sym.land, usefulness: 38, input: '\land', explain: 'Logical and' }
+  - { id: latex.sym.ddots, usefulness: 37, input: '\ddots', explain: 'Diagonal dots' }
+  - { id: latex.sym.nabla, usefulness: 37, input: '\nabla', explain: 'Nabla' }
+  - { id: latex.sym.tanh, usefulness: 36, input: '\tanh', explain: 'Hyperbolic tangent' }
+  - { id: latex.sym.mp, usefulness: 36, input: '\mp', explain: 'Minus-plus' }
+  - { id: latex.sym.eta, usefulness: 36, input: '\eta', explain: 'Eta' }
+  - { id: latex.sym.Phi, usefulness: 36, input: '\Phi', explain: 'Capital Phi' }
+  - { id: latex.sym.tau, usefulness: 36, input: '\tau', explain: 'Tau' }
+  - { id: latex.sym.iint, usefulness: 35, input: '\iint', explain: 'Double integral' }
+  - { id: latex.sym.hat, usefulness: 35, input: '\hat{x}', explain: 'Hat' }
+  - { id: latex.sym.Re, usefulness: 34, input: '\Re', explain: 'Real part' }
+  - { id: latex.sym.nmid, usefulness: 34, input: '\nmid', explain: 'Does not divide' }
+  - { id: latex.sym.longrightarrow, usefulness: 33, input: '\longrightarrow', explain: 'Long arrow' }
+  - { id: latex.sym.star, usefulness: 33, input: '\star', explain: 'Star' }
+  - { id: latex.sym.exists, usefulness: 33, input: '\exists', explain: 'Exists' }
+  - { id: latex.sym.oint, usefulness: 33, input: '\oint', explain: 'Contour integral' }
+  - { id: latex.sym.underline, usefulness: 32, input: '\underline{x}', explain: 'Underline' }
+  - { id: latex.sym.dot, usefulness: 32, input: '\dot{x}', explain: 'Dot (time derivative)' }
+  - { id: latex.sym.arg, usefulness: 31, input: '\arg', explain: 'Argument' }
+  - { id: latex.sym.lor, usefulness: 31, input: '\lor', explain: 'Logical or' }
+  - { id: latex.sym.nu, usefulness: 31, input: '\nu', explain: 'Nu' }
+  - { id: latex.sym.square, usefulness: 31, input: '\square', explain: 'Square' }
+  - { id: latex.sym.overrightarrow, usefulness: 31, input: '\overrightarrow{AB}', explain: 'Arrow over' }
+  - { id: latex.sym.setminus, usefulness: 30, input: '\setminus', explain: 'Set difference' }
+  - { id: latex.sym.bullet, usefulness: 30, input: '\bullet', explain: 'Bullet' }
+  - { id: latex.sym.Im, usefulness: 30, input: '\Im', explain: 'Imaginary part' }
+  - { id: latex.sym.Sigma, usefulness: 29, input: '\Sigma', explain: 'Capital Sigma' }
+  - { id: latex.sym.Omega, usefulness: 29, input: '\Omega', explain: 'Capital Omega' }
+  - { id: latex.sym.notin, usefulness: 29, input: '\notin', explain: 'Not an element of' }
+  - { id: latex.sym.subset, usefulness: 28, input: '\subset', explain: 'Subset' }
+  - { id: latex.sym.ast, usefulness: 28, input: '\ast', explain: 'Asterisk operator' }
+  - { id: latex.sym.chi, usefulness: 28, input: '\chi', explain: 'Chi' }
+  - { id: latex.sym.Theta, usefulness: 27, input: '\Theta', explain: 'Capital Theta' }
+  - { id: latex.sym.lbrace, usefulness: 27, input: '\{', explain: 'Left brace' }
+  - { id: latex.sym.Pr, usefulness: 27, input: '\Pr', explain: 'Probability' }
+  - { id: latex.sym.boldsymbol, usefulness: 26, input: '\boldsymbol{\alpha}', explain: 'Bold symbol' }
+  - { id: latex.sym.cong, usefulness: 25, input: '\cong', explain: 'Congruent / isomorphic' }
+  - { id: latex.sym.tilde, usefulness: 25, input: '\tilde{x}', explain: 'Tilde' }
+  - { id: latex.sym.iiint, usefulness: 25, input: '\iiint', explain: 'Triple integral' }
+  - { id: latex.sym.simeq, usefulness: 24, input: '\simeq', explain: 'Asymptotically equal' }
+  - { id: latex.sym.perp, usefulness: 24, input: '\perp', explain: 'Perpendicular' }
+  - { id: latex.sym.sup, usefulness: 24, input: '\sup', explain: 'Supremum' }
+  - { id: latex.sym.rbrace, usefulness: 24, input: '\}', explain: 'Right brace' }
+  - { id: latex.sym.dagger, usefulness: 24, input: '\dagger', explain: 'Dagger' }
+  - { id: latex.sym.mathscr, usefulness: 24, input: '\mathscr{L}', explain: 'Script' }
+  - { id: latex.sym.Lambda, usefulness: 23, input: '\Lambda', explain: 'Capital Lambda' }
+  - { id: latex.sym.top, usefulness: 23, input: '\top', explain: 'Top / transpose' }
+  - { id: latex.sym.ker, usefulness: 23, input: '\ker', explain: 'Kernel' }
+  - { id: latex.sym.mathfrak, usefulness: 23, input: '\mathfrak{g}', explain: 'Fraktur' }
+  - { id: latex.sym.deg, usefulness: 23, input: '\deg', explain: 'Degree' }
+  - { id: latex.sym.kappa, usefulness: 23, input: '\kappa', explain: 'Kappa' }
+  - { id: latex.sym.leftrightarrow, usefulness: 23, input: '\leftrightarrow', explain: 'Arrow both ways' }
+  - { id: latex.sym.subseteq, usefulness: 22, input: '\subseteq', explain: 'Subset or equal' }
+  - { id: latex.sym.div, usefulness: 22, input: '\div', explain: 'Division sign' }
+  - { id: latex.sym.Psi, usefulness: 22, input: '\Psi', explain: 'Capital Psi' }
+  - { id: latex.sym.Pi, usefulness: 22, input: '\Pi', explain: 'Capital Pi' }
+  - { id: latex.sym.dim, usefulness: 22, input: '\dim', explain: 'Dimension' }
+  - { id: latex.sym.because, usefulness: 22, input: '\because', explain: 'Because' }
+  - { id: latex.sym.leftarrow, usefulness: 20, input: '\leftarrow', explain: 'Arrow left' }
+  - { id: latex.sym.uparrow, usefulness: 20, input: '\uparrow', explain: 'Up arrow' }
+  - { id: latex.sym.oplus, usefulness: 20, input: '\oplus', explain: 'Direct sum' }
+  - { id: latex.sym.otimes, usefulness: 20, input: '\otimes', explain: 'Tensor product' }
+  - { id: latex.sym.widehat, usefulness: 20, input: '\widehat{AB}', explain: 'Wide hat' }
+  - { id: latex.sym.inf, usefulness: 20, input: '\inf', explain: 'Infimum' }
+  - { id: latex.sym.limsup, usefulness: 19, input: '\limsup', explain: 'Limit superior' }
+  - { id: latex.sym.vartheta, usefulness: 18, input: '\vartheta', explain: 'Theta, variant' }
+  - { id: latex.sym.lVert, usefulness: 18, input: '\lVert', explain: 'Left norm' }
+  - { id: latex.sym.rVert, usefulness: 18, input: '\rVert', explain: 'Right norm' }
+  - { id: latex.sym.ddot, usefulness: 17, input: '\ddot{x}', explain: 'Double dot' }
+  - { id: latex.sym.backslash, usefulness: 16, input: '\backslash', explain: 'Backslash' }
+  - { id: latex.sym.bigcup, usefulness: 15, input: '\bigcup', explain: 'Big union' }
+  - { id: latex.sym.Leftarrow, usefulness: 15, input: '\Leftarrow', explain: 'Double arrow left' }
+  - { id: latex.sym.liminf, usefulness: 15, input: '\liminf', explain: 'Limit inferior' }
+  - { id: latex.sym.downarrow, usefulness: 14, input: '\downarrow', explain: 'Down arrow' }
+  - { id: latex.sym.emptyset, usefulness: 14, input: '\emptyset', explain: 'Empty set' }
+  - { id: latex.sym.parallel, usefulness: 14, input: '\parallel', explain: 'Parallel' }
+  - { id: latex.sym.bot, usefulness: 12, input: '\bot', explain: 'Bottom' }
+  - { id: latex.sym.ll, usefulness: 12, input: '\ll', explain: 'Much less than' }
+  - { id: latex.sym.gg, usefulness: 12, input: '\gg', explain: 'Much greater than' }
+  - { id: latex.sym.propto, usefulness: 11, input: '\propto', explain: 'Proportional to' }
+  - { id: latex.sym.iota, usefulness: 10, input: '\iota', explain: 'Iota' }
+  - { id: latex.sym.bigcap, usefulness: 9, input: '\bigcap', explain: 'Big intersection' }

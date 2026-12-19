@@ -41,3 +41,18 @@ describe('generator', () => {
     }
   });
 });
+
+describe('buildWeights options', () => {
+  it('multiplies by the boost, missing ids counting as 1', () => {
+    const weights = buildWeights(items, { alpha: 1, boost: new Map([['b', 3]]) });
+    expect([...weights.values()]).toEqual([100, 150, 10]);
+  });
+
+  it('gives template items their share of the total, whatever their number', () => {
+    const many = [...items, { id: 't1', usefulness: 60, template: '{w}' }, { id: 't2', usefulness: 20, template: '{w}' }];
+    const weights = buildWeights(many, { alpha: 1, templateShare: 0.25 });
+    const total = [...weights.values()].reduce((s, w) => s + w, 0);
+    expect((weights.get('t1')! + weights.get('t2')!) / total).toBeCloseTo(0.25);
+    expect(weights.get('t1')! / weights.get('t2')!).toBeCloseTo(3);
+  });
+});

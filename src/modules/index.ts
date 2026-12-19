@@ -4,8 +4,12 @@ import { editorText } from './editor-text';
 import editorYaml from './editor-text/pack.yaml?raw';
 import { latex } from './latex';
 import latexYaml from './latex/pack.yaml?raw';
+import latexSymbolsYaml from './latex/symbols.yaml?raw';
+import { latexText } from './latex-text';
+import latexTextYaml from './latex-text/pack.yaml?raw';
 import { typing } from './typing';
 import typingEnYaml from './typing/en.yaml?raw';
+import typingFrAccentsYaml from './typing/fr-accents.yaml?raw';
 import typingFrYaml from './typing/fr.yaml?raw';
 
 /** One selectable practice track: a module with one content pack. A module can back several skills (typing EN/FR). */
@@ -23,7 +27,11 @@ function skill<S>(id: string, title: string, module: SkillModule<S>, yaml: strin
 // Module state types differ; the core only passes each module's own state back to it.
 export const SKILLS: Skill<any>[] = [
   skill('editor-text', 'Text editing', editorText, editorYaml),
-  skill('latex', 'LaTeX', latex, latexYaml),
+  // 'latex' keeps its id so formula history from before the split still counts.
+  skill('latex', 'LaTeX formulas', latex, latexYaml),
+  skill('latex-symbols', 'LaTeX symbols', latex, latexSymbolsYaml),
+  skill('latex-text', 'LaTeX text', latexText, latexTextYaml),
   skill('typing-en', 'Typing EN', typing, typingEnYaml),
   skill('typing-fr', 'Typing FR', typing, typingFrYaml),
+  skill('typing-fr-accents', 'FR accents', typing, typingFrAccentsYaml),
 ];

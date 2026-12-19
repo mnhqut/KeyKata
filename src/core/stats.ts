@@ -3,6 +3,7 @@ import type { Attempt } from './types';
 export interface ItemHistory {
   /** Consecutive clean attempts, most recent last. */
   cleanStreak: number;
+  /** Best attemptCost: whole milliseconds, or per character for template items. */
   bestMs: number | null;
 }
 
@@ -12,12 +13,14 @@ export type RevealLevel = 'visible' | 'delayed' | 'hidden';
 export const CLEAN_PER_LEVEL = 3;
 
 export const attemptMs = (a: Attempt) => a.tDone - a.tShow;
+/** Comparable cost: template attempts vary in length, so they are compared per character. */
+export const attemptCost = (a: Attempt) => (a.text === undefined ? attemptMs(a) : attemptMs(a) / [...a.text].length);
 export const isClean = (a: Attempt) => a.errors === 0 && a.preferred;
 
 /** Folds one attempt into the history; returns true when it set a new personal best. */
 export function recordAttempt(history: Map<string, ItemHistory>, a: Attempt): boolean {
   const h = history.get(a.itemId) ?? { cleanStreak: 0, bestMs: null };
-  const ms = attemptMs(a);
+  const ms = attemptCost(a);
   const newBest = h.bestMs !== null && ms < h.bestMs;
   history.set(a.itemId, {
     cleanStreak: isClean(a) ? h.cleanStreak + 1 : 0,

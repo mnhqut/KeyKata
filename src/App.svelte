@@ -11,7 +11,10 @@
     SESSION_LENGTHS,
     SPEEDS,
   } from './core/settings';
+  import { instantiate, itemLabel } from './core/pack';
   import { buildHistory, recordAttempt, revealLevel, summarise, type ItemHistory } from './core/stats';
+  import { expandTemplate } from './core/template';
+  import { bigramSlowness, weaknessBoost } from './core/weakness';
   import { exportAttempts, importAttempts, moduleAttempts, requestPersistentStorage, saveAttempt } from './core/storage';
   import type { Attempt, SkillItem } from './core/types';
   import { SKILLS, type Skill } from './modules';
@@ -88,11 +91,16 @@
     ready = false;
     item = null;
     clearTimeout(revealTimer);
-    history = buildHistory(await moduleAttempts(skill.id));
+    const past = await moduleAttempts(skill.id);
+    history = buildHistory(past);
     sessionId = crypto.randomUUID();
     seed = Math.floor(Math.random() * 2 ** 32);
     rand = mulberry32(seed);
-    weights = buildWeights(skill.pack.items, { alpha: 1 });
+    weights = buildWeights(skill.pack.items, {
+      alpha: 1,
+      templateShare: skill.pack.templateShare,
+      boost: textModule ? weakness(past) : undefined,
+    });
     attempts = [];
     newBests = [];
     finished = false;
@@ -101,9 +109,28 @@
     ready = true;
   }
 
+  /** Text items with fixed text, for bigram statistics (a template's text lives on each attempt instead). */
+  function fixedText(it: SkillItem<S> | undefined): string | null {
+    return it && it.template === undefined && it.answer.kind === 'text' ? it.answer.text : null;
+  }
+
+  /** Items full of the bigrams this user types slowly come up more often. */
+  function weakness(past: Attempt[]): Map<string, number> {
+    const slowness = bigramSlowness(past, (a) => a.text ?? fixedText(byId.get(a.itemId)));
+    const items = skill.pack.items.flatMap((it) => {
+      const text = fixedText(it);
+      return text === null ? [] : [{ id: it.id, text }];
+    });
+    return weaknessBoost(items, slowness);
+  }
+
   function nextExercise() {
     const next = byId.get(pickNext(rand, weights, item?.id ?? null))!;
-    startExercise(next);
+    startExercise(
+      next.template === undefined
+        ? next
+        : instantiate(skill.module, next, expandTemplate(next.template, rand, skill.pack.slots)),
+    );
   }
 
   function startExercise(next: SkillItem<S>) {
@@ -189,6 +216,7 @@
       tDone: now,
       errors: j.errors,
       keystrokes: j.keystrokes,
+      ...(it.template !== undefined && it.answer.kind === 'text' && { text: it.answer.text }),
     };
     await saveAttempt(attempt);
     if (recordAttempt(history, attempt) && !newBests.includes(it.id)) newBests = [...newBests, it.id];
@@ -334,7 +362,10 @@
   {#if finished}
     <Summary
       summary={summarise(attempts)}
-      explain={(id) => byId.get(id)?.explain ?? id}
+      label={(id, text) => {
+        const it = byId.get(id);
+        return it ? itemLabel(it, text) : id;
+      }}
       {newBests}
       remindExport={settings.sessionsSinceExport >= EXPORT_REMINDER_EVERY}
       onExport={exportData}
@@ -359,7 +390,7 @@
       </section>
     {/if}
 
-    <p class="explain">{item.explain} <span class="tier">{tier(item.usefulness)}</span></p>
+    <p class="explain">{item.explain ? `${item.explain} ` : ''}<span class="tier">{tier(item.usefulness)}</span></p>
     <p class="feedback" role="status">{feedback?.message ?? ''}</p>
     {#if !skill.module.answerInView}
       <Keycaps answer={item.answer} progress={frame.progress} shown={answerShown} />
