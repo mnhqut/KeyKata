@@ -93,3 +93,51 @@ test('typing FR: composed characters (dead keys, input methods) are accepted', a
   await page.keyboard.type(await page.locator('.stage.you .words').innerText());
   await expect(feedback(page)).toHaveText('✓ Correct');
 });
+
+test('chords: playing every tone on the QWERTY piano completes, a wrong key is marked', async ({ page }) => {
+  const { midiPc, parseNote, PIANO_KEYS, pitchClass } = await import('../src/modules/theory/music');
+  const codeOfPc = (pc: number) => PIANO_KEYS.find((k) => midiPc(k.midi) === pc)!.code;
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Chords' }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
+    const pcs = (await page.locator('.answer .source').innerText()).split(' ').map((n) => pitchClass(parseNote(n)));
+    const wrongPc = [...Array(12).keys()].find((pc) => !pcs.includes(pc))!;
+    await page.keyboard.press(codeOfPc(wrongPc));
+    await expect(page.locator('.stage.you .typo')).toContainText('is not in');
+    for (const pc of pcs) await page.keyboard.press(codeOfPc(pc));
+    await expect(feedback(page)).toHaveText('✓ Correct');
+  }
+});
+
+test('note reading: the staff note played on the piano completes, a wrong key is marked', async ({ page }) => {
+  const { midiPc, parseNote, PIANO_KEYS, pitchClass } = await import('../src/modules/theory/music');
+  const codeOfPc = (pc: number) => PIANO_KEYS.find((k) => midiPc(k.midi) === pc)!.code;
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Note reading' }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
+    const pc = pitchClass(parseNote((await page.locator('.answer .source').innerText()).replace(/\d$/, '')));
+    await page.keyboard.press(codeOfPc((pc + 1) % 12));
+    await expect(page.locator('.stage.you .typo')).toContainText('is not the note shown');
+    await page.keyboard.press(codeOfPc(pc));
+    await expect(feedback(page)).toHaveText('✓ Correct');
+  }
+});
+
+test('ear training: wrong Enter guess is flagged and typing the answer completes', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Ear training', exact: true }).click();
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.locator('footer')).toContainText(`${i} / 20`);
+    await expect(feedback(page)).toHaveText('');
+    const answer = await page.locator('.answer .source').innerText();
+    await page.keyboard.type('zzz');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.stage.you .typo')).toContainText('zzz');
+    await page.keyboard.type(answer);
+    await expect(feedback(page)).toHaveText('✓ Correct');
+  }
+});

@@ -1,5 +1,7 @@
 import { loadPack, type Pack } from '../core/pack';
 import type { SkillModule } from '../core/types';
+import { ear } from './ear';
+import { earPackYaml } from './ear/pack';
 import { editorText } from './editor-text';
 import editorYaml from './editor-text/pack.yaml?raw';
 import { latex } from './latex';
@@ -7,6 +9,8 @@ import latexYaml from './latex/pack.yaml?raw';
 import latexSymbolsYaml from './latex/symbols.yaml?raw';
 import { latexText } from './latex-text';
 import latexTextYaml from './latex-text/pack.yaml?raw';
+import { theory } from './theory';
+import { chordPackYaml, notePackYaml } from './theory/pack';
 import { typing } from './typing';
 import typingEnYaml from './typing/en.yaml?raw';
 import typingFrAccentsYaml from './typing/fr-accents.yaml?raw';
@@ -34,4 +38,7 @@ export const SKILLS: Skill<any>[] = [
   skill('typing-en', 'Typing EN', typing, typingEnYaml),
   skill('typing-fr', 'Typing FR', typing, typingFrYaml),
   skill('typing-fr-accents', 'FR accents', typing, typingFrAccentsYaml),
+  skill('chords', 'Chords', theory, chordPackYaml()),
+  skill('notes', 'Note reading', theory, notePackYaml()),
+  skill('ear', 'Ear training', ear, earPackYaml()),
 ];

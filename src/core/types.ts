@@ -38,6 +38,8 @@ export interface SkillModule<S> {
   answerInView?: boolean;
   /** Milliseconds per demo step at 1× speed. */
   demoStepMs: number;
+  /** Optional module-specific weakness weighting from past attempts (overrides default bigram slowness). */
+  weakness?(attempts: Attempt[], items: SkillItem<S>[]): Map<string, number>;
   View: Component<{ state: S; demo: boolean }>;
 }
 

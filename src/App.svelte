@@ -99,7 +99,11 @@
     weights = buildWeights(skill.pack.items, {
       alpha: 1,
       templateShare: skill.pack.templateShare,
-      boost: textModule ? weakness(past) : undefined,
+      boost: skill.module.weakness
+        ? skill.module.weakness(past, skill.pack.items)
+        : textModule
+          ? weakness(past)
+          : undefined,
     });
     attempts = [];
     newBests = [];
@@ -266,7 +270,7 @@
     if (id === 'Tab') return reveal(!answerShown);
 
     const input: KeyInput = { chord, text: textModule ? textFromEvent(e) : null };
-    if (textModule && input.text === null && id !== 'Backspace') return;
+    if (textModule && input.text === null && id !== 'Backspace' && id !== 'Enter') return;
     handleInput(input);
   }
 
