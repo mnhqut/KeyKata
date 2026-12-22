@@ -9,6 +9,8 @@ import latexYaml from './latex/pack.yaml?raw';
 import latexSymbolsYaml from './latex/symbols.yaml?raw';
 import { latexText } from './latex-text';
 import latexTextYaml from './latex-text/pack.yaml?raw';
+import { linearAlgebra } from './linear-algebra';
+import { linearAlgebraPackYaml } from './linear-algebra/pack';
 import { theory } from './theory';
 import { chordPackYaml, notePackYaml } from './theory/pack';
 import { typing } from './typing';
@@ -41,4 +43,5 @@ export const SKILLS: Skill<any>[] = [
   skill('chords', 'Chords', theory, chordPackYaml()),
   skill('notes', 'Note reading', theory, notePackYaml()),
   skill('ear', 'Ear training', ear, earPackYaml()),
+  skill('linear-algebra', 'Linear Algebra', linearAlgebra, linearAlgebraPackYaml()),
 ];

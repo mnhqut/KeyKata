@@ -58,6 +58,7 @@
   let userState = $state.raw<S | null>(null);
   let answerShown = $state(true);
   let paused = $state(false);
+  let autoPaused = false;
   /** Focused hidden textarea: dead keys and input methods (IME) only compose text inside an editable element. */
   let sink: HTMLTextAreaElement;
   let feedback = $state<{ kind: 'ok' | 'wrong'; message: string } | null>(null);
@@ -196,9 +197,25 @@
 
   function togglePause() {
     if (finished) return;
+    autoPaused = false;
     paused = !paused;
     // Paused time is not stored: resuming restarts the current attempt.
     if (!paused && item) startExercise(item);
+  }
+
+  function onWindowBlur() {
+    if (finished || paused) return;
+    autoPaused = true;
+    paused = true;
+  }
+
+  function onWindowFocus() {
+    if (autoPaused && paused && !finished) {
+      autoPaused = false;
+      paused = false;
+      if (item) startExercise(item);
+    }
+    if (!isFormControl(document.activeElement)) sink.focus();
   }
 
   async function finish(now: number) {
@@ -253,6 +270,7 @@
   }
 
   function onKeydown(e: KeyboardEvent) {
+    if (isFormControl(e.target)) return;
     const chord = chordFromEvent(e);
     if (!chord) return;
     const id = chordId(chord);
@@ -316,13 +334,18 @@
     (e.currentTarget as HTMLElement).blur();
     sink.focus();
   }
+
+  /** Let native form controls rendered inside a module view keep focus and receive typing. */
+  function isFormControl(el: EventTarget | null): boolean {
+    return el instanceof Element && el !== sink && el.closest('input, select, textarea') !== null;
+  }
 </script>
 
 <svelte:window
   onkeydown={onKeydown}
-  onblur={() => !finished && (paused = true)}
-  onfocus={() => sink.focus()}
-  onpointerup={() => sink.focus()}
+  onblur={onWindowBlur}
+  onfocus={onWindowFocus}
+  onpointerup={(e) => !isFormControl(e.target) && sink.focus()}
 />
 
 <textarea

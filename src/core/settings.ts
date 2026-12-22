@@ -33,6 +33,9 @@ export function loadSettings(): Settings {
 
 export function saveSettings(settings: Settings): void {
   localStorage.setItem(KEY, JSON.stringify(settings));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('keykata:settings', { detail: settings }));
+  }
 }
 
 export function cycle<T>(values: readonly T[], current: T): T {
