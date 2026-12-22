@@ -1,3 +1,5 @@
+import { recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import {
   applyDijkstra,
   applyKruskal,
@@ -345,6 +347,13 @@ export function declareGraphDone() {
       return;
     }
     graphStore.done = true;
+    recordChallengeOutcome('graphs-dijkstra', graphStore.hintsUsed === 0);
+    void recordWorkspaceAttempt({
+      module: 'graphs-dijkstra',
+      itemId: `dijkstra-${graphStore.round}`,
+      correct: true,
+      errors: graphStore.hintsUsed,
+    });
     graphStore.statusMsg = {
       kind: 'ok',
       text: `✓ Correct! All shortest paths from A match optimal distances${graphStore.hintsUsed ? ` (${graphStore.hintsUsed} hints)` : ''}.`,
@@ -370,6 +379,13 @@ export function declareGraphDone() {
     return;
   }
   graphStore.done = true;
+  recordChallengeOutcome('graphs-mst', graphStore.hintsUsed === 0);
+  void recordWorkspaceAttempt({
+    module: 'graphs-mst',
+    itemId: `${graphStore.mstAlgo}-${graphStore.round}`,
+    correct: true,
+    errors: graphStore.hintsUsed,
+  });
   graphStore.statusMsg = {
     kind: 'ok',
     text: `✓ Optimal MST! Total weight = ${actual}${graphStore.hintsUsed ? ` (${graphStore.hintsUsed} hints)` : ''}.`,

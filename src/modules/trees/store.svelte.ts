@@ -1,3 +1,5 @@
+import { recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import {
   applyTreeMove,
   formatTreeMove,
@@ -133,6 +135,13 @@ export function submitTreeMove(move: TreeMove): boolean {
     treeStore.showHint = false;
     if (isTreeSolved(next)) {
       treeStore.done = true;
+      recordChallengeOutcome(`trees-${treeStore.topic}`, treeStore.hintsUsed === 0);
+      void recordWorkspaceAttempt({
+        module: `trees-${treeStore.topic}`,
+        itemId: `${treeStore.topic}-${treeStore.round}`,
+        correct: true,
+        errors: treeStore.hintsUsed,
+      });
       treeStore.statusMsg = {
         kind: 'ok',
         text: `✓ ${treeStore.topic === 'avl' ? 'AVL' : 'Red-Black'} tree is balanced in ${treeStore.stack.length - 1} step${treeStore.stack.length - 1 === 1 ? '' : 's'}!`,
@@ -172,6 +181,13 @@ export function declareTreeBalanced() {
   if (!cur) return;
   if (isTreeSolved(cur)) {
     treeStore.done = true;
+    recordChallengeOutcome(`trees-${treeStore.topic}`, treeStore.hintsUsed === 0);
+    void recordWorkspaceAttempt({
+      module: `trees-${treeStore.topic}`,
+      itemId: `${treeStore.topic}-${treeStore.round}`,
+      correct: true,
+      errors: treeStore.hintsUsed,
+    });
     const steps = treeStore.stack.length - 1;
     treeStore.statusMsg = {
       kind: 'ok',

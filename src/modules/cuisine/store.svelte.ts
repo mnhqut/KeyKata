@@ -1,3 +1,5 @@
+import { isChallengeActiveFor, nextRoundRng, recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import { DISHES, filterDishes, type Dish } from './catalog';
 import {
   evaluateImpostor,
@@ -98,19 +100,23 @@ export function toggleTagDrawer() {
 }
 
 export function generateCuisineRound() {
-  const pool = activeDishPool();
+  const skillId = `cuisine-${cuisineStore.topic}`;
+  const inChallenge = isChallengeActiveFor(skillId);
+  const rng = nextRoundRng(skillId);
+  const pool = inChallenge ? DISHES : activeDishPool();
   const effectivePool = pool.length >= 5 || (cuisineStore.topic === 'impostor' && pool.length >= 1) ? pool : DISHES;
+  const activeWeakness = inChallenge ? new Map<string, number>() : weaknessMap;
 
   let nextRound: CuisineRound;
   let seedId: string;
   if (cuisineStore.topic === 'match') {
-    nextRound = generateMatchRound(effectivePool, Math.random, weaknessMap, cuisineStore.lastSeedId);
+    nextRound = generateMatchRound(effectivePool, rng, activeWeakness, cuisineStore.lastSeedId);
     seedId = nextRound.correctIds[0] ?? '';
   } else if (cuisineStore.topic === 'impostor') {
-    nextRound = generateImpostorRound(effectivePool, Math.random, weaknessMap, cuisineStore.lastSeedId);
+    nextRound = generateImpostorRound(effectivePool, rng, activeWeakness, cuisineStore.lastSeedId);
     seedId = nextRound.dish.id;
   } else {
-    nextRound = generateRevealRound(effectivePool, Math.random, weaknessMap, cuisineStore.lastSeedId);
+    nextRound = generateRevealRound(effectivePool, rng, activeWeakness, cuisineStore.lastSeedId);
     seedId = nextRound.dish.id;
   }
 
@@ -144,6 +150,13 @@ export function toggleOptionKey(key: string) {
 
 function recordOutcome(correct: boolean, dishIds: string[]) {
   cuisineStore.attemptCount += 1;
+  const skillId = `cuisine-${cuisineStore.topic}`;
+  recordChallengeOutcome(skillId, correct);
+  void recordWorkspaceAttempt({
+    module: skillId,
+    itemId: dishIds[0] ?? `round-${cuisineStore.round}`,
+    correct,
+  });
   if (correct) {
     cuisineStore.solvedCount += 1;
     cuisineStore.streak += 1;

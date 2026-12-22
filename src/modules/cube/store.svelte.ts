@@ -1,3 +1,5 @@
+import { nextRoundRng, recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import {
   BASIC_CASES,
   buildCaseCube,
@@ -99,14 +101,15 @@ export function toggleShow2d() {
 
 export function generateCubeCase(specificId?: string) {
   const pool = casesForTopic(cubeStore.topic);
+  const rng = nextRoundRng(`cube-${cubeStore.topic}`);
   let chosen: CubeCase;
   if (specificId) {
     chosen = pool.find((c) => c.id === specificId) ?? pool[0];
   } else {
     const others = pool.length > 1 ? pool.filter((c) => c.id !== cubeStore.activeCase?.id) : pool;
-    chosen = others[Math.floor(Math.random() * others.length)];
+    chosen = others[Math.floor(rng() * others.length)];
   }
-  const auf = (cubeStore.topic === 'pll' ? Math.floor(Math.random() * 4) : 0) as 0 | 1 | 2 | 3;
+  const auf = (cubeStore.topic === 'pll' ? Math.floor(rng() * 4) : 0) as 0 | 1 | 2 | 3;
   cubeStore.round += 1;
   cubeStore.activeCase = chosen;
   cubeStore.aufTurn = auf;
@@ -140,6 +143,12 @@ export function commitCubeMove(move: CubeMove) {
   if (cubeStore.mode === 'demo' && cubeStore.topic !== 'pll' && isGoalReached(next)) {
     cubeStore.done = true;
     cubeStore.streak += 1;
+    recordChallengeOutcome(`cube-${cubeStore.topic}`, true);
+    void recordWorkspaceAttempt({
+      module: `cube-${cubeStore.topic}`,
+      itemId: cubeStore.activeCase?.id ?? `round-${cubeStore.round}`,
+      correct: true,
+    });
     cubeStore.statusMsg = {
       kind: 'ok',
       text: `✓ Solved in ${cubeStore.moveLog.length} move${cubeStore.moveLog.length === 1 ? '' : 's'}! (${formatAlg(cubeStore.moveLog)})`,
@@ -161,6 +170,12 @@ export function checkCubeSolved() {
   if (isGoalReached(cur)) {
     cubeStore.done = true;
     cubeStore.streak += 1;
+    recordChallengeOutcome(`cube-${cubeStore.topic}`, true);
+    void recordWorkspaceAttempt({
+      module: `cube-${cubeStore.topic}`,
+      itemId: cubeStore.activeCase?.id ?? `round-${cubeStore.round}`,
+      correct: true,
+    });
     cubeStore.statusMsg = {
       kind: 'ok',
       text: `✓ Solved in ${cubeStore.moveLog.length} move${cubeStore.moveLog.length === 1 ? '' : 's'}!`,
@@ -185,6 +200,12 @@ export function submitPllGuess(guessRaw: string): boolean {
   if (guess === active.code.toLowerCase()) {
     cubeStore.done = true;
     cubeStore.streak += 1;
+    recordChallengeOutcome(`cube-${cubeStore.topic}`, true);
+    void recordWorkspaceAttempt({
+      module: `cube-${cubeStore.topic}`,
+      itemId: active.id,
+      correct: true,
+    });
     cubeStore.statusMsg = {
       kind: 'ok',
       text: `✓ Correct! ${active.name} — ${active.chunks.map((c) => `(${c})`).join(' ')}`,

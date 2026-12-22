@@ -210,3 +210,43 @@ test('fallacies: Spot the Fallacies and Guard Check keyboard flows', async ({ pa
   await page.keyboard.press('1');
   await expect(page.locator('.guard-explain')).toBeVisible();
 });
+
+test('shareable #skill URL, Home Hub, How it works guide, and light/dark theme toggle', async ({ page }) => {
+  await page.goto('/#skill=graphs-dijkstra');
+  await expect(page.locator('.breadcrumb')).toContainText('Dijkstra');
+
+  // Toggle "How it works" guide
+  await page.getByRole('button', { name: /How it works/ }).click();
+  await expect(page.getByRole('complementary', { name: /Guide for Dijkstra/ })).toBeVisible();
+
+  // Toggle light theme
+  await page.getByRole('button', { name: 'Toggle theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+
+  // Open Home Hub via KeyKata logo and jump to Cuisine
+  await page.getByRole('button', { name: 'KeyKata', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Welcome to KeyKata' })).toBeVisible();
+  await page.locator('.hub .skill-row', { hasText: 'Find the Dishes' }).click();
+  await expect(page.locator('.breadcrumb')).toContainText('Find the Dishes');
+  await expect(page).toHaveURL(/#skill=cuisine-match$/);
+});
+
+test('classroom challenge: seeded URL, QR modal, and Wordle-style scorecard', async ({ page }) => {
+  await page.goto('/#skill=fallacy-guard&seed=42424&n=2&mode=practice');
+  await expect(page.locator('.chal-badge')).toContainText('Challenge #42424');
+
+  // Complete 2 seeded rounds
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await page.keyboard.press('1');
+  await page.getByRole('button', { name: /Next Round/ }).first().click();
+  await page.keyboard.press('2');
+
+  // Scorecard appears with Wordle-style summary
+  await expect(page.locator('.score-preview')).toContainText('KeyKata 🏆 Guard Check #42424');
+  await expect(page.getByRole('button', { name: /Copy Result/ })).toBeVisible();
+
+  // Open Classroom Challenge QR modal from header
+  await page.getByRole('button', { name: /Challenge/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Classroom Challenge' })).toBeVisible();
+  await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
+});

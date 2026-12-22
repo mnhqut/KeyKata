@@ -1,3 +1,5 @@
+import { isChallengeActiveFor, nextRoundRng, recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import { filterPassages, GUARD_PASSAGES, SPOT_PASSAGES, type FallacyPassage } from './catalog';
 import {
   evaluateSpot,
@@ -123,14 +125,21 @@ export function toggleFilterDrawer() {
 }
 
 export function generateFallacyRound() {
+  const skillId = `fallacy-${fallacyStore.topic}`;
+  const inChallenge = isChallengeActiveFor(skillId);
+  const rng = nextRoundRng(skillId);
+  if (inChallenge && fallacyStore.playMode !== 'practice') {
+    fallacyStore.playMode = 'practice';
+  }
   const base = fallacyStore.topic === 'spot' ? SPOT_PASSAGES : GUARD_PASSAGES;
-  const filtered = activePassagePool();
+  const filtered = inChallenge ? base : activePassagePool();
   const effectivePool = filtered.length > 0 ? filtered : base;
+  const activeWeakness = inChallenge ? new Map<string, number>() : weaknessMap;
 
   const nextRound: FallacyRound =
     fallacyStore.topic === 'spot'
-      ? generateSpotRound(effectivePool, Math.random, weaknessMap, fallacyStore.lastPassageId)
-      : generateGuardRound(effectivePool, Math.random, weaknessMap, fallacyStore.lastPassageId);
+      ? generateSpotRound(effectivePool, rng, activeWeakness, fallacyStore.lastPassageId)
+      : generateGuardRound(effectivePool, rng, activeWeakness, fallacyStore.lastPassageId);
 
   fallacyStore.round += 1;
   fallacyStore.activeRound = nextRound;
@@ -169,6 +178,13 @@ export function toggleSpotValid() {
 
 function recordOutcome(correct: boolean, passageId: string, fallacyIds: string[]) {
   fallacyStore.attemptCount += 1;
+  const skillId = `fallacy-${fallacyStore.topic}`;
+  recordChallengeOutcome(skillId, correct);
+  void recordWorkspaceAttempt({
+    module: skillId,
+    itemId: passageId,
+    correct,
+  });
   if (correct) {
     fallacyStore.solvedCount += 1;
     fallacyStore.streak += 1;

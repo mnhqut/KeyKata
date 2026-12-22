@@ -1,15 +1,26 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { buildChallengeHash, parseChallengeUrl, type ChallengeConfig } from './core/challenge';
+  import {
+    challengeStore,
+    exitChallenge,
+    isChallengeActiveFor,
+    recordChallengeOutcome,
+    restartChallenge,
+    startChallenge,
+  } from './core/challenge.svelte';
   import { KeysJudge, TextJudge, type Judge } from './core/exercise';
   import { buildWeights, mulberry32, pickNext, tier } from './core/generator';
   import { chordFromEvent, chordId, chordLabels, inputFromText, textFromEvent, type KeyInput } from './core/keyspec';
   import {
+    applyTheme,
     cycle,
     EXPORT_REMINDER_EVERY,
     loadSettings,
     saveSettings,
     SESSION_LENGTHS,
     SPEEDS,
+    THEMES,
   } from './core/settings';
   import { instantiate, itemLabel } from './core/pack';
   import { buildHistory, recordAttempt, revealLevel, summarise, type ItemHistory } from './core/stats';
@@ -18,7 +29,11 @@
   import { exportAttempts, importAttempts, moduleAttempts, requestPersistentStorage, saveAttempt } from './core/storage';
   import type { Attempt, SkillItem } from './core/types';
   import { findSkillMeta, loadSkill, SKILL_LIST, type Skill } from './modules';
+  import ChallengeBar from './ui/ChallengeBar.svelte';
+  import ChallengeModal from './ui/ChallengeModal.svelte';
+  import HomeHub from './ui/HomeHub.svelte';
   import Keycaps from './ui/Keycaps.svelte';
+  import SkillGuide from './ui/SkillGuide.svelte';
   import SkillNav from './ui/SkillNav.svelte';
   import Summary from './ui/Summary.svelte';
 
@@ -34,12 +49,47 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let settings = $state(loadSettings());
+  function skillIdFromUrl(): string | null {
+    if (typeof window === 'undefined') return null;
+    const hashMatch = window.location.hash.match(/^#skill=([^&]+)/);
+    const querySkill = new URLSearchParams(window.location.search).get('skill');
+    const raw = hashMatch ? decodeURIComponent(hashMatch[1]) : querySkill;
+    if (!raw) return null;
+    return SKILL_LIST.some((s) => s.id === raw) ? raw : null;
+  }
+
+  function syncUrlSkill(id: string) {
+    if (typeof window === 'undefined') return;
+    const targetHash = `#skill=${encodeURIComponent(id)}`;
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${targetHash}`);
+    }
+  }
+
+  const initialSettings = loadSettings();
+  const initialChallenge = typeof window !== 'undefined' ? parseChallengeUrl(window.location.hash, window.location.search) : null;
+  if (initialChallenge && SKILL_LIST.some((s) => s.id === initialChallenge.skill)) {
+    initialSettings.module = initialChallenge.skill;
+    startChallenge(initialChallenge);
+  } else {
+    const urlSkill = skillIdFromUrl();
+    if (urlSkill && urlSkill !== initialSettings.module) {
+      initialSettings.module = urlSkill;
+    }
+  }
+
+  let settings = $state(initialSettings);
   const activeMeta = $derived(findSkillMeta(settings.module));
   let skill = $state.raw<Skill<S> | null>(null);
   let ready = $state(false);
   let paletteOpen = $state(false);
+  let hubOpen = $state(false);
+  let challengeModalOpen = $state(false);
   let loadSeq = 0;
+
+  $effect(() => {
+    applyTheme(settings.theme);
+  });
 
   // Session
   let sessionId = '';
@@ -105,16 +155,20 @@
     if (seq !== loadSeq) return;
     history = buildHistory(past);
     sessionId = crypto.randomUUID();
-    seed = Math.floor(Math.random() * 2 ** 32);
+    const chalActive = isChallengeActiveFor(loaded.id);
+    seed = chalActive ? challengeStore.config!.seed : Math.floor(Math.random() * 2 ** 32);
     rand = mulberry32(seed);
     weights = buildWeights(loaded.pack.items, {
       alpha: 1,
       templateShare: loaded.pack.templateShare,
-      boost: loaded.module.weakness
-        ? loaded.module.weakness(past, loaded.pack.items)
-        : loaded.module.answerKind === 'text'
-          ? weakness(loaded, past)
-          : undefined,
+      // In a classroom challenge, use uniform deterministic weights (no personal weakness) so everyone gets identical items.
+      boost: chalActive
+        ? undefined
+        : loaded.module.weakness
+          ? loaded.module.weakness(past, loaded.pack.items)
+          : loaded.module.answerKind === 'text'
+            ? weakness(loaded, past)
+            : undefined,
     });
     attempts = [];
     newBests = [];
@@ -179,8 +233,38 @@
   onMount(() => {
     sink.focus();
     requestPersistentStorage();
+    if (!isChallengeActiveFor(activeMeta.id)) {
+      syncUrlSkill(activeMeta.id);
+    }
     void startSession();
+    const onHash = () => {
+      const chal = parseChallengeUrl(window.location.hash, window.location.search);
+      if (chal && SKILL_LIST.some((s) => s.id === chal.skill)) {
+        applyChallenge(chal);
+        return;
+      }
+      const fromHash = skillIdFromUrl();
+      if (fromHash && fromHash !== activeMeta.id) switchSkill(fromHash);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   });
+
+  function applyChallenge(cfg: ChallengeConfig) {
+    hubOpen = false;
+    startChallenge(cfg);
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${buildChallengeHash(cfg)}`);
+    if (cfg.skill !== settings.module) {
+      update({ module: cfg.skill });
+    }
+    void startSession();
+  }
+
+  function leaveChallenge() {
+    exitChallenge();
+    syncUrlSkill(activeMeta.id);
+    void startSession();
+  }
 
   $effect(() => {
     if (!ready || paused || finished || !frame) return;
@@ -203,7 +287,12 @@
   }
 
   function switchSkill(nextId: string) {
+    hubOpen = false;
+    if (challengeStore.config && challengeStore.config.skill !== nextId) {
+      exitChallenge();
+    }
     const meta = findSkillMeta(nextId);
+    syncUrlSkill(meta.id);
     if (meta.id === activeMeta.id && skill) return;
     update({ module: meta.id });
     sink.focus();
@@ -258,9 +347,13 @@
     await saveAttempt(attempt);
     if (recordAttempt(history, attempt) && !newBests.includes(it.id)) newBests = [...newBests, it.id];
     attempts = [...attempts, attempt];
+    if (isChallengeActiveFor(skill.id)) {
+      recordChallengeOutcome(skill.id, j.errors === 0);
+    }
 
+    const targetLen = isChallengeActiveFor(skill.id) ? challengeStore.config!.n : settings.sessionLength;
     setTimeout(() => {
-      if (settings.sessionLength > 0 && attempts.length >= settings.sessionLength) endSession();
+      if (targetLen > 0 && attempts.length >= targetLen) endSession();
       else nextExercise();
     }, FEEDBACK_MS);
   }
@@ -299,7 +392,7 @@
       paletteOpen = !paletteOpen;
       return;
     }
-    if (paletteOpen) return;
+    if (paletteOpen || hubOpen || challengeModalOpen) return;
     if (finished) {
       if (id === 'Enter') {
         e.preventDefault();
@@ -386,10 +479,37 @@
 <main>
   <header>
     <div class="header-left">
-      <span class="brand">KeyKata</span>
+      <button
+        type="button"
+        class="brand-btn"
+        class:active={hubOpen}
+        title="All skills & lifetime progress"
+        onclick={(e) => {
+          (e.currentTarget as HTMLElement).blur();
+          hubOpen = !hubOpen;
+        }}
+      >
+        KeyKata
+      </button>
       <SkillNav items={SKILL_LIST} activeId={activeMeta.id} onSelect={switchSkill} bind:paletteOpen />
     </div>
     <div class="controls">
+      <button
+        title="Create a seeded Classroom Challenge link & QR code"
+        onclick={(e) => {
+          (e.currentTarget as HTMLElement).blur();
+          challengeModalOpen = true;
+        }}
+      >
+        🏆 Challenge
+      </button>
+      <button
+        title={settings.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-label="Toggle theme"
+        onclick={(e) => (blurAfterClick(e), update({ theme: cycle(THEMES, settings.theme) }))}
+      >
+        {settings.theme === 'dark' ? '☀️' : '🌙'}
+      </button>
       <button onclick={(e) => (blurAfterClick(e), update({ speed: cycle(SPEEDS, settings.speed) }))}>
         Demo {settings.speed}×
       </button>
@@ -404,59 +524,93 @@
     </div>
   </header>
 
-  <div class="breadcrumb" aria-label="Current skill">
-    {#each activeMeta.path as seg, i (i)}
-      {#if i > 0}<span class="sep">/</span>{/if}
-      <span class:leaf={i === activeMeta.path.length - 1}>{seg}</span>
-    {/each}
-  </div>
-
-  {#if finished}
-    <Summary
-      summary={summarise(attempts)}
-      label={(id, text) => {
-        const it = byId.get(id);
-        return it ? itemLabel(it, text) : id;
-      }}
-      {newBests}
-      remindExport={settings.sessionsSinceExport >= EXPORT_REMINDER_EVERY}
+  {#if hubOpen}
+    <HomeHub
+      items={SKILL_LIST}
+      activeId={activeMeta.id}
+      onSelect={switchSkill}
+      onClose={() => (hubOpen = false)}
       onExport={exportData}
       onImport={importData}
     />
-  {:else if ready && skill && item && frame}
-    <section class="stage" class:paused aria-label="Demo">
-      <skill.module.View state={frame.state} demo={true} />
-      {#if reducedMotion}
-        <button class="replay" onclick={(e) => (blurAfterClick(e), (frameIndex = 0))}>Replay</button>
-      {/if}
-    </section>
-
-    {#if userState !== null || textModule}
-      <section
-        class="stage you"
-        class:ok={feedback?.kind === 'ok'}
-        class:wrong={feedback?.kind === 'wrong'}
-        aria-label="Your attempt"
-      >
-        <skill.module.View state={userState ?? item.setup} demo={false} />
-      </section>
-    {/if}
-
-    <p class="explain">{item.explain ? `${item.explain} ` : ''}<span class="tier">{tier(item.usefulness)}</span></p>
-    <p class="feedback" role="status">{feedback?.message ?? ''}</p>
-    {#if !skill.module.answerInView}
-      <Keycaps answer={item.answer} progress={frame.progress} shown={answerShown} />
-    {/if}
-
-    <footer>
-      {#if paused}
-        Paused · Ctrl+Alt+P to resume
-      {:else}
-        {attempts.length + 1}{settings.sessionLength ? ` / ${settings.sessionLength}` : ''} ·
-        {skill.module.answerInView ? '' : 'Tab toggles the answer · '}Ctrl+Alt+M skills · Ctrl+Alt+P pauses
-      {/if}
-    </footer>
   {:else}
-    <p class="loading">Loading {activeMeta.path.join(' / ')}…</p>
+    <div class="breadcrumb-row">
+      <div class="breadcrumb" aria-label="Current skill">
+        {#each activeMeta.path as seg, i (i)}
+          {#if i > 0}<span class="sep">/</span>{/if}
+          <span class:leaf={i === activeMeta.path.length - 1}>{seg}</span>
+        {/each}
+      </div>
+      {#if activeMeta.guide}
+        <SkillGuide title={activeMeta.title} guide={activeMeta.guide} />
+      {/if}
+    </div>
+
+    {#if isChallengeActiveFor(activeMeta.id)}
+      <ChallengeBar
+        skillTitle={activeMeta.title}
+        onRestart={() => {
+          restartChallenge();
+          void startSession();
+        }}
+        onExit={leaveChallenge}
+        onShare={() => (challengeModalOpen = true)}
+      />
+    {/if}
+
+    {#if finished}
+      <Summary
+        summary={summarise(attempts)}
+        label={(id, text) => {
+          const it = byId.get(id);
+          return it ? itemLabel(it, text) : id;
+        }}
+        {newBests}
+        remindExport={settings.sessionsSinceExport >= EXPORT_REMINDER_EVERY}
+        onExport={exportData}
+        onImport={importData}
+      />
+    {:else if ready && skill && item && frame}
+      <section class="stage" class:paused aria-label="Demo">
+        <skill.module.View state={frame.state} demo={true} />
+        {#if reducedMotion}
+          <button class="replay" onclick={(e) => (blurAfterClick(e), (frameIndex = 0))}>Replay</button>
+        {/if}
+      </section>
+
+      {#if userState !== null || textModule}
+        <section
+          class="stage you"
+          class:ok={feedback?.kind === 'ok'}
+          class:wrong={feedback?.kind === 'wrong'}
+          aria-label="Your attempt"
+        >
+          <skill.module.View state={userState ?? item.setup} demo={false} />
+        </section>
+      {/if}
+
+      <p class="explain">{item.explain ? `${item.explain} ` : ''}<span class="tier">{tier(item.usefulness)}</span></p>
+      <p class="feedback" role="status">{feedback?.message ?? ''}</p>
+      {#if !skill.module.answerInView}
+        <Keycaps answer={item.answer} progress={frame.progress} shown={answerShown} />
+      {/if}
+
+      <footer>
+        {#if paused}
+          Paused · Ctrl+Alt+P to resume
+        {:else}
+          {attempts.length + 1}{settings.sessionLength ? ` / ${settings.sessionLength}` : ''} ·
+          {skill.module.answerInView ? '' : 'Tab toggles the answer · '}Ctrl+Alt+M skills · Ctrl+Alt+P pauses
+        {/if}
+      </footer>
+    {:else}
+      <p class="loading">Loading {activeMeta.path.join(' / ')}…</p>
+    {/if}
   {/if}
+  <ChallengeModal
+    bind:open={challengeModalOpen}
+    skillId={activeMeta.id}
+    skillTitle={activeMeta.title}
+    onStart={applyChallenge}
+  />
 </main>

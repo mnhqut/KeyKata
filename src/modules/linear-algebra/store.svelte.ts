@@ -1,3 +1,5 @@
+import { recordChallengeOutcome } from '../../core/challenge.svelte';
+import { recordWorkspaceAttempt } from '../../core/storage';
 import {
   applyOp,
   formatFrac,
@@ -285,6 +287,13 @@ export function declareDone() {
     if (!cur) return;
     if (goalReached(cur, store.goal)) {
       store.done = true;
+      recordChallengeOutcome('linear-algebra', store.hintsUsed === 0);
+      void recordWorkspaceAttempt({
+        module: 'linear-algebra',
+        itemId: `gaussian-${store.goal}-${store.round}`,
+        correct: true,
+        errors: store.hintsUsed,
+      });
       const steps = store.history.length;
       const hints = store.hintsUsed;
       store.statusMsg = {
@@ -304,6 +313,13 @@ export function declareDone() {
   if (!cur) return;
   if (isOptimal(cur)) {
     store.done = true;
+    recordChallengeOutcome('linear-algebra-simplex', store.hintsUsed === 0);
+    void recordWorkspaceAttempt({
+      module: 'linear-algebra-simplex',
+      itemId: `simplex-${store.round}`,
+      correct: true,
+      errors: store.hintsUsed,
+    });
     const steps = store.simplexHistory.length;
     const hints = store.hintsUsed;
     store.statusMsg = {
