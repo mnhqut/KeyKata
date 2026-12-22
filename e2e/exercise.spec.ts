@@ -274,3 +274,27 @@ test('rhetoric: Spot the Devices, 1-click definition, and Effective vs. Misfire'
   await page.keyboard.press('1');
   await expect(page.locator('.grade-explain')).toBeVisible();
 });
+
+test('manipulation: Spot the Tactics, 1-click definition, and Manipulation vs. Boundary', async ({ page }) => {
+  await page.goto('/#skill=manipulation-spot');
+  await expect(page.locator('.breadcrumb')).toContainText('Manipulation');
+  await expect(page.locator('.breadcrumb')).toContainText('Spot the Tactics');
+
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.passage-text')).toBeVisible();
+  await expect(page.locator('.opt-card')).toHaveCount(6);
+
+  // Click ? button on first option to inspect 1-click definition & boundary note
+  await page.locator('.btn-def').first().click();
+  await expect(page.locator('.def-card')).toBeVisible();
+
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.banner')).toBeVisible();
+
+  await selectSkill(page, 'Manipulation', 'Manipulation vs. Boundary');
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.boundary-prompt')).toBeVisible();
+  await page.keyboard.press('1');
+  await expect(page.locator('.boundary-explain')).toBeVisible();
+});

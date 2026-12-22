@@ -35,6 +35,7 @@
     Cuisine: '🍽️',
     Fallacies: '⚖️',
     Rhetoric: '🎭',
+    Manipulation: '🛡️',
   };
 
   const groups = $derived.by(() => {

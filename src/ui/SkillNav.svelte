@@ -113,6 +113,7 @@
     Cuisine: '🍽️',
     Fallacies: '⚖️',
     Rhetoric: '🎭',
+    Manipulation: '🛡️',
     Formulas: '𝑓',
     Symbols: 'Ω',
     Text: '📝',
@@ -136,6 +137,8 @@
     'Guard Check': '🛡️',
     'Spot the Devices': '🔍',
     'Effective vs. Misfire': '✨',
+    'Spot the Tactics': '🔍',
+    'Manipulation vs. Boundary': '🧭',
   };
 
   function iconFor(label: string): string {

@@ -249,6 +249,20 @@ export const SKILL_LIST: SkillEntry[] = [
     () => import('./rhetoric').then((m) => m.rhetoric),
     () => import('./rhetoric/pack').then((m) => m.rhetoricPackData('grade')),
   ),
+  lazyDataSkill(
+    'manipulation-spot',
+    'Spot the Tactics',
+    ['Manipulation', 'Spot the Tactics'],
+    () => import('./manipulation').then((m) => m.manipulation),
+    () => import('./manipulation/pack').then((m) => m.manipulationPackData('spot')),
+  ),
+  lazyDataSkill(
+    'manipulation-boundary',
+    'Manipulation vs. Boundary',
+    ['Manipulation', 'Manipulation vs. Boundary'],
+    () => import('./manipulation').then((m) => m.manipulation),
+    () => import('./manipulation/pack').then((m) => m.manipulationPackData('boundary')),
+  ),
 ];
 
 const cache = new Map<string, Promise<Skill<any>>>();
