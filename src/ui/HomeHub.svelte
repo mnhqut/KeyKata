@@ -34,6 +34,7 @@
     Rubik: '🧊',
     Cuisine: '🍽️',
     Fallacies: '⚖️',
+    Rhetoric: '🎭',
   };
 
   const groups = $derived.by(() => {

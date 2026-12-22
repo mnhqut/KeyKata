@@ -250,3 +250,27 @@ test('classroom challenge: seeded URL, QR modal, and Wordle-style scorecard', as
   await expect(page.getByRole('dialog', { name: 'Classroom Challenge' })).toBeVisible();
   await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible();
 });
+
+test('rhetoric: Spot the Devices, 1-click definition, and Effective vs. Misfire', async ({ page }) => {
+  await page.goto('/#skill=rhetoric-spot');
+  await expect(page.locator('.breadcrumb')).toContainText('Rhetoric');
+  await expect(page.locator('.breadcrumb')).toContainText('Spot the Devices');
+
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.passage-text')).toBeVisible();
+  await expect(page.locator('.opt-card')).toHaveCount(6);
+
+  // Click ? button on first option to inspect 1-click definition
+  await page.locator('.btn-def').first().click();
+  await expect(page.locator('.def-card')).toBeVisible();
+
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.banner')).toBeVisible();
+
+  await selectSkill(page, 'Rhetoric', 'Effective vs. Misfire');
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.grade-prompt')).toBeVisible();
+  await page.keyboard.press('1');
+  await expect(page.locator('.grade-explain')).toBeVisible();
+});

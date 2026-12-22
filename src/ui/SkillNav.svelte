@@ -112,6 +112,7 @@
     Rubik: '🧊',
     Cuisine: '🍽️',
     Fallacies: '⚖️',
+    Rhetoric: '🎭',
     Formulas: '𝑓',
     Symbols: 'Ω',
     Text: '📝',
@@ -133,6 +134,8 @@
     'Progressive Reveal': '💡',
     'Spot the Fallacies': '🔎',
     'Guard Check': '🛡️',
+    'Spot the Devices': '🔍',
+    'Effective vs. Misfire': '✨',
   };
 
   function iconFor(label: string): string {

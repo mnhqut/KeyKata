@@ -235,6 +235,20 @@ export const SKILL_LIST: SkillEntry[] = [
     () => import('./fallacy').then((m) => m.fallacy),
     () => import('./fallacy/pack').then((m) => m.fallacyPackData('guard')),
   ),
+  lazyDataSkill(
+    'rhetoric-spot',
+    'Spot the Devices',
+    ['Rhetoric', 'Spot the Devices'],
+    () => import('./rhetoric').then((m) => m.rhetoric),
+    () => import('./rhetoric/pack').then((m) => m.rhetoricPackData('spot')),
+  ),
+  lazyDataSkill(
+    'rhetoric-grade',
+    'Effective vs. Misfire',
+    ['Rhetoric', 'Effective vs. Misfire'],
+    () => import('./rhetoric').then((m) => m.rhetoric),
+    () => import('./rhetoric/pack').then((m) => m.rhetoricPackData('grade')),
+  ),
 ];
 
 const cache = new Map<string, Promise<Skill<any>>>();
