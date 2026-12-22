@@ -38,3 +38,63 @@ export async function importAttempts(json: string): Promise<number> {
 export function requestPersistentStorage(): void {
   void navigator.storage?.persist?.();
 }
+
+const WORKSPACE_SESSION = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : 'workspace';
+
+/** Records a completed round from an interactive workspace module into the unified IndexedDB log. */
+export async function recordWorkspaceAttempt(params: {
+  module: string;
+  itemId: string;
+  correct: boolean;
+  errors?: number;
+  durationMs?: number;
+}): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+  const now = Date.now();
+  const dur = Math.max(0, Math.round(params.durationMs ?? 0));
+  const errors = params.errors ?? (params.correct ? 0 : 1);
+  const attempt: Attempt = {
+    itemId: params.itemId,
+    module: params.module,
+    sessionId: WORKSPACE_SESSION,
+    seed: 0,
+    packVersion: '1',
+    mode: 'learning',
+    answerVisible: false,
+    preferred: params.correct,
+    tShow: now - dur,
+    tFirstKey: now - dur,
+    tDone: now,
+    errors,
+    keystrokes: [],
+  };
+  try {
+    await saveAttempt(attempt);
+  } catch {
+    // ignore storage quota / private mode
+  }
+}
+
+export interface ModuleProgressSummary {
+  attempts: number;
+  clean: number;
+}
+
+/** Aggregates lifetime attempt counts and clean-solve counts per skill ID from IndexedDB. */
+export async function allModuleSummaries(): Promise<Map<string, ModuleProgressSummary>> {
+  const map = new Map<string, ModuleProgressSummary>();
+  if (typeof indexedDB === 'undefined') return map;
+  try {
+    const all = await db.attempts.toArray();
+    for (const a of all) {
+      const mod = a.module ?? 'editor-text';
+      const entry = map.get(mod) ?? { attempts: 0, clean: 0 };
+      entry.attempts += 1;
+      if (a.errors === 0) entry.clean += 1;
+      map.set(mod, entry);
+    }
+  } catch {
+    // ignore
+  }
+  return map;
+}

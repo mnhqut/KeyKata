@@ -280,8 +280,8 @@
   .cat-btn {
     font-size: 0.85rem;
     padding: 0.28rem 0.65rem;
-    border-color: #353b48;
-    background: #171a21;
+    border-color: var(--border-strong);
+    background: var(--panel);
     color: var(--fg);
     display: inline-flex;
     align-items: center;
@@ -315,10 +315,10 @@
     z-index: 40;
     min-width: 11.5rem;
     padding: 0.35rem;
-    border: 1px solid #353b48;
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
-    background: #151820;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    background: var(--panel);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
@@ -334,7 +334,7 @@
     color: var(--fg);
   }
   .menu-item:hover {
-    background: #222734;
+    background: var(--panel-alt);
   }
   .menu-item.active {
     color: var(--accent);
@@ -343,7 +343,7 @@
   }
   .sub-group {
     padding: 0.25rem 0.2rem 0.15rem;
-    border-top: 1px solid #262b36;
+    border-top: 1px solid var(--border);
     margin-top: 0.15rem;
   }
   .sub-label {
@@ -365,18 +365,18 @@
   .palette-trigger {
     font-size: 0.82rem;
     padding: 0.28rem 0.5rem;
-    border-color: #353b48;
+    border-color: var(--border-strong);
     color: var(--muted);
   }
   .palette-trigger:hover {
     color: var(--fg);
-    border-color: #6b7280;
+    border-color: var(--muted);
   }
   .palette-backdrop {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(8, 10, 14, 0.68);
+    background: rgba(8, 10, 14, 0.55);
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -384,10 +384,10 @@
   }
   .palette {
     width: min(28rem, calc(100vw - 2rem));
-    background: #151820;
-    border: 1px solid #383f4f;
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
     border-radius: 10px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
     overflow: hidden;
   }
   .palette-input {
@@ -423,7 +423,7 @@
     text-align: left;
   }
   .palette-item.selected {
-    background: #222734;
+    background: var(--panel-alt);
   }
   .palette-item.active .p-path {
     color: var(--accent);

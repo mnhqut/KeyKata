@@ -1,6 +1,8 @@
 import type { SkillNavItem } from '../core/nav';
 import { loadPackData, type Pack } from '../core/pack';
 import type { SkillModule } from '../core/types';
+import type { SkillGuideData } from '../ui/SkillGuide.svelte';
+import { SKILL_GUIDES } from './guides';
 
 /** One loaded practice track: a module with one validated content pack. */
 export interface Skill<S> {
@@ -13,6 +15,7 @@ export interface Skill<S> {
 
 /** Lightweight skill descriptor in the navigation tree; module and pack load lazily on first select. */
 export interface SkillEntry extends SkillNavItem {
+  guide?: SkillGuideData;
   load: () => Promise<Skill<any>>;
 }
 
@@ -27,6 +30,7 @@ function lazyYamlSkill<S>(
     id,
     title,
     path,
+    guide: SKILL_GUIDES[id],
     async load() {
       const [module, packMod] = await Promise.all([loadModule(), loadPackFile()]);
       return { id, title, path, module, pack: loadPackData(module, packMod.default.data, packMod.default.hash) };
@@ -45,6 +49,7 @@ function lazyDataSkill<S>(
     id,
     title,
     path,
+    guide: SKILL_GUIDES[id],
     async load() {
       const [module, raw] = await Promise.all([loadModule(), loadData()]);
       return { id, title, path, module, pack: loadPackData(module, raw) };

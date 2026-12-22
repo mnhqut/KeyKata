@@ -25,6 +25,7 @@
     FALLACY_CATEGORIES,
     FALLACY_DOMAINS,
     type FallacyCategory,
+    type FallacyDef,
   } from './taxonomy';
 
   let { state: viewState, demo }: { state: FallacyModuleState; demo: boolean } = $props();
@@ -55,6 +56,15 @@
   // Single-pass Demo animation (workspace mount only)
   let demoPlaying = $state(false);
   let demoToken = 0;
+
+  // Quick 1-click definition card for any fallacy name the user clicks `?` on.
+  let inspectedDef = $state<FallacyDef | null>(null);
+
+  function toggleInspectDef(def: FallacyDef | undefined, e: MouseEvent) {
+    e.stopPropagation();
+    if (!def) return;
+    inspectedDef = inspectedDef?.id === def.id ? null : def;
+  }
 
   function sleep(ms: number) {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -111,6 +121,12 @@
       }
 
       const r = fallacyStore.activeRound;
+
+      if (e.key === 'Escape' && inspectedDef) {
+        e.preventDefault();
+        inspectedDef = null;
+        return;
+      }
 
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -352,15 +368,23 @@
             {@const isSelected = selectedSet.has(opt.id)}
             {@const isCorrect = round.correctIds.includes(opt.id)}
             {@const cColor = catColor(opt.category)}
-            <button
-              type="button"
+            <div
+              role="button"
+              tabindex={fallacyStore.revealed ? -1 : 0}
+              aria-disabled={fallacyStore.revealed}
               class="opt-card"
               class:selected={isSelected && !fallacyStore.revealed}
               class:correct={fallacyStore.revealed && isCorrect}
               class:wrong={fallacyStore.revealed && isSelected && !isCorrect}
               class:missed={fallacyStore.revealed && !isSelected && isCorrect}
-              disabled={fallacyStore.revealed}
-              onclick={() => toggleSpotFallacy(opt.id)}
+              class:disabled={fallacyStore.revealed}
+              onclick={() => !fallacyStore.revealed && toggleSpotFallacy(opt.id)}
+              onkeydown={(e) => {
+                if ((e.key === 'Enter' || e.key === ' ') && !fallacyStore.revealed) {
+                  e.preventDefault();
+                  toggleSpotFallacy(opt.id);
+                }
+              }}
             >
               <span class="key-badge">{i + 1}</span>
               <div class="opt-body">
@@ -371,7 +395,17 @@
                   </span>
                 {/if}
               </div>
-            </button>
+              <button
+                type="button"
+                class="btn-def"
+                class:active={inspectedDef?.id === opt.id}
+                title={`What is ${opt.name}?`}
+                aria-label={`Define ${opt.name}`}
+                onclick={(e) => toggleInspectDef(opt, e)}
+              >
+                ?
+              </button>
+            </div>
           {/each}
         </div>
 
@@ -411,7 +445,15 @@
         {@const cColor = catColor(round.suspect.category)}
         <div class="guard-prompt">
           <span>Does this passage commit</span>
-          <strong>{round.suspect.name}</strong>
+          <button
+            type="button"
+            class="name-def-btn"
+            title={`Click to see what ${round.suspect.name} means`}
+            onclick={(e) => toggleInspectDef(round.suspect, e)}
+          >
+            <strong>{round.suspect.name}</strong>
+            <span class="mini-q" aria-hidden="true">?</span>
+          </button>
           <span class="cat-badge" style:--cat-color={cColor}>
             <span aria-hidden="true">{catIcon(round.suspect.category)} </span>{round.suspect.category}
           </span>
@@ -468,6 +510,25 @@
         {/if}
       {/if}
 
+      <!-- 1-CLICK FALLACY DEFINITION CARD -->
+      {#if inspectedDef}
+        {@const dColor = catColor(inspectedDef.category)}
+        <aside class="def-card" style:--cat-color={dColor} aria-label={`Definition of ${inspectedDef.name}`}>
+          <div class="def-head">
+            <strong>{inspectedDef.name}</strong>
+            <span class="cat-badge" style:--cat-color={dColor}>
+              <span aria-hidden="true">{catIcon(inspectedDef.category)} </span>{inspectedDef.category}
+            </span>
+            <button type="button" class="btn-mini def-close" aria-label="Close definition" onclick={() => (inspectedDef = null)}>
+              ✕
+            </button>
+          </div>
+          <p class="def-meaning">{inspectedDef.shortDef}</p>
+          <p class="def-example"><strong>Example:</strong> {inspectedDef.example}</p>
+          <p class="def-guard"><strong>Guard:</strong> {inspectedDef.guard}</p>
+        </aside>
+      {/if}
+
       <!-- REVEALED FINDINGS BREAKDOWN (Demo & Spot Reveal) -->
       {#if visibleFindings.length > 0}
         <div class="findings-list">
@@ -478,7 +539,15 @@
             <div class="finding-card" style:--cat-color={cColor}>
               <div class="finding-head">
                 <span class="finding-num">{idx + 1}</span>
-                <strong>{def?.name ?? f.fallacy}</strong>
+                <button
+                  type="button"
+                  class="name-def-btn"
+                  title={`Click to see what ${def?.name ?? f.fallacy} means`}
+                  onclick={(e) => toggleInspectDef(def, e)}
+                >
+                  <strong>{def?.name ?? f.fallacy}</strong>
+                  <span class="mini-q" aria-hidden="true">?</span>
+                </button>
                 <span class="cat-badge" style:--cat-color={cColor}>
                   <span aria-hidden="true">{catIcon(cat)} </span>{cat}
                 </span>
@@ -821,7 +890,8 @@
     border-color: #e74c3c;
     background: color-mix(in srgb, #e74c3c 12%, var(--bg));
   }
-  .opt-card:disabled {
+  .opt-card:disabled,
+  .opt-card.disabled {
     cursor: default;
   }
 
@@ -830,6 +900,91 @@
     flex-direction: column;
     gap: 0.2rem;
     min-width: 0;
+    flex: 1;
+  }
+
+  .btn-def {
+    width: 1.45rem;
+    height: 1.45rem;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .btn-def:hover,
+  .btn-def.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .name-def-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: none;
+    background: transparent;
+    padding: 0.08rem 0.25rem;
+    border-radius: 5px;
+    color: var(--fg);
+    cursor: pointer;
+    text-decoration: underline dotted color-mix(in srgb, var(--accent) 65%, transparent);
+    text-underline-offset: 3px;
+  }
+  .name-def-btn:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .mini-q {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .def-card {
+    padding: 0.78rem 0.95rem;
+    border-radius: 8px;
+    background: var(--panel-alt);
+    border: 1px solid color-mix(in srgb, var(--cat-color, var(--accent)) 55%, var(--border));
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+  .def-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .def-close {
+    margin-left: auto;
+  }
+  .def-meaning,
+  .def-example,
+  .def-guard {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.46;
+  }
+  .def-example {
+    color: #cdd3df;
+  }
+  .def-guard {
+    color: var(--muted);
+    font-size: 0.8rem;
   }
 
   .opt-name {

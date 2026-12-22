@@ -1,0 +1,290 @@
+import type { SkillGuideData } from '../ui/SkillGuide.svelte';
+
+/** Concise, intuitive guides shown via the collapsible "How it works" button for each skill. */
+export const SKILL_GUIDES: Readonly<Record<string, SkillGuideData>> = {
+  'editor-text': {
+    summary:
+      'Build muscle memory for universal text-editor shortcuts (cursor navigation, word selection, line editing, clipboard, and undo/redo).',
+    steps: [
+      'Watch the looping demo at the top to see how the cursor or text changes.',
+      'Reproduce the exact same transformation in the lower editor using keyboard shortcuts.',
+      'Press Tab any time to reveal or hide the expected key combination.',
+    ],
+    howToUse:
+      'Pure keyboard — no mouse needed. Mistakes flash briefly and tell you what your key did so you can adjust immediately.',
+  },
+  latex: {
+    summary: 'Practice typing common mathematical LaTeX formulas until fractions, sums, integrals, and Greek letters are automatic.',
+    steps: [
+      'Read the rendered formula in the top box.',
+      'Type the LaTeX source directly; your live KaTeX preview updates as you type.',
+      'Equivalent synonyms (like \\to and \\rightarrow) are accepted automatically.',
+    ],
+    howToUse: 'Press Tab to peek at the LaTeX source. Adjust Demo speed in the top bar if you want a slower walkthrough.',
+  },
+  'latex-symbols': {
+    summary: 'Rapid-fire recall for individual LaTeX math symbols (Greek letters, arrows, set theory, logic, and relations).',
+    steps: [
+      'Identify the symbol shown in the top stage.',
+      'Type its backslash command (e.g. \\alpha, \\subseteq, \\forall).',
+      'Missed symbols automatically reappear more often.',
+    ],
+    howToUse: 'Press Tab to toggle the answer key if you get stuck.',
+  },
+  'latex-text': {
+    summary: 'Drill LaTeX document markup — headings, lists, emphasis, citations, and environments.',
+    steps: [
+      'Look at the formatted HTML preview in the top stage.',
+      'Type the matching LaTeX document command in the lower stage.',
+    ],
+    howToUse: 'Press Tab to toggle the source hint.',
+  },
+  'typing-en': {
+    summary: 'Accuracy-first English typing trainer that weights words toward the letter pairs (bigrams) where you are slowest.',
+    steps: [
+      'Type the shown words continuously; wrong characters block until corrected.',
+      'KeyKata tracks your per-bigram speed and serves words that target your bottlenecks.',
+    ],
+    howToUse: 'Just start typing — no Enter needed between words.',
+  },
+  'typing-fr': {
+    summary: 'French word typing with full dead-key and IME support for accented characters.',
+    steps: [
+      'Type the French words shown using your native keyboard layout or dead keys.',
+      'Errors block until fixed so accuracy builds cleanly.',
+    ],
+    howToUse: 'Supports dead keys (e.g. ^ + e → ê) and compose keys seamlessly.',
+  },
+  'typing-fr-accents': {
+    summary: 'Focused drill on French accented words (é, è, ê, à, ç, ô, û, ï) to eliminate hesitation on diacritics.',
+    steps: [
+      'Type each accented word accurately; wrong characters block until fixed.',
+    ],
+    howToUse: 'Great warm-up before full French typing sessions.',
+  },
+  chords: {
+    summary: 'Learn to spell and play musical chords on a QWERTY piano keyboard with live audio feedback.',
+    steps: [
+      'See the chord name and notes in the top demo.',
+      'Play every tone of the chord on the QWERTY piano keys below.',
+    ],
+    howToUse: 'Keys A–L (and W/E/T/Y/U for sharps) act as a piano. Press Tab to reveal the notes.',
+  },
+  notes: {
+    summary: 'Sight-reading trainer: read notes on the musical staff and play them on the QWERTY piano.',
+    steps: [
+      'Identify the pitch shown on the treble/bass staff.',
+      'Press the corresponding piano key on your keyboard.',
+    ],
+    howToUse: 'Press Tab to reveal the note name.',
+  },
+  ear: {
+    summary: 'Train your ear to recognize musical intervals, chord qualities, scales, and short melodies by sound.',
+    steps: [
+      'Listen to the audio clip (replay anytime).',
+      'Type the interval, chord, or scale name and press Enter.',
+    ],
+    howToUse: 'Confused pairs (like M3 vs m3) are tracked and drilled more frequently.',
+  },
+  'linear-algebra': {
+    summary:
+      'Gaussian elimination solves linear systems and finds matrix rank by reducing any matrix to Row Echelon Form (REF) or Reduced Row Echelon Form (RREF) using three elementary row operations.',
+    steps: [
+      'Pick the leftmost non-zero column and swap a non-zero pivot into the current row.',
+      'Use Row Replace (Rᵢ ← Rᵢ + k·Rⱼ) to turn entries below the pivot into 0.',
+      'Move down-right to the next pivot and repeat until all entries below pivots are 0 (REF).',
+      'For RREF: scale each pivot row so the pivot is 1, then eliminate entries above each pivot.',
+    ],
+    howToUse:
+      'Choose matrix size, goal (REF or RREF), and Demo or Practice, then click Generate. The computer handles exact fraction arithmetic so you focus purely on choosing row operations. In Practice mode, click Done when you think the matrix is reduced.',
+    tips: [
+      'Swap: R1 ↔ R2 · Scale: R1 ← (1/2)R1 · Replace: R2 ← R2 - 3R1',
+      'Demo mode plays the next optimal step once; click Replay or adjust Demo speed in the top bar.',
+    ],
+  },
+  'linear-algebra-simplex': {
+    summary:
+      'The Simplex method maximizes a linear objective subject to linear inequalities by walking along vertices of the feasible polytope until no variable can improve the objective.',
+    steps: [
+      'Read the bottom objective row: pick a column with a negative coefficient as the entering variable (most negative by standard rule).',
+      'Compute the positive ratio RHS / entry for each constraint row; the smallest non-negative ratio picks the leaving pivot row.',
+      'Pivot on that cell (scale row so pivot = 1, eliminate the rest of the column to 0).',
+      'Repeat until the objective row has no negative entries — the solution is now optimal.',
+    ],
+    howToUse:
+      'Pick tableau size and Demo or Practice, then click Generate. Click any valid pivot cell (or type the pivot) and the computer updates the tableau with exact fractions. Click Optimal when no negative entries remain in the objective row.',
+    tips: [
+      'Entering column = negative entry in bottom objective row.',
+      'Leaving row = smallest non-negative (RHS ÷ column entry) with column entry > 0.',
+    ],
+  },
+  'graphs-dijkstra': {
+    summary:
+      'Dijkstra’s algorithm finds the shortest path from a start node to every other node in a weighted graph with non-negative edge weights.',
+    steps: [
+      'Start with distance 0 at the source node and ∞ at all other nodes.',
+      'Pick the unvisited node with the smallest tentative distance and settle (finalize) it.',
+      'Relax its outgoing edges: if dist(u) + weight(u,v) < dist(v), update dist(v).',
+      'Repeat until all reachable nodes are settled.',
+    ],
+    howToUse:
+      'Choose Demo or Practice and click Generate. In Practice mode, click the next unvisited node with the smallest distance to settle it (distances update automatically), then click Done when finished.',
+    tips: [
+      'Always settle the unvisited node with the MINIMUM current distance.',
+      'Settled nodes turn green; the active frontier shows tentative distances.',
+    ],
+  },
+  'graphs-mst': {
+    summary:
+      'Minimum Spanning Tree (MST) connects all vertices of an undirected weighted graph with the smallest possible total edge weight and zero cycles. Compare Prim’s and Kruskal’s greedy strategies side by side.',
+    steps: [
+      'Prim’s: grow one connected tree from the start node by repeatedly adding the cheapest edge crossing from visited → unvisited.',
+      'Kruskal’s: sort all edges globally from lightest to heaviest, and add each edge if it does not form a cycle.',
+      'Stop once you have chosen V − 1 edges (all V vertices connected).',
+    ],
+    howToUse:
+      'Toggle Prim or Kruskal, pick Demo or Practice, and click Generate. Click edges directly on the graph to add them to your MST; invalid or cycle-forming choices are explained immediately.',
+    tips: [
+      'Prim = cheapest edge touching the current tree.',
+      'Kruskal = cheapest remaining edge anywhere that connects two separate components.',
+    ],
+  },
+  'trees-avl': {
+    summary:
+      'AVL trees are self-balancing binary search trees that keep every node’s height difference (balance factor = height(left) − height(right)) in {−1, 0, +1}, guaranteeing O(log n) search.',
+    steps: [
+      'Check balance factors from the bottom up to find the lowest unbalanced node (|bf| = 2).',
+      'Identify the imbalance shape: LL (left-left), RR (right-right), LR (left-right), or RL (right-left).',
+      'Apply a single rotation for LL (Rotate Right) or RR (Rotate Left).',
+      'Apply a double rotation for LR (Left on child, then Right) or RL (Right on child, then Left).',
+    ],
+    howToUse:
+      'Pick Demo or Practice and click Generate. Select a node on the tree and click Rotate Left or Rotate Right to restore balance. Unbalanced nodes are highlighted when needed.',
+    tips: [
+      'LL → Right rotation · RR → Left rotation',
+      'LR → Left on left child, then Right · RL → Right on right child, then Left',
+    ],
+  },
+  'trees-rb': {
+    summary:
+      'Red-Black trees maintain approximate balance using node colors (Red/Black) so the longest root-to-leaf path is at most twice the shortest, ensuring O(log n) operations with fewer rotations than AVL.',
+    steps: [
+      'Find a Red-Red violation (a Red node with a Red parent).',
+      'Case 1 (Red uncle): recolor parent & uncle Black, and grandparent Red (root always stays Black).',
+      'Case 2 (Black uncle, triangle shape): rotate parent to turn it into a straight line.',
+      'Case 3 (Black uncle, straight line): rotate grandparent and swap colors of old parent and grandparent.',
+    ],
+    howToUse:
+      'Pick Demo or Practice and click Generate. Click any node on the tree to Recolor, Rotate Left, or Rotate Right until all Red-Black invariants hold, then click Done.',
+    tips: [
+      'Invariants: Root is Black · No Red parent with Red child · Equal Black-height on every path.',
+    ],
+  },
+  'cube-basics': {
+    summary:
+      'Learn the foundational 3×3 Rubik’s Cube moves and short beginner-method sequences on an interactive 3D cube.',
+    steps: [
+      'Watch Demo mode to see how each face turn affects the stickers.',
+      'Reproduce the sequence using the move buttons or by typing standard notation (e.g. R U R\' U\').',
+    ],
+    howToUse:
+      'Pick Demo or Practice and click Generate. Drag the 3D cube to inspect any angle, click face buttons or type notation, and toggle the 2D top-layer badge anytime.',
+    tips: [
+      'R/L/U/D/F/B = 90° clockwise looking at that face.',
+      'Prime (\') = counter-clockwise · 2 = 180° half-turn.',
+    ],
+  },
+  'cube-triggers': {
+    summary:
+      'Master the 3- and 4-move “triggers” (Sexy Move, Sledgehammer, Sune, Inverse Sexy) that make up almost every speedcubing algorithm.',
+    steps: [
+      'Instead of memorizing 12 individual letters, chunk algorithms into 2–3 muscle-memory triggers.',
+      'Watch the chunked Demo playback and repeat until each trigger feels like one fluid motion.',
+    ],
+    howToUse: 'Type the trigger moves or use the on-screen buttons. Toggle Hint/Answer if you forget a chunk.',
+    tips: [
+      'Sexy Move: (R U R\' U\') · Sledgehammer: (R\' F R F\')',
+    ],
+  },
+  'cube-f2l': {
+    summary:
+      'Intuitive F2L (First Two Layers) solves a bottom corner and its matching middle-layer edge together as one pair instead of layer by layer.',
+    steps: [
+      'Locate the target white-corner + middle-edge pair in the top layer.',
+      'Pair them up (or separate them if stuck together) without breaking already-solved slots.',
+      'Insert the joined pair cleanly into its front-right slot.',
+    ],
+    howToUse:
+      'Use Demo mode to watch the intuitive pairing + insertion, then switch to Practice to solve the F2L pair yourself.',
+  },
+  'cube-pll': {
+    summary:
+      '2-Sided PLL Recognition trains you to identify which of the 21 Last-Layer permutations you have by looking only at the Front and Right faces — no cube rotations required.',
+    steps: [
+      'Scan the Front and Right top-row stickers for headlights (two matching corner stickers) and 2×1 or 3×1 blocks.',
+      'Use the pattern of headlights + blocks + opposite colors to name the exact PLL case (e.g. T, Jb, Ua, Y).',
+    ],
+    howToUse:
+      'Click Generate, inspect only the Front & Right sides (or toggle the 2D badge to learn), and type the PLL case code (like T, Ua, Jb) + Enter.',
+  },
+  'cuisine-match': {
+    summary:
+      'Learn the ingredient structure of 500 iconic dishes across 17 world cuisines through set-intersection recall.',
+    steps: [
+      'Read the 2–3 prompt ingredients shown at the top.',
+      'Select ALL candidate dishes (1–3 of the 5) that contain every listed ingredient.',
+      'Submit to see the dish photos and a green/red ingredient breakdown for every near-miss.',
+    ],
+    howToUse:
+      'Press keys 1–5 to toggle dishes, Enter to submit, and Enter/Space for the next round. Use the Tags button to filter by any cuisines or styles (e.g. Italian + Pasta). Click 📋 on any dish to copy its name.',
+  },
+  'cuisine-impostor': {
+    summary:
+      'Sharpen culinary accuracy by spotting the 1–2 “impostor” ingredients that do NOT belong in a classic dish (like cream in Carbonara or coconut milk in Pad Thai).',
+    steps: [
+      'Read the target dish name and its cuisine tags.',
+      'Flag the 1–2 ingredients out of 6 that do not belong in the traditional recipe.',
+      'Submit to see the dish photo and its authentic ingredient list.',
+    ],
+    howToUse: 'Press keys 1–6 to toggle impostors, Enter to check, and Enter/Space for the next round.',
+  },
+  'cuisine-reveal': {
+    summary:
+      'Identify a world dish as its ingredients are revealed one by one, ordered from most common (generic) to most distinctive (signature).',
+    steps: [
+      'Watch clues drop in at the Demo speed (or press Space to reveal the next clue early).',
+      'As soon as you recognize the dish, press 1–5 to lock in your answer.',
+    ],
+    howToUse: 'Press 1–5 to guess immediately, Space for the next clue, and R to replay the reveal.',
+  },
+  'fallacy-spot': {
+    summary:
+      'Train real-world critical thinking by spotting logical fallacies (often 2–3 in a single passage) — and recognizing when an argument is actually valid.',
+    steps: [
+      'Read the short passage carefully (work emails, ads, tweets, debates, news).',
+      'Select ALL fallacies committed (1–6), or press 0 if the reasoning is sound.',
+      'On reveal, every fallacious clause highlights inline in its category color with the Problem and how to Fix it.',
+    ],
+    howToUse:
+      'Switch between Demo (animated span-by-span breakdown) and Practice (keys 1–6, 0 for valid, Enter to submit). Click the ? button on any fallacy name at any time for a quick definition and example.',
+    tips: [
+      'Not every passage is fallacious — press 0 when the reasoning is valid.',
+      'Click ? next to any fallacy name to inspect its definition and “not a fallacy when” guard.',
+    ],
+  },
+  'fallacy-guard': {
+    summary:
+      'Many valid arguments superficially resemble fallacies. Guard Check trains the “not a fallacy when” rules so you stop over-flagging sound reasoning.',
+    steps: [
+      'Read the passage and the suspect fallacy (with its category).',
+      'Ask: does the reasoning actually fail, or does the legitimate guard condition hold?',
+      'Press 1 (Fallacy) or 2 (Valid — guard holds) to see the exact rule explained.',
+    ],
+    howToUse:
+      'Press 1 or 2 (or click), then Enter/Space for the next round. Click ? next to the fallacy name if you need a quick refresher on its definition.',
+    tips: [
+      'Example guard: questioning a witness’s conflict of interest is NOT Ad Hominem.',
+      'Example guard: citing relevant field consensus is NOT Bandwagon.',
+    ],
+  },
+};

@@ -1,14 +1,34 @@
 :root {
   --bg: #111317;
   --fg: #e6e6e6;
-  --muted: #6b7280;
+  --fg-soft: #cdd3df;
+  --muted: #8b93a1;
   --accent: #7dd3fc;
   --ok: #4ade80;
   --wrong: #f87171;
+  --panel: #171a21;
+  --panel-alt: #161922;
+  --border: #2a2e36;
+  --border-strong: #353b48;
   color-scheme: dark;
   background: var(--bg);
   color: var(--fg);
   font-family: system-ui, sans-serif;
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f7fa;
+  --fg: #181c24;
+  --fg-soft: #333a47;
+  --muted: #5c6473;
+  --accent: #0284c7;
+  --ok: #16a34a;
+  --wrong: #dc2626;
+  --panel: #ffffff;
+  --panel-alt: #eef1f6;
+  --border: #d5dae3;
+  --border-strong: #b8c0cf;
+  color-scheme: light;
 }
 
 body {
@@ -30,7 +50,7 @@ header {
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid #222630;
+  border-bottom: 1px solid var(--border);
 }
 
 .header-left {
@@ -40,10 +60,27 @@ header {
   gap: 0.9rem;
 }
 
-.brand {
+.brand-btn {
   font-weight: 700;
   letter-spacing: 0.05em;
   font-size: 1.05rem;
+  border-color: transparent;
+  padding: 0.22rem 0.5rem;
+  margin-left: -0.35rem;
+}
+
+.brand-btn:hover,
+.brand-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.breadcrumb-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-top: -0.5rem;
 }
 
 .breadcrumb {
@@ -52,7 +89,6 @@ header {
   gap: 0.4rem;
   font-size: 0.82rem;
   color: var(--muted);
-  margin-top: -0.5rem;
 }
 
 .breadcrumb .sep {
@@ -82,8 +118,9 @@ button {
 
 .stage {
   padding: 2rem;
-  border: 1px solid #2a2e36;
+  border: 1px solid var(--border);
   border-radius: 10px;
+  background: var(--panel);
   transition: border-color 0.15s;
 }
 
@@ -125,12 +162,13 @@ footer {
 .controls button {
   font-size: 0.82rem;
   padding: 0.28rem 0.65rem;
-  border-color: #353b48;
-  background: #171a21;
+  border-color: var(--border-strong);
+  background: var(--panel);
+  color: var(--fg);
 }
 
 .controls button:hover {
-  border-color: #6b7280;
+  border-color: var(--muted);
 }
 
 button.active {

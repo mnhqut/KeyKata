@@ -3,6 +3,8 @@ import { z } from 'zod';
 export const SPEEDS = [0.5, 1, 2] as const;
 /** 0 = endless. */
 export const SESSION_LENGTHS = [10, 20, 50, 0] as const;
+export const THEMES = ['dark', 'light'] as const;
+export type Theme = (typeof THEMES)[number];
 /** Sessions between export reminders. */
 export const EXPORT_REMINDER_EVERY = 10;
 
@@ -11,7 +13,14 @@ const SettingsSchema = z.object({
   sessionLength: z.union(SESSION_LENGTHS.map((n) => z.literal(n))).catch(20),
   module: z.string().catch('editor-text'),
   sessionsSinceExport: z.number().int().min(0).catch(0),
+  theme: z.union([z.literal('dark'), z.literal('light')]).catch('dark'),
 });
+
+export function applyTheme(theme: Theme): void {
+  if (typeof document !== 'undefined') {
+    document.documentElement.dataset.theme = theme;
+  }
+}
 
 export type Settings = z.infer<typeof SettingsSchema>;
 

@@ -1150,7 +1150,7 @@
     max-height: 17rem;
     object-fit: contain;
     display: block;
-    background: #0b0e14;
+    background: var(--panel-alt);
   }
 
   .photo-fallback {
