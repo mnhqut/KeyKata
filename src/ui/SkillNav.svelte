@@ -101,6 +101,43 @@
     if (node.kind === 'skill') return node.item.id === activeId;
     return node.children.some(groupContainsActive);
   }
+
+  const NAV_ICONS: Record<string, string> = {
+    Editor: '⌨️',
+    LaTeX: '∑',
+    Typing: '✍️',
+    Music: '🎵',
+    'Linear Algebra': '🧮',
+    Algorithms: '🌳',
+    Rubik: '🧊',
+    Cuisine: '🍽️',
+    Fallacies: '⚖️',
+    Formulas: '𝑓',
+    Symbols: 'Ω',
+    Text: '📝',
+    English: '🇬🇧',
+    French: '🇫🇷',
+    Chords: '🎹',
+    Notes: '🎼',
+    Ear: '🎧',
+    Gaussian: '🔢',
+    Simplex: '📈',
+    Graphs: '🕸️',
+    Trees: '🌲',
+    'Basic Solve': '🧩',
+    'Chunked Triggers': '⚡',
+    'Intuitive F2L': '🧱',
+    '2-Sided PLL': '👀',
+    'Find the Dishes': '🔍',
+    'Spot the Impostor': '🕵️',
+    'Progressive Reveal': '💡',
+    'Spot the Fallacies': '🔎',
+    'Guard Check': '🛡️',
+  };
+
+  function iconFor(label: string): string {
+    return NAV_ICONS[label] ?? '';
+  }
 </script>
 
 <svelte:window onpointerdown={onWindowPointerDown} onkeydown={onWindowKeydown} />
@@ -114,7 +151,7 @@
         class:active={node.item.id === activeId}
         onclick={(e) => pick(node.item.id, e)}
       >
-        {node.label}
+        {#if iconFor(node.label)}<span class="nav-ico" aria-hidden="true">{iconFor(node.label)}</span>{/if}{node.label}
       </button>
     {:else}
       <div class="cat-wrap">
@@ -127,7 +164,7 @@
           aria-haspopup="menu"
           onclick={(e) => toggleGroup(node.label, e)}
         >
-          {node.label}<span class="chev" aria-hidden="true">▾</span>
+          {#if iconFor(node.label)}<span class="nav-ico" aria-hidden="true">{iconFor(node.label)}</span>{/if}{node.label}<span class="chev" aria-hidden="true">▾</span>
         </button>
 
         {#if openGroup === node.label}
@@ -141,11 +178,11 @@
                   class:active={child.item.id === activeId}
                   onclick={(e) => pick(child.item.id, e)}
                 >
-                  {child.label}
+                  {#if iconFor(child.label)}<span class="nav-ico" aria-hidden="true">{iconFor(child.label)}</span>{/if}{child.label}
                 </button>
               {:else}
                 <div class="sub-group">
-                  <span class="sub-label">{child.label}</span>
+                  <span class="sub-label">{#if iconFor(child.label)}<span class="nav-ico" aria-hidden="true">{iconFor(child.label)}</span>{/if}{child.label}</span>
                   <div class="sub-items">
                     {#each child.children as leaf (leaf.label)}
                       {#if leaf.kind === 'skill'}
@@ -156,7 +193,7 @@
                           class:active={leaf.item.id === activeId}
                           onclick={(e) => pick(leaf.item.id, e)}
                         >
-                          {leaf.label}
+                          {#if iconFor(leaf.label)}<span class="nav-ico" aria-hidden="true">{iconFor(leaf.label)}</span>{/if}{leaf.label}
                         </button>
                       {/if}
                     {/each}
@@ -248,7 +285,15 @@
     color: var(--fg);
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.32rem;
+  }
+  .nav-ico {
+    font-size: 0.92em;
+    line-height: 1;
+    margin-right: 0.28rem;
+  }
+  .cat-btn .nav-ico {
+    margin-right: 0;
   }
   .cat-btn:hover,
   .cat-btn.open {

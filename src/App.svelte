@@ -287,6 +287,10 @@
 
   function onKeydown(e: KeyboardEvent) {
     if (isFormControl(e.target)) return;
+    // Allow native Ctrl/Cmd+C when the user has highlighted text on the page.
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'c' && window.getSelection()?.toString()) {
+      return;
+    }
     const chord = chordFromEvent(e);
     if (!chord) return;
     const id = chordId(chord);
@@ -367,7 +371,7 @@
   onkeydown={onKeydown}
   onblur={onWindowBlur}
   onfocus={onWindowFocus}
-  onpointerup={(e) => !isFormControl(e.target) && sink.focus()}
+  onpointerup={(e) => !isFormControl(e.target) && !window.getSelection()?.toString() && sink.focus()}
 />
 
 <textarea

@@ -171,3 +171,42 @@ test('hierarchical nav, Ctrl+Alt+M palette, and Linear Algebra sub-topics', asyn
   await input.press('Enter');
   await expect(page.locator('.breadcrumb')).toContainText('Accents');
 });
+
+test('cuisine: Find the Dishes keyboard flow, tag filter, and photo reveal', async ({ page }) => {
+  await page.goto('/');
+  await selectSkill(page, 'Cuisine', 'Find the Dishes');
+  await expect(page.locator('.breadcrumb')).toContainText('Cuisine');
+  await expect(page.locator('.breadcrumb')).toContainText('Find the Dishes');
+
+  // Toggle tag filter drawer and filter by Italian (35 dishes).
+  await page.getByRole('button', { name: /Tags: All/ }).click();
+  await page.getByRole('button', { name: 'Italian', exact: true }).click();
+  await expect(page.getByRole('button', { name: /Tags: 1 \(35\/500\)/ })).toBeVisible();
+
+  // Generate a round, select option 1 via keyboard, and submit with Enter.
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.option-card')).toHaveCount(5);
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.reveal-gallery .photo-card').first()).toBeVisible();
+});
+
+test('fallacies: Spot the Fallacies and Guard Check keyboard flows', async ({ page }) => {
+  await page.goto('/');
+  await selectSkill(page, 'Fallacies', 'Spot the Fallacies');
+  await expect(page.locator('.breadcrumb')).toContainText('Fallacies');
+  await expect(page.locator('.breadcrumb')).toContainText('Spot the Fallacies');
+
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.passage-text')).toBeVisible();
+  await expect(page.locator('.opt-card')).toHaveCount(6);
+  await page.keyboard.press('1');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.banner')).toBeVisible();
+
+  await selectSkill(page, 'Fallacies', 'Guard Check');
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.guard-prompt')).toBeVisible();
+  await page.keyboard.press('1');
+  await expect(page.locator('.guard-explain')).toBeVisible();
+});
