@@ -167,6 +167,34 @@ export const SKILL_LIST: SkillEntry[] = [
     () => import('./trees').then((m) => m.trees),
     () => import('./trees/pack').then((m) => m.treePackData('rb')),
   ),
+  lazyDataSkill(
+    'cube-basics',
+    'Basic Solve',
+    ['Cube', 'Basic Solve'],
+    () => import('./cube').then((m) => m.cube),
+    () => import('./cube/pack').then((m) => m.cubePackData('basics')),
+  ),
+  lazyDataSkill(
+    'cube-triggers',
+    'Chunked Triggers',
+    ['Cube', 'Chunked Triggers'],
+    () => import('./cube').then((m) => m.cube),
+    () => import('./cube/pack').then((m) => m.cubePackData('triggers')),
+  ),
+  lazyDataSkill(
+    'cube-f2l',
+    'Intuitive F2L',
+    ['Cube', 'Intuitive F2L'],
+    () => import('./cube').then((m) => m.cube),
+    () => import('./cube/pack').then((m) => m.cubePackData('f2l')),
+  ),
+  lazyDataSkill(
+    'cube-pll',
+    '2-Sided PLL',
+    ['Cube', '2-Sided PLL'],
+    () => import('./cube').then((m) => m.cube),
+    () => import('./cube/pack').then((m) => m.cubePackData('pll')),
+  ),
 ];
 
 const cache = new Map<string, Promise<Skill<any>>>();
