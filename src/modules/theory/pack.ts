@@ -3,8 +3,7 @@ import { ledgerLines, noteName, parseNote, pitchAt, QUALITIES, ROOTS, spellChord
 
 const ascii = (name: string) => name.replace('♯', 's').replace('♭', 'b');
 
-/** Every root × quality, generated so spellings come from one rule; YAML so it goes through loadPack's checks. */
-export function chordPackYaml(): string {
+export function chordPackData() {
   const items = ROOTS.flatMap((root) =>
     QUALITIES.map((q) => ({
       id: `chord-${ascii(root.name)}-${q.id}`,
@@ -15,7 +14,12 @@ export function chordPackYaml(): string {
       setup: { symbol: root.name + q.symbol },
     })),
   );
-  return stringify({ version: '1', items });
+  return { version: '1', items };
+}
+
+/** Every root × quality, generated so spellings come from one rule; YAML so it goes through loadPack's checks. */
+export function chordPackYaml(): string {
+  return stringify(chordPackData());
 }
 
 const CLEF_USEFULNESS: Record<Clef, number> = { treble: 100, bass: 90, alto: 60 };
@@ -25,8 +29,7 @@ const POSITIONS = Array.from({ length: 17 }, (_, i) => i - 4);
 const ACCIDENTALS = [0, 1, -1];
 const RARE = /^(E♯|B♯|C♭|F♭)/;
 
-/** Treble, bass and alto clef notes; explain stays empty because any text would give the note away. */
-export function notePackYaml(): string {
+export function notePackData() {
   const items = (Object.keys(CLEF_USEFULNESS) as Clef[]).flatMap((clef) =>
     POSITIONS.flatMap((position) =>
       ACCIDENTALS.map((acc) => ({ name: pitchAt(clef, position, acc), position, acc }))
@@ -40,5 +43,10 @@ export function notePackYaml(): string {
         })),
     ),
   );
-  return stringify({ version: '1', items });
+  return { version: '1', items };
+}
+
+/** Treble, bass and alto clef notes; explain stays empty because any text would give the note away. */
+export function notePackYaml(): string {
+  return stringify(notePackData());
 }

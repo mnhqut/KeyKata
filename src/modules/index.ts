@@ -1,47 +1,186 @@
-import { loadPack, type Pack } from '../core/pack';
+import type { SkillNavItem } from '../core/nav';
+import { loadPackData, type Pack } from '../core/pack';
 import type { SkillModule } from '../core/types';
-import { ear } from './ear';
-import { earPackYaml } from './ear/pack';
-import { editorText } from './editor-text';
-import editorYaml from './editor-text/pack.yaml?raw';
-import { latex } from './latex';
-import latexYaml from './latex/pack.yaml?raw';
-import latexSymbolsYaml from './latex/symbols.yaml?raw';
-import { latexText } from './latex-text';
-import latexTextYaml from './latex-text/pack.yaml?raw';
-import { linearAlgebra } from './linear-algebra';
-import { linearAlgebraPackYaml } from './linear-algebra/pack';
-import { theory } from './theory';
-import { chordPackYaml, notePackYaml } from './theory/pack';
-import { typing } from './typing';
-import typingEnYaml from './typing/en.yaml?raw';
-import typingFrAccentsYaml from './typing/fr-accents.yaml?raw';
-import typingFrYaml from './typing/fr.yaml?raw';
 
-/** One selectable practice track: a module with one content pack. A module can back several skills (typing EN/FR). */
+/** One loaded practice track: a module with one validated content pack. */
 export interface Skill<S> {
   id: string;
   title: string;
+  path: string[];
   module: SkillModule<S>;
   pack: Pack<S>;
 }
 
-function skill<S>(id: string, title: string, module: SkillModule<S>, yaml: string): Skill<S> {
-  return { id, title, module, pack: loadPack(module, yaml) };
+/** Lightweight skill descriptor in the navigation tree; module and pack load lazily on first select. */
+export interface SkillEntry extends SkillNavItem {
+  load: () => Promise<Skill<any>>;
 }
 
-// Module state types differ; the core only passes each module's own state back to it.
-export const SKILLS: Skill<any>[] = [
-  skill('editor-text', 'Text editing', editorText, editorYaml),
+function lazyYamlSkill<S>(
+  id: string,
+  title: string,
+  path: string[],
+  loadModule: () => Promise<SkillModule<S>>,
+  loadPackFile: () => Promise<{ default: { hash: string; data: unknown } }>,
+): SkillEntry {
+  return {
+    id,
+    title,
+    path,
+    async load() {
+      const [module, packMod] = await Promise.all([loadModule(), loadPackFile()]);
+      return { id, title, path, module, pack: loadPackData(module, packMod.default.data, packMod.default.hash) };
+    },
+  };
+}
+
+function lazyDataSkill<S>(
+  id: string,
+  title: string,
+  path: string[],
+  loadModule: () => Promise<SkillModule<S>>,
+  loadData: () => Promise<unknown>,
+): SkillEntry {
+  return {
+    id,
+    title,
+    path,
+    async load() {
+      const [module, raw] = await Promise.all([loadModule(), loadData()]);
+      return { id, title, path, module, pack: loadPackData(module, raw) };
+    },
+  };
+}
+
+// Existing skill IDs are kept unchanged so IndexedDB attempt history and settings stay intact.
+export const SKILL_LIST: SkillEntry[] = [
+  lazyYamlSkill(
+    'editor-text',
+    'Text editing',
+    ['Editor'],
+    () => import('./editor-text').then((m) => m.editorText),
+    () => import('./editor-text/pack.yaml'),
+  ),
   // 'latex' keeps its id so formula history from before the split still counts.
-  skill('latex', 'LaTeX formulas', latex, latexYaml),
-  skill('latex-symbols', 'LaTeX symbols', latex, latexSymbolsYaml),
-  skill('latex-text', 'LaTeX text', latexText, latexTextYaml),
-  skill('typing-en', 'Typing EN', typing, typingEnYaml),
-  skill('typing-fr', 'Typing FR', typing, typingFrYaml),
-  skill('typing-fr-accents', 'FR accents', typing, typingFrAccentsYaml),
-  skill('chords', 'Chords', theory, chordPackYaml()),
-  skill('notes', 'Note reading', theory, notePackYaml()),
-  skill('ear', 'Ear training', ear, earPackYaml()),
-  skill('linear-algebra', 'Linear Algebra', linearAlgebra, linearAlgebraPackYaml()),
+  lazyYamlSkill(
+    'latex',
+    'LaTeX formulas',
+    ['LaTeX', 'Formulas'],
+    () => import('./latex').then((m) => m.latex),
+    () => import('./latex/pack.yaml'),
+  ),
+  lazyYamlSkill(
+    'latex-symbols',
+    'LaTeX symbols',
+    ['LaTeX', 'Symbols'],
+    () => import('./latex').then((m) => m.latex),
+    () => import('./latex/symbols.yaml'),
+  ),
+  lazyYamlSkill(
+    'latex-text',
+    'LaTeX text',
+    ['LaTeX', 'Text'],
+    () => import('./latex-text').then((m) => m.latexText),
+    () => import('./latex-text/pack.yaml'),
+  ),
+  lazyYamlSkill(
+    'typing-en',
+    'Typing EN',
+    ['Typing', 'English'],
+    () => import('./typing').then((m) => m.typing),
+    () => import('./typing/en.yaml'),
+  ),
+  lazyYamlSkill(
+    'typing-fr',
+    'Typing FR',
+    ['Typing', 'French', 'Words'],
+    () => import('./typing').then((m) => m.typing),
+    () => import('./typing/fr.yaml'),
+  ),
+  lazyYamlSkill(
+    'typing-fr-accents',
+    'FR accents',
+    ['Typing', 'French', 'Accents'],
+    () => import('./typing').then((m) => m.typing),
+    () => import('./typing/fr-accents.yaml'),
+  ),
+  lazyDataSkill(
+    'chords',
+    'Chords',
+    ['Music', 'Chords'],
+    () => import('./theory').then((m) => m.theory),
+    () => import('./theory/pack').then((m) => m.chordPackData()),
+  ),
+  lazyDataSkill(
+    'notes',
+    'Note reading',
+    ['Music', 'Notes'],
+    () => import('./theory').then((m) => m.theory),
+    () => import('./theory/pack').then((m) => m.notePackData()),
+  ),
+  lazyDataSkill(
+    'ear',
+    'Ear training',
+    ['Music', 'Ear'],
+    () => import('./ear').then((m) => m.ear),
+    () => import('./ear/pack').then((m) => m.earPackData()),
+  ),
+  lazyDataSkill(
+    'linear-algebra',
+    'Gaussian elimination',
+    ['Linear Algebra', 'Gaussian'],
+    () => import('./linear-algebra').then((m) => m.linearAlgebra),
+    () => import('./linear-algebra/pack').then((m) => m.linearAlgebraPackData('gaussian')),
+  ),
+  lazyDataSkill(
+    'linear-algebra-simplex',
+    'Simplex method',
+    ['Linear Algebra', 'Simplex'],
+    () => import('./linear-algebra').then((m) => m.linearAlgebra),
+    () => import('./linear-algebra/pack').then((m) => m.linearAlgebraPackData('simplex')),
+  ),
+  lazyDataSkill(
+    'graphs-dijkstra',
+    'Dijkstra shortest path',
+    ['Algorithms', 'Graphs', 'Dijkstra'],
+    () => import('./graphs').then((m) => m.graphs),
+    () => import('./graphs/pack').then((m) => m.graphPackData('dijkstra')),
+  ),
+  lazyDataSkill(
+    'graphs-mst',
+    'MST (Prim / Kruskal)',
+    ['Algorithms', 'Graphs', 'MST (Prim / Kruskal)'],
+    () => import('./graphs').then((m) => m.graphs),
+    () => import('./graphs/pack').then((m) => m.graphPackData('mst')),
+  ),
+  lazyDataSkill(
+    'trees-avl',
+    'AVL Tree',
+    ['Algorithms', 'Trees', 'AVL'],
+    () => import('./trees').then((m) => m.trees),
+    () => import('./trees/pack').then((m) => m.treePackData('avl')),
+  ),
+  lazyDataSkill(
+    'trees-rb',
+    'Red-Black Tree',
+    ['Algorithms', 'Trees', 'Red-Black'],
+    () => import('./trees').then((m) => m.trees),
+    () => import('./trees/pack').then((m) => m.treePackData('rb')),
+  ),
 ];
+
+const cache = new Map<string, Promise<Skill<any>>>();
+
+export function findSkillMeta(id: string): SkillEntry {
+  return SKILL_LIST.find((s) => s.id === id) ?? SKILL_LIST[0];
+}
+
+export function loadSkill(id: string): Promise<Skill<any>> {
+  const entry = findSkillMeta(id);
+  let pending = cache.get(entry.id);
+  if (!pending) {
+    pending = entry.load();
+    cache.set(entry.id, pending);
+  }
+  return pending;
+}

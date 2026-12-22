@@ -16,22 +16,58 @@ body {
 }
 
 main {
-  max-width: 52rem;
+  max-width: 58rem;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1.5rem 2rem 2rem;
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid #222630;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
 }
 
 .brand {
   font-weight: 700;
   letter-spacing: 0.05em;
+  font-size: 1.05rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: -0.5rem;
+}
+
+.breadcrumb .sep {
+  opacity: 0.5;
+}
+
+.breadcrumb .leaf {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.loading {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem 0;
 }
 
 button {
@@ -80,10 +116,21 @@ footer {
   font-size: 0.85rem;
 }
 
-nav,
 .controls {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  font-size: 0.82rem;
+  padding: 0.28rem 0.65rem;
+  border-color: #353b48;
+  background: #171a21;
+}
+
+.controls button:hover {
+  border-color: #6b7280;
 }
 
 button.active {

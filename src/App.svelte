@@ -17,8 +17,9 @@
   import { bigramSlowness, weaknessBoost } from './core/weakness';
   import { exportAttempts, importAttempts, moduleAttempts, requestPersistentStorage, saveAttempt } from './core/storage';
   import type { Attempt, SkillItem } from './core/types';
-  import { SKILLS, type Skill } from './modules';
+  import { findSkillMeta, loadSkill, SKILL_LIST, type Skill } from './modules';
   import Keycaps from './ui/Keycaps.svelte';
+  import SkillNav from './ui/SkillNav.svelte';
   import Summary from './ui/Summary.svelte';
 
   type S = unknown;
@@ -29,12 +30,16 @@
   const REVEAL_DELAY_MS = 2000;
   const FEEDBACK_MS = 700;
   const PAUSE_CHORD = 'Ctrl+Alt+KeyP';
+  const MENU_CHORD = 'Ctrl+Alt+KeyM';
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let settings = $state(loadSettings());
-  let skill = $state.raw<Skill<S>>(SKILLS.find((s) => s.id === settings.module) ?? SKILLS[0]);
+  const activeMeta = $derived(findSkillMeta(settings.module));
+  let skill = $state.raw<Skill<S> | null>(null);
   let ready = $state(false);
+  let paletteOpen = $state(false);
+  let loadSeq = 0;
 
   // Session
   let sessionId = '';
@@ -63,11 +68,11 @@
   let sink: HTMLTextAreaElement;
   let feedback = $state<{ kind: 'ok' | 'wrong'; message: string } | null>(null);
 
-  const frames = $derived(item ? demoFrames(item) : []);
+  const frames = $derived(skill && item ? demoFrames(skill, item) : []);
   const frame = $derived(frames[Math.min(frameIndex, frames.length - 1)]);
-  const textModule = $derived(skill.module.answerKind === 'text');
+  const textModule = $derived(skill?.module.answerKind === 'text');
   const inSession = $derived(ready && !finished && (attempts.length > 0 || userState !== null));
-  const byId = $derived(new Map(skill.pack.items.map((i) => [i.id, i])));
+  const byId = $derived(new Map(skill ? skill.pack.items.map((i) => [i.id, i]) : []));
 
   function answerInputs(it: SkillItem<S>): KeyInput[] {
     return it.answer.kind === 'keys'
@@ -76,12 +81,12 @@
   }
 
   /** Demo = the answer replayed through the module's own simulator, holding on the start and end states. */
-  function demoFrames(it: SkillItem<S>): Frame[] {
-    const step = skill.module.demoStepMs / settings.speed;
+  function demoFrames(active: Skill<S>, it: SkillItem<S>): Frame[] {
+    const step = active.module.demoStepMs / settings.speed;
     const result: Frame[] = [{ state: it.setup, progress: 0, ms: HOLD_START_MS / settings.speed }];
     let state = it.setup;
     answerInputs(it).forEach((input, i) => {
-      state = skill.module.apply(state, input);
+      state = active.module.apply(state, input);
       result.push({ state, progress: i + 1, ms: step });
     });
     result[result.length - 1].ms = HOLD_END_MS / settings.speed;
@@ -89,21 +94,26 @@
   }
 
   async function startSession() {
+    const seq = ++loadSeq;
     ready = false;
     item = null;
     clearTimeout(revealTimer);
-    const past = await moduleAttempts(skill.id);
+    const loaded = await loadSkill(activeMeta.id);
+    if (seq !== loadSeq) return;
+    skill = loaded;
+    const past = await moduleAttempts(loaded.id);
+    if (seq !== loadSeq) return;
     history = buildHistory(past);
     sessionId = crypto.randomUUID();
     seed = Math.floor(Math.random() * 2 ** 32);
     rand = mulberry32(seed);
-    weights = buildWeights(skill.pack.items, {
+    weights = buildWeights(loaded.pack.items, {
       alpha: 1,
-      templateShare: skill.pack.templateShare,
-      boost: skill.module.weakness
-        ? skill.module.weakness(past, skill.pack.items)
-        : textModule
-          ? weakness(past)
+      templateShare: loaded.pack.templateShare,
+      boost: loaded.module.weakness
+        ? loaded.module.weakness(past, loaded.pack.items)
+        : loaded.module.answerKind === 'text'
+          ? weakness(loaded, past)
           : undefined,
     });
     attempts = [];
@@ -120,9 +130,10 @@
   }
 
   /** Items full of the bigrams this user types slowly come up more often. */
-  function weakness(past: Attempt[]): Map<string, number> {
-    const slowness = bigramSlowness(past, (a) => a.text ?? fixedText(byId.get(a.itemId)));
-    const items = skill.pack.items.flatMap((it) => {
+  function weakness(active: Skill<S>, past: Attempt[]): Map<string, number> {
+    const lookup = new Map(active.pack.items.map((i) => [i.id, i]));
+    const slowness = bigramSlowness(past, (a) => a.text ?? fixedText(lookup.get(a.itemId)));
+    const items = active.pack.items.flatMap((it) => {
       const text = fixedText(it);
       return text === null ? [] : [{ id: it.id, text }];
     });
@@ -130,6 +141,7 @@
   }
 
   function nextExercise() {
+    if (!skill) return;
     const next = byId.get(pickNext(rand, weights, item?.id ?? null))!;
     startExercise(
       next.template === undefined
@@ -139,6 +151,7 @@
   }
 
   function startExercise(next: SkillItem<S>) {
+    if (!skill) return;
     item = next;
     judge =
       next.answer.kind === 'keys'
@@ -189,9 +202,11 @@
     saveSettings(settings);
   }
 
-  function switchSkill(next: Skill<S>) {
-    skill = next;
-    update({ module: next.id });
+  function switchSkill(nextId: string) {
+    const meta = findSkillMeta(nextId);
+    if (meta.id === activeMeta.id && skill) return;
+    update({ module: meta.id });
+    sink.focus();
     void startSession();
   }
 
@@ -219,6 +234,7 @@
   }
 
   async function finish(now: number) {
+    if (!skill) return;
     const it = item!;
     const j = judge!;
     const preferredLabel = it.answer.kind === 'keys' ? it.answer.input.map((c) => chordLabels(c).join('+')).join(' ') : '';
@@ -266,7 +282,7 @@
   async function importData(file: File) {
     const added = await importAttempts(await file.text());
     alert(`Imported ${added} attempts.`);
-    history = buildHistory(await moduleAttempts(skill.id));
+    if (skill) history = buildHistory(await moduleAttempts(skill.id));
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -274,6 +290,12 @@
     const chord = chordFromEvent(e);
     if (!chord) return;
     const id = chordId(chord);
+    if (id === MENU_CHORD) {
+      e.preventDefault();
+      paletteOpen = !paletteOpen;
+      return;
+    }
+    if (paletteOpen) return;
     if (finished) {
       if (id === 'Enter') {
         e.preventDefault();
@@ -305,7 +327,7 @@
   }
 
   function handleInput(input: KeyInput) {
-    if (!ready || paused || feedback || finished || !item || !judge) return;
+    if (!ready || paused || feedback || finished || !item || !judge || !skill) return;
     const now = Date.now();
     tFirstKey ??= now;
     const before = userState ?? item.setup;
@@ -359,18 +381,10 @@
 
 <main>
   <header>
-    <span class="brand">KeyKata</span>
-    <nav>
-      {#each SKILLS as s (s.id)}
-        <button
-          class:active={s === skill}
-          onclick={(e) => {
-            blurAfterClick(e);
-            if (s !== skill) switchSkill(s);
-          }}>{s.title}</button
-        >
-      {/each}
-    </nav>
+    <div class="header-left">
+      <span class="brand">KeyKata</span>
+      <SkillNav items={SKILL_LIST} activeId={activeMeta.id} onSelect={switchSkill} bind:paletteOpen />
+    </div>
     <div class="controls">
       <button onclick={(e) => (blurAfterClick(e), update({ speed: cycle(SPEEDS, settings.speed) }))}>
         Demo {settings.speed}×
@@ -386,6 +400,13 @@
     </div>
   </header>
 
+  <div class="breadcrumb" aria-label="Current skill">
+    {#each activeMeta.path as seg, i (i)}
+      {#if i > 0}<span class="sep">/</span>{/if}
+      <span class:leaf={i === activeMeta.path.length - 1}>{seg}</span>
+    {/each}
+  </div>
+
   {#if finished}
     <Summary
       summary={summarise(attempts)}
@@ -398,7 +419,7 @@
       onExport={exportData}
       onImport={importData}
     />
-  {:else if ready && item && frame}
+  {:else if ready && skill && item && frame}
     <section class="stage" class:paused aria-label="Demo">
       <skill.module.View state={frame.state} demo={true} />
       {#if reducedMotion}
@@ -428,8 +449,10 @@
         Paused · Ctrl+Alt+P to resume
       {:else}
         {attempts.length + 1}{settings.sessionLength ? ` / ${settings.sessionLength}` : ''} ·
-        {skill.module.answerInView ? '' : 'Tab toggles the answer · '}Ctrl+Alt+P pauses
+        {skill.module.answerInView ? '' : 'Tab toggles the answer · '}Ctrl+Alt+M skills · Ctrl+Alt+P pauses
       {/if}
     </footer>
+  {:else}
+    <p class="loading">Loading {activeMeta.path.join(' / ')}…</p>
   {/if}
 </main>

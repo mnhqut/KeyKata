@@ -12,6 +12,17 @@ async function pressAnswer(page: Page) {
 
 const feedback = (page: Page) => page.getByRole('status');
 
+/** Selects a skill through the hierarchical top navigation menu. */
+async function selectSkill(page: Page, ...path: string[]) {
+  const nav = page.getByRole('navigation', { name: 'Skills' });
+  if (path.length === 1) {
+    await nav.getByRole('button', { name: path[0], exact: true }).click();
+    return;
+  }
+  await nav.getByRole('button', { name: new RegExp(`^${path[0]}`) }).click();
+  await nav.getByRole('menuitem', { name: path.at(-1)!, exact: true }).click();
+}
+
 test('editor shortcuts: correct answers advance, a wrong key explains itself', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('footer')).toContainText('1 / 20');
@@ -26,10 +37,14 @@ test('editor shortcuts: correct answers advance, a wrong key explains itself', a
   }
 });
 
-for (const name of ['LaTeX formulas', 'LaTeX symbols', 'LaTeX text']) {
+for (const [name, leaf] of [
+  ['LaTeX formulas', 'Formulas'],
+  ['LaTeX symbols', 'Symbols'],
+  ['LaTeX text', 'Text'],
+]) {
   test(`${name}: typing the source completes the exercise`, async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name, exact: true }).click();
+    await selectSkill(page, 'LaTeX', leaf);
     for (let i = 1; i <= 2; i++) {
       await expect(page.locator('footer')).toContainText(`${i} / 20`);
       await expect(feedback(page)).toHaveText('');
@@ -62,7 +77,7 @@ test('pause chord and session summary', async ({ page }) => {
 
 test('typing EN: a wrong character blocks until fixed', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Typing EN' }).click();
+  await selectSkill(page, 'Typing', 'English');
   for (let i = 1; i <= 3; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
     await expect(feedback(page)).toHaveText('');
@@ -76,7 +91,7 @@ test('typing EN: a wrong character blocks until fixed', async ({ page }) => {
 
 test('typing FR: composed characters (dead keys, input methods) are accepted', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Typing FR' }).click();
+  await selectSkill(page, 'Typing', 'French', 'Words');
   for (let i = 1; i <= 3; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
     await expect(feedback(page)).toHaveText('');
@@ -98,7 +113,7 @@ test('chords: playing every tone on the QWERTY piano completes, a wrong key is m
   const { midiPc, parseNote, PIANO_KEYS, pitchClass } = await import('../src/modules/theory/music');
   const codeOfPc = (pc: number) => PIANO_KEYS.find((k) => midiPc(k.midi) === pc)!.code;
   await page.goto('/');
-  await page.getByRole('button', { name: 'Chords' }).click();
+  await selectSkill(page, 'Music', 'Chords');
   for (let i = 1; i <= 3; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
     await expect(feedback(page)).toHaveText('');
@@ -115,7 +130,7 @@ test('note reading: the staff note played on the piano completes, a wrong key is
   const { midiPc, parseNote, PIANO_KEYS, pitchClass } = await import('../src/modules/theory/music');
   const codeOfPc = (pc: number) => PIANO_KEYS.find((k) => midiPc(k.midi) === pc)!.code;
   await page.goto('/');
-  await page.getByRole('button', { name: 'Note reading' }).click();
+  await selectSkill(page, 'Music', 'Notes');
   for (let i = 1; i <= 3; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
     await expect(feedback(page)).toHaveText('');
@@ -129,7 +144,7 @@ test('note reading: the staff note played on the piano completes, a wrong key is
 
 test('ear training: wrong Enter guess is flagged and typing the answer completes', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Ear training', exact: true }).click();
+  await selectSkill(page, 'Music', 'Ear');
   for (let i = 1; i <= 3; i++) {
     await expect(page.locator('footer')).toContainText(`${i} / 20`);
     await expect(feedback(page)).toHaveText('');
@@ -140,4 +155,19 @@ test('ear training: wrong Enter guess is flagged and typing the answer completes
     await page.keyboard.type(answer);
     await expect(feedback(page)).toHaveText('✓ Correct');
   }
+});
+
+test('hierarchical nav, Ctrl+Alt+M palette, and Linear Algebra sub-topics', async ({ page }) => {
+  await page.goto('/');
+  await selectSkill(page, 'Linear Algebra', 'Simplex');
+  await expect(page.locator('.breadcrumb')).toContainText('Linear Algebra');
+  await expect(page.locator('.breadcrumb')).toContainText('Simplex');
+
+  // Open quick-switcher via Ctrl+Alt+M and jump to Typing / French / Accents.
+  await page.keyboard.press('Control+Alt+m');
+  const input = page.getByPlaceholder(/Jump to skill/);
+  await expect(input).toBeVisible();
+  await input.fill('accents');
+  await input.press('Enter');
+  await expect(page.locator('.breadcrumb')).toContainText('Accents');
 });

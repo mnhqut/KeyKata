@@ -43,7 +43,14 @@
   } from './store.svelte';
   import TableauGrid from './TableauGrid.svelte';
 
-  let { demo }: { state: LinearAlgebraState; demo: boolean } = $props();
+  let { state: viewState, demo }: { state: LinearAlgebraState; demo: boolean } = $props();
+
+  // Sync active topic from the selected nav skill (Linear Algebra / Gaussian vs Simplex).
+  $effect(() => {
+    if (viewState.topic && viewState.topic !== store.topic) {
+      setTopic(viewState.topic);
+    }
+  });
 
   // Shared Demo speed (synced in real time with KeyKata's top-bar Demo speed button).
   let demoSpeed = $state(loadSettings().speed);
@@ -301,16 +308,6 @@
 
 {#if demo}
   <div class="header-bar">
-    <div class="control-group">
-      <span class="label">Topic</span>
-      <button type="button" class:active={store.topic === 'gaussian'} onclick={() => setTopic('gaussian')}>
-        Gaussian
-      </button>
-      <button type="button" class:active={store.topic === 'simplex'} onclick={() => setTopic('simplex')}>
-        Simplex
-      </button>
-    </div>
-
     <div class="control-group">
       <span class="label">Mode</span>
       <button type="button" class:active={store.mode === 'demo'} onclick={() => setMode('demo')}>

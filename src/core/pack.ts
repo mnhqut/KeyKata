@@ -40,8 +40,9 @@ function prepare<S>(module: SkillModule<S>, setup: S, answer: Answer): S {
   return module.prepare ? module.prepare(setup, answer) : setup;
 }
 
-export function loadPack<S>(module: SkillModule<S>, yamlText: string): Pack<S> {
-  const raw = PackSchema.parse(parse(yamlText));
+/** Builds a validated Pack from pre-parsed data (e.g. build-time compiled YAML or generated objects). */
+export function loadPackData<S>(module: SkillModule<S>, rawData: unknown, hash?: string): Pack<S> {
+  const raw = PackSchema.parse(rawData);
   const ids = new Set<string>();
   const items = raw.items.map((item): SkillItem<S> => {
     if (ids.has(item.id)) throw new Error(`Duplicate item id "${item.id}" in ${module.id} pack`);
@@ -68,12 +69,17 @@ export function loadPack<S>(module: SkillModule<S>, yamlText: string): Pack<S> {
       ...(item.template !== undefined && { template: item.template }),
     };
   });
+  const versionHash = hash ?? hashText(JSON.stringify(rawData));
   return {
-    version: `${raw.version}-${hashText(yamlText)}`,
+    version: `${raw.version}-${versionHash}`,
     templateShare: raw.templateShare,
     items,
     slots: slotWords(items),
   };
+}
+
+export function loadPack<S>(module: SkillModule<S>, yamlText: string): Pack<S> {
+  return loadPackData(module, parse(yamlText), hashText(yamlText));
 }
 
 /** A template item with its text drawn: a plain item the judge and views handle like any other. */
