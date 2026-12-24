@@ -1,0 +1,1001 @@
+// Source of the "Say it in Lean" pack. Edit here, then run: node scripts/lean/build-say.mjs
+//
+// # tag                main idea of the items below; their usefulness comes from its count in Mathlib (build-say.mjs)
+// given: binders       what is already declared, shown to the learner ("given:" alone = nothing)
+// type: T              type of the answers when they are not statements ("type: Prop" to go back)
+// slug | English       one item, then its lines:
+//   = Lean             the answer
+//   + Lean             another accepted answer. Not needed for renamed variables, a > b / b < a, reordered
+//                      = ∧ ∨ + *, brackets or optional types: src/modules/lean/term.ts treats those as equal
+//   ~ Lean             means the same, but is not the vocabulary this item practises
+//   ? hint             shown under the sentence
+//   @ frame            theorem in which the answer fills the hole ▢
+
+# eq
+given: (a b c : ℝ)
+double | a is twice b
+  = a = 2 * b
+one-more | a is one more than b
+  = a = b + 1
+  ~ a - b = 1
+  ~ a - 1 = b
+square-is | The square of a is b
+  = a ^ 2 = b
+  + a * a = b
+sum | The sum of a and b is c
+  = a + b = c
+average | c is the average of a and b
+  = c = (a + b) / 2
+  ~ 2 * c = a + b
+half | a is half of b
+  = a = b / 2
+  + a = 1 / 2 * b
+  ~ 2 * a = b
+square-of-sum | The square of a + b is a squared, plus twice a times b, plus b squared
+  = (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2
+difference-of-squares | a squared minus b squared is a + b times a - b
+  = a ^ 2 - b ^ 2 = (a + b) * (a - b)
+all-equal | a, b and c are all equal
+  = a = b ∧ b = c
+  + a = b ∧ a = c
+  + a = c ∧ b = c
+hole-sub | Assume that a plus b equals c
+  = a + b = c
+  @ theorem eq_sub (h : ▢) : a = c - b
+
+# ne
+given: (a b c : ℝ)
+different | a and b are different
+  = a ≠ b
+nonzero | a is not zero
+  = a ≠ 0
+product-nonzero | The product of a and b is not zero
+  = a * b ≠ 0
+  ~ a ≠ 0 ∧ b ≠ 0
+pairwise | a, b and c are three different numbers
+  = a ≠ b ∧ b ≠ c ∧ a ≠ c
+one-nonzero | At least one of a and b is not zero
+  = a ≠ 0 ∨ b ≠ 0
+  ~ ¬(a = 0 ∧ b = 0)
+hole-cancel | Assume that a is not zero
+  = a ≠ 0
+  @ theorem cancel (h : ▢) (h2 : a * b = a * c) : b = c
+given: (q : ℚ)
+rational-square | The square of q is not 2
+  = q ^ 2 ≠ 2
+  + q * q ≠ 2
+
+# lt
+given: (x y z : ℝ)
+positive | x is positive
+  = 0 < x
+negative | x is negative
+  = x < 0
+less | x is less than y
+  = x < y
+more-than | x is more than y plus 1
+  = x > y + 1
+  ~ x - y > 1
+unit | x is strictly between 0 and 1
+  = 0 < x ∧ x < 1
+  ? Lean has no chained 0 < x < 1: join two inequalities
+between | y lies strictly between x and z
+  = x < y ∧ y < z
+sum-below | The sum of x and y is less than 10
+  = x + y < 10
+square-below | The square of x is less than x
+  = x ^ 2 < x
+  + x * x < x
+hole-positive | Assume that x is positive
+  = 0 < x
+  @ theorem inv_pos (h : ▢) : 0 < 1 / x
+hole-square | Conclude that x is less than its square
+  = x < x ^ 2
+  + x < x * x
+  @ theorem lt_sq (h : 1 < x) : ▢
+
+# le
+given: (x y z : ℝ)
+nonneg | x is not negative
+  = 0 ≤ x
+  + ¬x < 0
+at-most | x is at most y
+  = x ≤ y
+at-least | x is at least 5
+  = 5 ≤ x
+no-more-than-double | x is no more than twice y
+  = x ≤ 2 * y
+closed-unit | x is between 0 and 1, both included
+  = 0 ≤ x ∧ x ≤ 1
+above-both | x is at least y and at least z
+  = y ≤ x ∧ z ≤ x
+  ~ max y z ≤ x
+square-nonneg | The square of x is at least 0
+  = 0 ≤ x ^ 2
+  + 0 ≤ x * x
+hole-trans | Assume that y is at most z
+  = y ≤ z
+  @ theorem trans (h1 : x ≤ y) (h2 : ▢) : x ≤ z
+hole-add | Conclude that x plus z is at most y plus z
+  = x + z ≤ y + z
+  @ theorem add_right (h : x ≤ y) : ▢
+
+# abs
+given: (x y ε : ℝ)
+is-three | The absolute value of x is 3
+  = |x| = 3
+  ~ x = 3 ∨ x = -3
+greater-one | The absolute value of x is greater than 1
+  = |x| > 1
+close | The distance between x and y is less than ε
+  = |x - y| < ε
+  ? Distance is the absolute value of a difference
+within | x is at most 2 away from 5
+  = |x - 5| ≤ 2
+triangle | The absolute value of x + y is at most the sum of their absolute values
+  = |x + y| ≤ |x| + |y|
+closer | x is closer to 0 than y is
+  = |x| < |y|
+hole-small | Assume that the distance between x and y is at most ε
+  = |x - y| ≤ ε
+  @ theorem small (h : ▢) : x ≤ y + ε
+
+# pow
+given: (x y : ℝ) (n : ℕ)
+cube | The cube of x is 27
+  = x ^ 3 = 27
+power-one | x to the power n is 1
+  = x ^ n = 1
+unit-circle | x squared plus y squared is 1
+  = x ^ 2 + y ^ 2 = 1
+next-power | x to the power n + 1 is x to the power n, times x
+  = x ^ (n + 1) = x ^ n * x
+given: (n : ℕ)
+two-power | 2 to the power n is greater than n
+  = 2 ^ n > n
+
+# sqrt
+given: (x y : ℝ)
+is-three | The square root of x is 3
+  = √x = 3
+  ? Type \sqrt for √
+of-square | The square root of x squared is the absolute value of x
+  = √(x ^ 2) = |x|
+squared | If x is not negative, the square of its square root is x
+  = 0 ≤ x → √x ^ 2 = x
+given:
+two-bounds | The square root of 2 is strictly between 1 and 2
+  = 1 < √2 ∧ √2 < 2
+
+# max
+given: (x y z : ℝ)
+larger | The larger of x and y is z
+  = max x y = z
+smaller-positive | The smaller of x and y is positive
+  = 0 < min x y
+  ~ 0 < x ∧ 0 < y
+at-most | The larger of x and y is at most z
+  = max x y ≤ z
+  ~ x ≤ z ∧ y ≤ z
+
+# even
+given: (m n : ℕ)
+is-even | n is even
+  = Even n
+  ~ 2 ∣ n
+  ~ n % 2 = 0
+  ~ ∃ k, n = 2 * k
+next | n + 1 is even
+  = Even (n + 1)
+  ~ Odd n
+square | The square of n is even
+  = Even (n ^ 2)
+  + Even (n * n)
+both | m and n are both even
+  = Even m ∧ Even n
+not-even | n is not even
+  = ¬Even n
+  ~ Odd n
+consecutive | The product of n and n + 1 is even
+  = Even (n * (n + 1))
+hole-hypothesis | Assume that n is even
+  = Even n
+  @ theorem even_sq (h : ▢) : Even (n ^ 2)
+
+# odd
+given: (m n : ℕ)
+is-odd | n is odd
+  = Odd n
+  ~ n % 2 = 1
+  ~ ¬Even n
+  ~ ∃ k, n = 2 * k + 1
+square | The square of n is odd
+  = Odd (n ^ 2)
+  + Odd (n * n)
+one-odd | m is odd or n is odd
+  = Odd m ∨ Odd n
+double-plus-one | Twice n plus 1 is odd
+  = Odd (2 * n + 1)
+even-or-odd | n is even or odd
+  = Even n ∨ Odd n
+hole-sum | Conclude that m + n is even
+  = Even (m + n)
+  @ theorem odd_add (hm : Odd m) (hn : Odd n) : ▢
+
+# issquare
+given: (n : ℕ)
+is-square | n is a perfect square
+  = IsSquare n
+  ~ ∃ k, n = k * k
+  ~ ∃ k, n = k ^ 2
+spelled | n is the square of some number
+  = ∃ k, n = k ^ 2
+  + ∃ k, n = k * k
+  ~ IsSquare n
+  ? Use ∃
+
+# dvd
+given: (a b c n : ℕ)
+three | 3 divides n
+  = 3 ∣ n
+  ~ n % 3 = 0
+  ~ ∃ k, n = 3 * k
+  ? The divides sign is \|, not the bar on the keyboard
+divisible | n is divisible by 5
+  = 5 ∣ n
+  ~ n % 5 = 0
+multiple | b is a multiple of a
+  = a ∣ b
+  ~ ∃ k, b = a * k
+common | a divides both b and c
+  = a ∣ b ∧ a ∣ c
+not-dvd | a does not divide b
+  = ¬a ∣ b
+sum | a divides the sum of b and c
+  = a ∣ b + c
+spelled | b is a times some number
+  = ∃ k, b = a * k
+  ~ a ∣ b
+  ? Use ∃
+six | n is divisible by 6 exactly when it is divisible by 2 and by 3
+  = 6 ∣ n ↔ 2 ∣ n ∧ 3 ∣ n
+trans | If a divides b and b divides c, then a divides c
+  = a ∣ b → b ∣ c → a ∣ c
+hole-add | Assume that a divides c
+  = a ∣ c
+  @ theorem dvd_add (h1 : a ∣ b) (h2 : ▢) : a ∣ b + c
+hole-mul | Conclude that a divides b times c
+  = a ∣ b * c
+  @ theorem dvd_mul (h : a ∣ b) : ▢
+
+# mod
+given: (m n : ℕ)
+remainder-one | n leaves remainder 1 when divided by 4
+  = n % 4 = 1
+same-remainder | m and n leave the same remainder when divided by 5
+  = m % 5 = n % 5
+last-digit | The last digit of n is 7
+  = n % 10 = 7
+  ? The last digit is the remainder modulo 10
+no-remainder | n divided by m leaves no remainder
+  = n % m = 0
+  ~ m ∣ n
+  ? Use %
+small | If m is positive, the remainder of n divided by m is less than m
+  = 0 < m → n % m < m
+  + m ≠ 0 → n % m < m
+
+# prime
+given: (p q n : ℕ)
+is-prime | p is prime
+  = Nat.Prime p
+  ? For natural numbers: Nat.Prime
+odd-prime | p is an odd prime
+  = Nat.Prime p ∧ Odd p
+twin | p and p + 2 are both prime
+  = Nat.Prime p ∧ Nat.Prime (p + 2)
+not-prime | n is not prime
+  = ¬Nat.Prime n
+prime-divisor | p is a prime divisor of n
+  = Nat.Prime p ∧ p ∣ n
+distinct | p and q are different primes
+  = Nat.Prime p ∧ Nat.Prime q ∧ p ≠ q
+at-least-two | If p is prime, then p is at least 2
+  = Nat.Prime p → 2 ≤ p
+  ~ Nat.Prime p → 1 < p
+two-or-odd | If p is prime, then p is 2 or p is odd
+  = Nat.Prime p → p = 2 ∨ Odd p
+euclid | If a prime p divides q times n, then it divides q or n
+  = Nat.Prime p → p ∣ q * n → p ∣ q ∨ p ∣ n
+hole-prime | Assume that p is prime
+  = Nat.Prime p
+  @ theorem prime_pos (h : ▢) : 0 < p
+
+# coprime
+given: (m n : ℕ)
+coprime | m and n are coprime
+  = Nat.Coprime m n
+  ~ Nat.gcd m n = 1
+consecutive | n and n + 1 are coprime
+  = Nat.Coprime n (n + 1)
+  ~ Nat.gcd n (n + 1) = 1
+
+# gcd
+given: (m n d : ℕ)
+six | The greatest common divisor of m and n is 6
+  = Nat.gcd m n = 6
+common | If d divides m and n, then d divides their greatest common divisor
+  = d ∣ m → d ∣ n → d ∣ Nat.gcd m n
+
+# factorial
+given: (n p : ℕ)
+at-least | n factorial is at least n
+  = n ≤ Nat.factorial n
+  ? Use Nat.factorial
+step | The factorial of n + 1 is n + 1 times the factorial of n
+  = Nat.factorial (n + 1) = (n + 1) * Nat.factorial n
+
+# and
+given: (P Q R : Prop)
+both | P and Q are both true
+  = P ∧ Q
+but-not | P is true but Q is not
+  = P ∧ ¬Q
+neither | Neither P nor Q is true
+  = ¬P ∧ ¬Q
+  ~ ¬(P ∨ Q)
+and-or | P is true, and so is Q or R
+  = P ∧ (Q ∨ R)
+  ~ P ∧ Q ∨ P ∧ R
+
+# or
+given: (P Q R : Prop)
+either | P or Q is true, maybe both
+  = P ∨ Q
+excluded-middle | P is true or P is false
+  = P ∨ ¬P
+one-of-three | At least one of P, Q and R is true
+  = P ∨ Q ∨ R
+exactly-one | P or Q is true, but not both
+  = (P ∨ Q) ∧ ¬(P ∧ Q)
+  + P ∧ ¬Q ∨ Q ∧ ¬P
+given: (x y : ℝ)
+plus-minus | x is 1 or -1
+  = x = 1 ∨ x = -1
+  ~ |x| = 1
+outside | x is less than 0 or greater than 1
+  = x < 0 ∨ x > 1
+one-zero | x is zero or y is zero
+  = x = 0 ∨ y = 0
+  ~ x * y = 0
+total | x is at most y, or y is at most x
+  = x ≤ y ∨ y ≤ x
+
+# not
+given: (P Q : Prop)
+false | P is false
+  = ¬P
+not-both | P and Q are not both true
+  = ¬(P ∧ Q)
+  ~ ¬P ∨ ¬Q
+does-not-imply | P does not imply Q
+  = ¬(P → Q)
+  ~ P ∧ ¬Q
+double | P is not false
+  = ¬¬P
+  ~ P
+  ? Translate word by word
+given: (x y : ℝ)
+not-less | It is not the case that x is less than y
+  = ¬x < y
+  ~ y ≤ x
+  ? Translate word by word
+
+# imp
+given: (P Q R : Prop)
+if-then | If P, then Q
+  = P → Q
+if-then-not | If P, then not Q
+  = P → ¬Q
+only-if | P only if Q
+  = P → Q
+  ? P cannot happen without Q
+if | P if Q
+  = Q → P
+whenever | Q whenever P
+  = P → Q
+unless | P unless Q
+  = ¬Q → P
+  ~ Q ∨ P
+  ? Without Q, P happens
+sufficient | P is sufficient for Q
+  = P → Q
+necessary | P is necessary for Q
+  = Q → P
+  ? No Q without P
+two-hypotheses | If P and Q, then R
+  = P ∧ Q → R
+contrapositive | If Q fails, then P fails
+  = ¬Q → ¬P
+  ~ P → Q
+chain | If P implies Q and Q implies R, then P implies R
+  = (P → Q) → (Q → R) → P → R
+or-elim | If P or Q, then R
+  = P ∨ Q → R
+  ~ (P → R) ∧ (Q → R)
+given: (x y : ℝ) (n : ℕ)
+square-grows | If x is greater than 2, then its square is greater than 4
+  = x > 2 → x ^ 2 > 4
+  + x > 2 → x * x > 4
+antisymm | If x is at most y and y is at most x, then they are equal
+  = x ≤ y → y ≤ x → x = y
+zero-product | If x times y is zero, then x is zero or y is zero
+  = x * y = 0 → x = 0 ∨ y = 0
+even-square | If the square of n is even, then n is even
+  = Even (n ^ 2) → Even n
+  + Even (n * n) → Even n
+zero-square | If x squared is zero, then x is zero
+  = x ^ 2 = 0 → x = 0
+  + x * x = 0 → x = 0
+
+# iff
+given: (P Q : Prop)
+iff | P if and only if Q
+  = P ↔ Q
+exactly-when-not | P is true exactly when Q is false
+  = P ↔ ¬Q
+both-ways | P implies Q, and Q implies P
+  = (P → Q) ∧ (Q → P)
+  ~ P ↔ Q
+  ? Use two arrows
+necessary-sufficient | P is necessary and sufficient for Q
+  = P ↔ Q
+given: (x y : ℝ) (n : ℕ)
+even-square | n is even if and only if its square is even
+  = Even n ↔ Even (n ^ 2)
+  + Even n ↔ Even (n * n)
+odd-not-even | n is odd exactly when it is not even
+  = Odd n ↔ ¬Even n
+order-difference | x is at most y if and only if y minus x is nonnegative
+  = x ≤ y ↔ 0 ≤ y - x
+ten | n is divisible by 10 exactly when it is divisible by 2 and by 5
+  = 10 ∣ n ↔ 2 ∣ n ∧ 5 ∣ n
+abs-below-one | The absolute value of x is less than 1 if and only if x is strictly between -1 and 1
+  = |x| < 1 ↔ -1 < x ∧ x < 1
+
+# forall
+given: (P Q : ℕ → Prop)
+every | P holds for every number
+  = ∀ n, P n
+  ? Write "P holds for n" as P n
+all-p-are-q | Every number that satisfies P satisfies Q
+  = ∀ n, P n → Q n
+none | No number satisfies P
+  = ∀ n, ¬P n
+above-ten | P holds for every number greater than 10
+  = ∀ n > 10, P n
+no-p-is-q | No number that satisfies P satisfies Q
+  = ∀ n, P n → ¬Q n
+step | Whenever P holds for n, it holds for n + 1
+  = ∀ n, P n → P (n + 1)
+not-every | Not every number satisfies P
+  = ¬∀ n, P n
+  ~ ∃ n, ¬P n
+given: (f g : ℝ → ℝ) (c x : ℝ)
+constant | f always takes the value c
+  = ∀ x, f x = c
+never-zero | f is never zero
+  = ∀ x, f x ≠ 0
+nonneg | f is nonnegative everywhere
+  = ∀ x, 0 ≤ f x
+below | f is at most g everywhere
+  = ∀ x, f x ≤ g x
+upper-bound | c is an upper bound for the values of f
+  = ∀ x, f x ≤ c
+even-function | f is an even function
+  = ∀ x, f (-x) = f x
+  ? Its graph is symmetric about the vertical axis: f(-x) = f(x)
+odd-function | f is an odd function
+  = ∀ x, f (-x) = -f x
+  ? f(-x) = -f(x)
+additive | f of a sum is the sum of the values of f
+  = ∀ x y, f (x + y) = f x + f y
+every-epsilon | x is less than every positive number
+  = ∀ ε > 0, x < ε
+given:
+squares | The square of every real number is nonnegative
+  = ∀ x : ℝ, 0 ≤ x ^ 2
+  + ∀ x : ℝ, 0 ≤ x * x
+  ? Say which numbers: ∀ x : ℝ
+above-one | Every real number greater than 1 is less than its square
+  = ∀ x : ℝ, x > 1 → x < x ^ 2
+  + ∀ x : ℝ, x > 1 → x < x * x
+given: (a : ℕ → ℝ)
+increasing | Each term of the sequence a is at most the next one
+  = ∀ n, a n ≤ a (n + 1)
+
+# exists
+given: (P Q : ℕ → Prop) (n : ℕ)
+some | Some number satisfies P
+  = ∃ n, P n
+some-both | Some number satisfies both P and Q
+  = ∃ n, P n ∧ Q n
+  ? With ∃, join conditions with ∧, not →
+some-fails | P fails for some number
+  = ∃ n, ¬P n
+  ~ ¬∀ n, P n
+none | There is no number that satisfies P
+  = ¬∃ n, P n
+large | P holds for some number greater than 100
+  = ∃ n > 100, P n
+twice | n is twice some number
+  = ∃ k, n = 2 * k
+  ~ Even n
+  ? Use ∃
+two-squares | n is a sum of two squares
+  = ∃ a b, n = a ^ 2 + b ^ 2
+  + ∃ a b, n = a * a + b * b
+composite | n is a product of two numbers greater than 1
+  = ∃ a b, 1 < a ∧ 1 < b ∧ n = a * b
+prime-factor | n has a prime divisor
+  = ∃ p, Nat.Prime p ∧ p ∣ n
+bigger-prime | There is a prime greater than n
+  = ∃ p, Nat.Prime p ∧ p > n
+given: (f : ℝ → ℝ) (x y : ℝ)
+zero | f takes the value 0 somewhere
+  = ∃ x, f x = 0
+fixed-point | f has a fixed point
+  = ∃ x, f x = x
+  ? A point that f sends to itself
+between | There is a number strictly between x and y
+  = ∃ z, x < z ∧ z < y
+same-value | f takes the same value at two different points
+  = ∃ x y, x ≠ y ∧ f x = f y
+has-upper-bound | The values of f have an upper bound
+  = ∃ c, ∀ x, f x ≤ c
+negative-somewhere | f is negative at some positive number
+  = ∃ x > 0, f x < 0
+given:
+root-two | Some real number has square 2
+  = ∃ x : ℝ, x ^ 2 = 2
+  + ∃ x : ℝ, x * x = 2
+no-rational-root | No rational number has square 2
+  = ¬∃ q : ℚ, q ^ 2 = 2
+  + ¬∃ q : ℚ, q * q = 2
+between-two-three | There is a real number strictly between 2 and 3
+  = ∃ x : ℝ, 2 < x ∧ x < 3
+
+# existsunique
+given: (P : ℕ → Prop) (f : ℝ → ℝ) (y : ℝ)
+unique | Exactly one number satisfies P
+  = ∃! n, P n
+  ? "Exactly one" is ∃!
+one-solution | The equation f x = y has exactly one solution x
+  = ∃! x, f x = y
+given:
+linear | There is exactly one real number x with 2x + 1 = 5
+  = ∃! x : ℝ, 2 * x + 1 = 5
+
+# forall
+given: (Person : Type) (Likes : Person → Person → Prop) (ann bob : Person)
+ann-everyone | Ann likes everyone
+  = ∀ p, Likes ann p
+  ? "a likes b" is Likes a b
+everyone-someone | Everyone likes someone
+  = ∀ p, ∃ q, Likes p q
+  ? The person liked may differ from one person to the next
+self | Everyone likes themselves
+  = ∀ p, Likes p p
+mutual | Whenever someone likes a person, that person likes them back
+  = ∀ p q, Likes p q → Likes q p
+friends-of-bob | Everyone who likes Bob also likes Ann
+  = ∀ p, Likes p bob → Likes p ann
+
+# exists
+someone-everyone | Someone likes everyone
+  = ∃ p, ∀ q, Likes p q
+liked-by-all | There is one person whom everyone likes
+  = ∃ q, ∀ p, Likes p q
+nobody-everyone | Nobody likes everyone
+  = ¬∃ p, ∀ q, Likes p q
+  ~ ∀ p, ∃ q, ¬Likes p q
+
+# forall
+given:
+no-largest | For every natural number there is a larger one
+  = ∀ n : ℕ, ∃ m, m > n
+infinitely-many-primes | Beyond any natural number there is a prime
+  = ∀ n : ℕ, ∃ p, p > n ∧ Nat.Prime p
+dense | If x and y are real numbers with x less than y, some z is strictly between them
+  = ∀ x y : ℝ, x < y → ∃ z, x < z ∧ z < y
+negatives | For every real number x there is a y such that x + y is 0
+  = ∀ x : ℝ, ∃ y, x + y = 0
+given: (P : ℕ → Prop) (f : ℝ → ℝ) (s : ℕ → ℝ) (a L : ℝ)
+infinitely-often | However large N is, P holds for some n beyond N
+  = ∀ N, ∃ n > N, P n
+unbounded | However large c is, f takes a value greater than c
+  = ∀ c, ∃ x, f x > c
+hits-everything | Every number y is a value of f
+  = ∀ y, ∃ x, f x = y
+  ~ Surjective f
+  ? Use ∀ and ∃
+limit | s converges to L: for every positive ε, from some N on, the terms of s are within ε of L
+  = ∀ ε > 0, ∃ N, ∀ n ≥ N, |s n - L| < ε
+  ? "Within ε" is strict here: < ε
+continuous-at | f is continuous at a: for every ε > 0 there is δ > 0 such that x within δ of a gives f x within ε of f a
+  = ∀ ε > 0, ∃ δ > 0, ∀ x, |x - a| < δ → |f x - f a| < ε
+  ? "Within" is strict here: <
+
+# exists
+least | Some natural number is at most every natural number
+  = ∃ m : ℕ, ∀ n, m ≤ n
+eventually | From some N on, P holds
+  = ∃ N, ∀ n ≥ N, P n
+eventually-positive | From some N on, the terms of s are positive
+  = ∃ N, ∀ n ≥ N, 0 < s n
+
+# mem
+given: (s t : Set ℝ) (x a : ℝ)
+in | x is an element of s
+  = x ∈ s
+zero-in | 0 belongs to s
+  = 0 ∈ s
+in-both | x is in s and in t
+  = x ∈ s ∧ x ∈ t
+  ~ x ∈ s ∩ t
+all-positive | Every element of s is positive
+  = ∀ x ∈ s, 0 < x
+some-negative | s contains a negative number
+  = ∃ x ∈ s, x < 0
+upper-bound | a is at least every element of s
+  = ∀ x ∈ s, x ≤ a
+  ~ a ∈ upperBounds s
+largest | a is in s, and every element of s is at most a
+  = a ∈ s ∧ ∀ x ∈ s, x ≤ a
+  ~ IsGreatest s a
+closed-doubling | s contains the double of each of its elements
+  = ∀ x ∈ s, 2 * x ∈ s
+
+# notmem
+given: (s t : Set ℝ) (x : ℝ)
+not-in | x is not an element of s
+  = x ∉ s
+in-not-in | x is in s but not in t
+  = x ∈ s ∧ x ∉ t
+all-outside | No element of s is in t
+  = ∀ x ∈ s, x ∉ t
+  ~ s ∩ t = ∅
+
+# subset
+given: (s t u : Set ℝ)
+subset | s is a subset of t
+  = s ⊆ t
+  ~ ∀ x ∈ s, x ∈ t
+spelled | Every element of s is an element of t
+  = ∀ x ∈ s, x ∈ t
+  ~ s ⊆ t
+  ? Use ∀
+in-both | s is contained in both t and u
+  = s ⊆ t ∧ s ⊆ u
+  + s ⊆ t ∩ u
+trans | If s is a subset of t and t is a subset of u, then s is a subset of u
+  = s ⊆ t → t ⊆ u → s ⊆ u
+not-subset | s is not a subset of t
+  = ¬s ⊆ t
+  ~ ∃ x ∈ s, x ∉ t
+
+# union
+given: (s t u : Set ℝ) (x : ℝ)
+in-union | x is in the union of s and t
+  = x ∈ s ∪ t
+  ~ x ∈ s ∨ x ∈ t
+comm | The union of s and t is the union of t and s
+  = s ∪ t = t ∪ s
+whole | s and t together contain every real number
+  = s ∪ t = univ
+  + ∀ x, x ∈ s ∪ t
+  + ∀ x, x ∈ s ∨ x ∈ t
+  ? The set of everything is univ
+
+# inter
+given: (s t u : Set ℝ) (x : ℝ)
+in-inter | x is in the intersection of s and t
+  = x ∈ s ∩ t
+  ~ x ∈ s ∧ x ∈ t
+inter-subset | The intersection of s and t is contained in s
+  = s ∩ t ⊆ s
+distrib | Intersecting s with the union of t and u gives the union of s ∩ t and s ∩ u
+  = s ∩ (t ∪ u) = s ∩ t ∪ s ∩ u
+
+# compl
+given: (s t : Set ℝ) (x : ℝ)
+in-compl | x is in the complement of s
+  = x ∈ sᶜ
+  ~ x ∉ s
+  ? Type \^c for the complement sign
+de-morgan | The complement of a union is the intersection of the complements, for s and t
+  = (s ∪ t)ᶜ = sᶜ ∩ tᶜ
+
+# empty
+given: (s t : Set ℝ)
+is-empty | s is the empty set
+  = s = ∅
+  ~ ∀ x, x ∉ s
+no-common | The intersection of s and t is empty
+  = s ∩ t = ∅
+  ~ Disjoint s t
+
+# nonempty
+given: (s t : Set ℝ)
+nonempty | s is not empty
+  = s.Nonempty
+  ~ ∃ x, x ∈ s
+  ~ s ≠ ∅
+  ? Use Nonempty
+overlap | The intersection of s and t is nonempty
+  = (s ∩ t).Nonempty
+  ~ ∃ x, x ∈ s ∧ x ∈ t
+  ? Use Nonempty
+
+# disjoint
+given: (s t u : Set ℝ)
+disjoint | s and t are disjoint
+  = Disjoint s t
+  ~ s ∩ t = ∅
+
+# finite
+given: (s t : Set ℕ)
+finite | s is finite
+  = s.Finite
+  ? Use Set.Finite
+union | If s and t are finite, then so is their union
+  = s.Finite → t.Finite → (s ∪ t).Finite
+
+# infinite
+given: (s : Set ℕ)
+infinite | s is infinite
+  = s.Infinite
+  ~ ¬s.Finite
+  ? Use Set.Infinite
+primes | The set of prime numbers is infinite
+  = {p : ℕ | Nat.Prime p}.Infinite
+
+# setbuilder
+given: (f : ℝ → ℝ) (s : Set ℝ)
+type: Set ℝ
+positive | The set of positive real numbers
+  = {x : ℝ | 0 < x}
+  ~ Ioi 0
+roots | The set of points where f is zero
+  = {x | f x = 0}
+part-of | The set of elements of s greater than 1
+  = {x ∈ s | 1 < x}
+  + s ∩ {x | 1 < x}
+square-below | The set of real numbers whose square is less than 2
+  = {x : ℝ | x ^ 2 < 2}
+  + {x : ℝ | x * x < 2}
+given: (n : ℕ)
+type: Set ℕ
+evens | The set of even numbers
+  = {n : ℕ | Even n}
+multiples | The set of multiples of 3
+  = {n : ℕ | 3 ∣ n}
+divisors | The set of divisors of n
+  = {d | d ∣ n}
+one-two-three | The set whose elements are 1, 2 and 3
+  = {1, 2, 3}
+
+# interval
+given: (f : ℝ → ℝ) (x a b : ℝ)
+type: Prop
+in-closed | x is in the closed interval from 0 to 1
+  = x ∈ Icc 0 1
+  ~ 0 ≤ x ∧ x ≤ 1
+  ? Icc: interval, closed on the left, closed on the right
+in-open | x is in the open interval from a to b
+  = x ∈ Ioo a b
+  ~ a < x ∧ x < b
+  ? Ioo: interval, open on both sides
+in-half-open | x is in the interval from 0 (included) to 1 (excluded)
+  = x ∈ Ico 0 1
+  ~ 0 ≤ x ∧ x < 1
+  ? c for closed, o for open
+positive-on | f is positive on the closed interval from a to b
+  = ∀ x ∈ Icc a b, 0 < f x
+  ? Use Icc
+
+# image
+given: (f : ℝ → ℝ) (s t : Set ℝ) (y : ℝ)
+in-image | y is in the image of s under f
+  = y ∈ f '' s
+  ~ ∃ x ∈ s, f x = y
+  ? The image of s under f is f '' s (two single quotes)
+into | The image of s under f is contained in t
+  = f '' s ⊆ t
+  ~ ∀ x ∈ s, f x ∈ t
+image-inter | The image of s ∩ t under f is contained in the intersection of the images
+  = f '' (s ∩ t) ⊆ f '' s ∩ f '' t
+
+# injective
+given: (f g : ℝ → ℝ)
+injective | f is injective
+  = Injective f
+  ~ ∀ x y, f x = f y → x = y
+spelled | If f takes the same value at two points, the points are equal
+  = ∀ x y, f x = f y → x = y
+  ~ Injective f
+  ? Use ∀
+comp | The composition of g after f is injective
+  = Injective (g ∘ f)
+  + Injective fun x ↦ g (f x)
+both-comp | If f and g are injective, then so is g after f
+  = Injective f → Injective g → Injective (g ∘ f)
+  + Injective f → Injective g → Injective fun x ↦ g (f x)
+shift | The function that adds 1 to a real number is injective
+  = Injective fun x : ℝ ↦ x + 1
+
+# surjective
+given: (f g : ℝ → ℝ)
+surjective | f is surjective
+  = Surjective f
+  ~ ∀ y, ∃ x, f x = y
+  ~ range f = univ
+not-surjective | f is not surjective
+  = ¬Surjective f
+  ~ ∃ y, ∀ x, f x ≠ y
+comp | If g after f is surjective, then g is surjective
+  = Surjective (g ∘ f) → Surjective g
+  + (Surjective fun x ↦ g (f x)) → Surjective g
+
+# bijective
+given: (f : ℝ → ℝ)
+bijective | f is bijective
+  = Bijective f
+  ~ Injective f ∧ Surjective f
+spelled | f is both injective and surjective
+  = Injective f ∧ Surjective f
+  ~ Bijective f
+
+# monotone
+given: (f g : ℝ → ℝ)
+monotone | f is monotone
+  = Monotone f
+  ~ ∀ x y, x ≤ y → f x ≤ f y
+spelled | Whenever x is at most y, f x is at most f y
+  = ∀ x y, x ≤ y → f x ≤ f y
+  ~ Monotone f
+sum | If f and g are monotone, then so is their sum
+  = Monotone f → Monotone g → Monotone fun x ↦ f x + g x
+  + Monotone f → Monotone g → Monotone (f + g)
+
+# strictmono
+given: (f : ℝ → ℝ)
+strict | f is strictly increasing
+  = StrictMono f
+  ~ ∀ x y, x < y → f x < f y
+injective | If f is strictly increasing, then it is injective
+  = StrictMono f → Injective f
+
+# antitone
+given: (f : ℝ → ℝ)
+antitone | f is decreasing, not necessarily strictly
+  = Antitone f
+  ~ ∀ x y, x ≤ y → f y ≤ f x
+negation | If f is monotone, then its negative is antitone
+  = Monotone f → Antitone fun x ↦ -f x
+  + Monotone f → Antitone (-f)
+
+# continuous
+given: (f g : ℝ → ℝ)
+continuous | f is continuous
+  = Continuous f
+product | If f and g are continuous, then so is their product
+  = Continuous f → Continuous g → Continuous fun x ↦ f x * g x
+  + Continuous f → Continuous g → Continuous (f * g)
+square | The function that squares a real number is continuous
+  = Continuous fun x : ℝ ↦ x ^ 2
+  + Continuous fun x : ℝ ↦ x * x
+
+# differentiable
+given: (f : ℝ → ℝ)
+differentiable | f is differentiable on the real line
+  = Differentiable ℝ f
+  ? Name the field first: Differentiable ℝ
+implies-continuous | If f is differentiable, then f is continuous
+  = Differentiable ℝ f → Continuous f
+
+# periodic
+given: (f : ℝ → ℝ) (c : ℝ)
+periodic | f is periodic with period c
+  = Periodic f c
+  ~ ∀ x, f (x + c) = f x
+spelled | Adding 1 to the input never changes the value of f
+  = ∀ x, f (x + 1) = f x
+  ~ Periodic f 1
+
+# irrational
+given: (x : ℝ)
+irrational | x is irrational
+  = Irrational x
+root-two | The square root of 2 is irrational
+  = Irrational (√2)
+shift | If x is irrational, then so is x + 1
+  = Irrational x → Irrational (x + 1)
+
+# fun
+given: (f g : ℝ → ℝ)
+type: ℝ → ℝ
+square | The function that squares its input
+  = fun x ↦ x ^ 2
+  + fun x ↦ x * x
+double-plus-one | The function that doubles its input, then adds 1
+  = fun x ↦ 2 * x + 1
+zero | The function that is always 0
+  = fun x ↦ 0
+sum | The function whose value at x is f x plus g x
+  = fun x ↦ f x + g x
+  + f + g
+opposite | The function whose value at x is the opposite of f x
+  = fun x ↦ -f x
+  + -f
+type: ℕ → ℕ → ℕ
+given:
+two-inputs | The function that adds its two inputs
+  = fun a b ↦ a + b
+
+# comp
+given: (f g h : ℝ → ℝ)
+type: ℝ → ℝ
+after | f after g
+  = f ∘ g
+  + fun x ↦ f (g x)
+  ? Use ∘, typed \o
+type: Prop
+inverse | Applying f and then g changes nothing
+  = ∀ x, g (f x) = x
+  + g ∘ f = id
+  + g ∘ f = fun x ↦ x
+swap | f after g is the same function as g after f
+  = f ∘ g = g ∘ f
+  + ∀ x, f (g x) = g (f x)
+
+# sum
+given: (n : ℕ) (a : ℕ → ℝ) (s : Finset ℕ)
+type: ℕ
+first-numbers | The sum of the numbers from 0 to n - 1
+  = ∑ i ∈ Finset.range n, i
+  ? Finset.range n is the numbers from 0 to n - 1
+type: ℝ
+over-set | The sum of a i over all i in s
+  = ∑ i ∈ s, a i
+type: Prop
+odd-numbers | The sum of 2i + 1 for i from 0 to n - 1 is n squared
+  = ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2
+  ? Put brackets around what is summed
+gauss | Twice the sum of the numbers from 0 to n is n times n + 1
+  = 2 * ∑ i ∈ Finset.range (n + 1), i = n * (n + 1)
+
+# card
+given: (s t : Finset ℕ)
+five | s has five elements
+  = s.card = 5
+  ? Use card
+at-most | s has at most as many elements as t
+  = s.card ≤ t.card
+
+# greatest
+given: (s : Set ℝ) (a : ℝ)
+greatest | a is the greatest element of s
+  = IsGreatest s a
+  ~ a ∈ s ∧ ∀ x ∈ s, x ≤ a
+least | a is the least element of s
+  = IsLeast s a
+  ~ a ∈ s ∧ ∀ x ∈ s, a ≤ x
+
+# bdd
+given: (s : Set ℝ)
+bounded-above | s is bounded above
+  = BddAbove s
+  ~ ∃ a, ∀ x ∈ s, x ≤ a
+both | s is bounded above and below
+  = BddAbove s ∧ BddBelow s

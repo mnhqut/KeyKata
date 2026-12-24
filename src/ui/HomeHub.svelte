@@ -27,6 +27,7 @@
   const CAT_ICONS: Record<string, string> = {
     Editor: '⌨️',
     LaTeX: '∑',
+    Lean: '⊢',
     Typing: '✍️',
     Music: '🎵',
     'Linear Algebra': '🧮',

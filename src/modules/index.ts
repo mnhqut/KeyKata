@@ -89,6 +89,20 @@ export const SKILL_LIST: SkillEntry[] = [
     () => import('./latex-text/pack.yaml'),
   ),
   lazyYamlSkill(
+    'lean-goals',
+    'Lean Goal Morph',
+    ['Lean', 'Goal Morph'],
+    () => import('./lean').then((m) => m.goalMorph),
+    () => import('./lean/goals.yaml'),
+  ),
+  lazyYamlSkill(
+    'lean-say',
+    'Say it in Lean',
+    ['Lean', 'Say it in Lean'],
+    () => import('./lean').then((m) => m.sayInLean),
+    () => import('./lean/say.yaml'),
+  ),
+  lazyYamlSkill(
     'typing-en',
     'Typing EN',
     ['Typing', 'English'],

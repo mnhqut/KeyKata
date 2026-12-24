@@ -36,6 +36,8 @@ src/
 │   ├── latex/             math mode: KaTeX partial rendering, normalised matching with synonyms (\le = \leq);
 │   │                      formulas (≈310) and symbols (≈180) packs, generated from Math StackExchange posts
 │   ├── latex-text/        document markup (sections, emphasis, lists, references) with a small HTML preview (42 items)
+│   ├── lean/              Lean 4: Goal Morph (see a goal before and after, type the tactic; 65 items) and Say it in Lean
+│   │                      (translate an English sentence into a statement; 300 items). Real Lean checks both packs offline
 │   └── typing/            errors block until fixed; English and French top 2000 words plus templates (generated
 │                          from wordfreq, French glosses from Wiktionary) and a French accents pack balanced per character
 ├── ui/                    Keycaps (answer reference), Summary (end of session)
@@ -58,6 +60,25 @@ Content goes in a YAML pack. A skill in `src/modules/index.ts` pairs a module wi
 A pack item has either `input` (fixed text) or, in text modules, `template` (text drawn when shown: `{w}` a frequent word of the pack, `{W}` the same capitalised, `{n}` a number). `templateShare` sets the share of picks that go to templates. `explain` is optional.
 
 Text modules receive characters from key presses and, for dead keys and input methods, from a hidden focused textarea (`compositionend`).
+
+## Rebuilding the Lean packs
+
+The app never runs Lean. Two scripts run it offline and write the packs, so do not edit `goals.yaml` or `say.yaml` in `src/modules/lean/` by hand. Both scripts need [elan](https://github.com/leanprover/elan) (the Lean version manager) and Node 22.18 or later.
+
+| Pack | Edit | Then run |
+|---|---|---|
+| Goal Morph | `scripts/lean/goals.src.yaml` | `node scripts/lean/build.mjs` |
+| Say it in Lean | `scripts/lean/say.src.txt` | `node scripts/lean/build-say.mjs` |
+
+The second script also needs a Lake project that has Mathlib; any existing one with a recent version works. Name its folder in `KEYKATA_MATHLIB`, either as an environment variable or in a `.env.local` file at the root of this repository:
+
+```bash
+KEYKATA_MATHLIB=/path/to/your/lean/project
+```
+
+To make one, follow [Using mathlib4 as a dependency](https://github.com/leanprover-community/mathlib4/wiki/Using-mathlib4-as-a-dependency). The packs were last built with Lean 4.37.
+
+Lean checks that every answer is valid and that the accepted alternatives are equivalent to it. It cannot check that the English sentence says the same thing: `node scripts/lean/build-say.mjs --review pairs.md` also writes a checklist of all pairs for a person to read.
 
 ## Not built yet
 

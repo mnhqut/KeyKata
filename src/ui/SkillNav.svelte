@@ -105,6 +105,7 @@
   const NAV_ICONS: Record<string, string> = {
     Editor: '⌨️',
     LaTeX: '∑',
+    Lean: '⊢',
     Typing: '✍️',
     Music: '🎵',
     'Linear Algebra': '🧮',

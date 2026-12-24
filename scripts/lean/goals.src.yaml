@@ -1,0 +1,397 @@
+# Source of the Goal Morph pack. Edit here, then run: node scripts/lean/build.mjs
+#   goal    binders and statement, as after `example` in Lean (core Lean only, no Mathlib)
+#   tactic  the answer; its first word is the item's tag
+#   accept  other spellings of the same tactic call; also: other tactics with the same result (both checked by Lean)
+version: "1"
+
+# Ranked by approximate use in Mathlib, raised by hand for tactics taught first (left, right, constructor).
+usefulness:
+  rw: 100
+  exact: 98
+  intro: 96
+  simp: 94
+  apply: 92
+  have: 88
+  rfl: 88
+  constructor: 85
+  refine: 80
+  obtain: 78
+  rcases: 76
+  cases: 75
+  induction: 75
+  rintro: 72
+  left: 70
+  right: 70
+
+items:
+  - id: intro.imp
+    goal: "(P Q : Prop) : P → Q"
+    tactic: intro h
+    explain: Assume the left side of the implication, call it h
+    accept: ["intro (h : P)", intros h]
+    also: [rintro h]
+
+  - id: constructor.and
+    goal: "(P Q : Prop) (hP : P) (hQ : Q) : P ∧ Q"
+    tactic: constructor
+    explain: Split the "and" into two goals
+    also: ["refine ⟨?_, ?_⟩", apply And.intro]
+
+  - id: rcases.or
+    goal: "(P Q : Prop) (h : P ∨ Q) : Q ∨ P"
+    tactic: rcases h with hP | hQ
+    explain: Case split on h with rcases, name the results hP and hQ
+    also: ["obtain hP | hQ := h"]
+
+  - id: exact.and
+    goal: "(P Q : Prop) (hP : P) (hQ : Q) : P ∧ Q"
+    tactic: exact ⟨hP, hQ⟩
+    explain: Close the "and" in one step with an anonymous constructor
+    accept: [exact And.intro hP hQ]
+
+  - id: rw.hyp
+    goal: "(a b c : Nat) (h : a = b) : a + c = c + b"
+    tactic: "rw [h]"
+    explain: Replace a by b in the goal using h
+
+  - id: intro.forall
+    goal: ": ∀ n : Nat, n + 0 = n"
+    tactic: "intro n"
+    explain: "Take an arbitrary number and call it n, using intro"
+    accept: ["intro (n : Nat)", "intros n"]
+    also: ["rintro n"]
+
+  - id: intro.forall-hyp
+    goal: ": ∀ x : Nat, x > 2 → x ≠ 0"
+    tactic: "intro x hx"
+    explain: "With one intro, name the number x and the assumption about it hx"
+    accept: ["intros x hx"]
+    also: ["rintro x hx"]
+
+  - id: intro.not
+    goal: "(P Q : Prop) (h : P → Q) (hQ : ¬Q) : ¬P"
+    tactic: "intro hP"
+    explain: "To prove a \"not\", use intro to assume the opposite, call it hP"
+    accept: ["intro (hP : P)", "intros hP"]
+    also: ["rintro hP"]
+
+  - id: exact.left
+    goal: "(P Q : Prop) (h : P ∧ Q) : P"
+    tactic: "exact h.1"
+    explain: "Close the goal with exact, taking the first part of h"
+    accept: ["exact h.left", "exact And.left h"]
+
+  - id: exact.witness
+    goal: ": ∃ k : Nat, 12 = 4 * k"
+    tactic: "exact ⟨3, rfl⟩"
+    explain: "With exact, give the number and an rfl proof together in angle brackets"
+    accept: ["exact Exists.intro 3 rfl"]
+
+  - id: exact.apply-hyp
+    goal: "(P Q : Prop) (h : P → Q) (hP : P) : Q"
+    tactic: "exact h hP"
+    explain: "Close the goal in one step with exact, feeding hP to h"
+    accept: ["exact (h hP)"]
+
+  - id: apply.imp
+    goal: "(P Q : Prop) (h : P → Q) (hP : P) : Q"
+    tactic: "apply h"
+    explain: "Work backwards with apply: use h and leave its premise as the goal"
+    also: ["refine h ?_"]
+
+  - id: apply.chain
+    goal: "(P Q R : Prop) (hPQ : P → Q) (hQR : Q → R) (hP : P) : R"
+    tactic: "apply hQR"
+    explain: "Use apply with the implication that ends in the goal"
+    also: ["refine hQR ?_"]
+
+  - id: apply.two-premises
+    goal: "(P Q R : Prop) (h : P → Q → R) (hP : P) (hQ : Q) : R"
+    tactic: "apply h"
+    explain: "Use apply on h and leave both of its premises to prove"
+    also: ["refine h ?_ ?_"]
+
+  - id: apply.trans
+    goal: "(a b c : Nat) (hab : a < b) (hbc : b < c) : a < c"
+    tactic: "apply Nat.lt_trans hab"
+    explain: "Use apply with Nat.lt_trans and the first inequality"
+    also: ["refine Nat.lt_trans hab ?_"]
+
+  - id: constructor.iff
+    goal: "(P Q : Prop) (h1 : P → Q) (h2 : Q → P) : P ↔ Q"
+    tactic: "constructor"
+    explain: "Split the \"if and only if\" into its two directions"
+    also: ["refine ⟨?_, ?_⟩", "apply Iff.intro"]
+
+  - id: constructor.equations
+    goal: ": 2 + 2 = 4 ∧ 3 * 3 = 9"
+    tactic: "constructor"
+    explain: "Prove the two equations one at a time"
+    also: ["refine ⟨?_, ?_⟩", "apply And.intro"]
+
+  - id: constructor.zero-add
+    goal: "(n : Nat) : n + 0 = n ∧ 0 + n = n"
+    tactic: "constructor"
+    explain: "Break the \"and\" into one goal per side"
+    also: ["refine ⟨?_, ?_⟩", "apply And.intro"]
+
+  - id: left.hyp
+    goal: "(P Q : Prop) (hP : P) : P ∨ Q"
+    tactic: "left"
+    explain: "Choose to prove the first side of the \"or\""
+    also: ["apply Or.inl", "refine Or.inl ?_"]
+
+  - id: left.equation
+    goal: "(n : Nat) : n + 0 = n ∨ n = 1"
+    tactic: "left"
+    explain: "Commit to the equation that is always true, the first one"
+    also: ["apply Or.inl", "refine Or.inl ?_"]
+
+  - id: left.chain
+    goal: "(P Q R : Prop) (h : P → Q) (hP : P) : Q ∨ R"
+    tactic: "left"
+    explain: "h and hP can give Q, so pick that side"
+    also: ["apply Or.inl", "refine Or.inl ?_"]
+
+  - id: left.numbers
+    goal: ": 3 < 5 ∨ 5 < 3"
+    tactic: "left"
+    explain: "Pick the side of the \"or\" that is true"
+    also: ["apply Or.inl", "refine Or.inl ?_"]
+
+  - id: right.hyp
+    goal: "(P Q : Prop) (hQ : Q) : P ∨ Q"
+    tactic: "right"
+    explain: "Choose to prove the second side of the \"or\""
+    also: ["apply Or.inr", "refine Or.inr ?_"]
+
+  - id: right.equation
+    goal: "(n : Nat) : n = 7 ∨ 0 + n = n"
+    tactic: "right"
+    explain: "Only the second equation holds for every n, so pick it"
+    also: ["apply Or.inr", "refine Or.inr ?_"]
+
+  - id: right.and
+    goal: "(P Q R : Prop) (h : Q ∧ R) : P ∨ Q"
+    tactic: "right"
+    explain: "h says nothing about P, so aim for the other side"
+    also: ["apply Or.inr", "refine Or.inr ?_"]
+
+  - id: right.numbers
+    goal: ": 2 = 3 ∨ 2 < 3"
+    tactic: "right"
+    explain: "Pick the side of the \"or\" that is true"
+    also: ["apply Or.inr", "refine Or.inr ?_"]
+
+  - id: cases.or
+    goal: "(P Q : Prop) (h : P ∨ Q) : Q ∨ P"
+    tactic: "cases h"
+    explain: "Split on which side of h holds, with plain cases (no names)"
+
+  - id: cases.nat
+    goal: "(n : Nat) : n = 0 ∨ 0 < n"
+    tactic: "cases n"
+    explain: "Use cases to check n being zero or a successor"
+
+  - id: cases.and
+    goal: "(P Q : Prop) (h : P ∧ Q) : P"
+    tactic: "cases h"
+    explain: "Take h apart with plain cases (no names)"
+
+  - id: cases.false
+    goal: "(P : Prop) (h : False) : P"
+    tactic: "cases h"
+    explain: "h is impossible, so cases on it finishes the proof"
+
+  - id: rfl.add-zero
+    goal: "(n : Nat) : n + 0 = n"
+    tactic: "rfl"
+    explain: "Both sides are equal by definition: close it with rfl"
+
+  - id: rfl.numbers
+    goal: ": 2 * 3 + 1 = 7"
+    tactic: "rfl"
+    explain: "Both sides compute to the same number: close it with rfl"
+
+  - id: rfl.iff
+    goal: "(P : Prop) : P ↔ P"
+    tactic: "rfl"
+    explain: "Each side is the same statement: close it with rfl"
+    also: ["exact Iff.rfl"]
+
+  - id: rfl.same
+    goal: "(a b : Nat) : a * b + 1 = a * b + 1"
+    tactic: "rfl"
+    explain: "The two sides are written identically: close it with rfl"
+
+  - id: rw.back
+    goal: "(a b c : Nat) (h : a = b) : b + c = c + a"
+    tactic: "rw [← h]"
+    explain: "Rewrite with h from right to left, turning b into a"
+    accept: ["rw [h.symm]"]
+
+  - id: rw.at
+    goal: "(a b c : Nat) (h : a = b) (h2 : a + 1 = c) : b + 1 = c"
+    tactic: "rw [h] at h2"
+    explain: "Use h to rewrite inside h2, not in the goal"
+
+  - id: rw.add-comm
+    goal: "(a b c : Nat) (h : b + a = c) : a + b = c"
+    tactic: "rw [Nat.add_comm]"
+    explain: "Use rw with Nat.add_comm to swap the two terms being added"
+    accept: ["rw [Nat.add_comm a b]", "rw [Nat.add_comm a]"]
+
+  - id: rw.two
+    goal: "(a b c : Nat) (h1 : a = b) (h2 : b = c) : a + 1 = c + 1"
+    tactic: "rw [h1, h2]"
+    explain: "One rw with both equations, first h1 then h2"
+
+  - id: have.mp
+    goal: "(P Q : Prop) (h : P → Q) (hP : P) : Q ∨ False"
+    tactic: "have hQ := h hP"
+    explain: "Use have to record a new fact hQ from h and hP"
+    accept: ["have hQ : Q := h hP", "have hQ := (h hP)"]
+
+  - id: have.left
+    goal: "(P Q : Prop) (h : P ∧ Q) : Q ∧ P"
+    tactic: "have hP := h.1"
+    explain: "Use have to save the first part of h as hP"
+    accept: ["have hP := h.left", "have hP : P := h.1", "have hP : P := h.left"]
+
+  - id: have.mpr
+    goal: "(P Q : Prop) (h : P ↔ Q) (hQ : Q) : P ∧ Q"
+    tactic: "have hP := h.mpr hQ"
+    explain: "Use have to get hP from the right-to-left direction of h"
+    accept: ["have hP := h.2 hQ", "have hP : P := h.mpr hQ", "have hP : P := h.2 hQ"]
+
+  - id: have.specialize
+    goal: "(f : Nat → Nat) (h : ∀ n, f n = 2 * n) : f 3 = 6"
+    tactic: "have h3 := h 3"
+    explain: "Use have to save what h says about 3, named h3"
+    accept: ["have h3 : f 3 = 2 * 3 := h 3"]
+
+  - id: rcases.and
+    goal: "(P Q : Prop) (h : P ∧ Q) : Q ∧ P"
+    tactic: "rcases h with ⟨hP, hQ⟩"
+    explain: "Unpack h with rcases into hP and hQ"
+    also: ["obtain ⟨hP, hQ⟩ := h"]
+
+  - id: rcases.exists
+    goal: "(P : Nat → Prop) (h : ∃ n, P n) : ∃ m, P m"
+    tactic: "rcases h with ⟨n, hn⟩"
+    explain: "Unpack h with rcases: the number is n, its property hn"
+    also: ["obtain ⟨n, hn⟩ := h"]
+
+  - id: rcases.three
+    goal: "(P Q R : Prop) (h : P ∧ Q ∧ R) : R"
+    tactic: "rcases h with ⟨hP, hQ, hR⟩"
+    explain: "Unpack all of h with one rcases, naming hP, hQ and hR"
+    also: ["obtain ⟨hP, hQ, hR⟩ := h"]
+
+  - id: obtain.and
+    goal: "(P Q : Prop) (h : P ∧ Q) : P"
+    tactic: "obtain ⟨hP, hQ⟩ := h"
+    explain: "Use obtain to split h into hP and hQ"
+    also: ["rcases h with ⟨hP, hQ⟩"]
+
+  - id: obtain.exists
+    goal: "(h : ∃ x : Nat, x > 5) : ∃ y : Nat, y > 1"
+    tactic: "obtain ⟨x, hx⟩ := h"
+    explain: "Use obtain to get the number x and the fact hx from h"
+    also: ["rcases h with ⟨x, hx⟩"]
+
+  - id: obtain.or
+    goal: "(P Q : Prop) (h : P ∨ Q) : Q ∨ P"
+    tactic: "obtain hP | hQ := h"
+    explain: "Use obtain to case split on h, naming hP and hQ"
+    also: ["rcases h with hP | hQ"]
+
+  - id: obtain.iff
+    goal: "(P Q : Prop) (h : P ↔ Q) : Q ↔ P"
+    tactic: "obtain ⟨h1, h2⟩ := h"
+    explain: "Use obtain to split h into its directions h1 and h2"
+    also: ["rcases h with ⟨h1, h2⟩"]
+
+  - id: rintro.and
+    goal: "(P Q : Prop) : P ∧ Q → Q ∧ P"
+    tactic: "rintro ⟨hP, hQ⟩"
+    explain: "Assume the \"and\" and unpack it into hP and hQ with rintro"
+
+  - id: rintro.or
+    goal: "(P Q : Prop) : P ∨ Q → Q ∨ P"
+    tactic: "rintro (hP | hQ)"
+    explain: "Assume the \"or\" and split into cases hP and hQ with rintro"
+
+  - id: rintro.exists
+    goal: "(P Q : Nat → Prop) (h : ∀ n, P n → Q n) : (∃ n, P n) → ∃ m, Q m"
+    tactic: "rintro ⟨n, hn⟩"
+    explain: "With rintro, assume the left side as a number n and fact hn"
+
+  - id: rintro.two
+    goal: "(P Q R : Prop) : P ∧ Q → R → Q"
+    tactic: "rintro ⟨hP, hQ⟩ hR"
+    explain: "One rintro: unpack the first premise into hP and hQ, call the next hR"
+
+  - id: refine.witness
+    goal: ": ∃ n : Nat, n + n = 6"
+    tactic: "refine ⟨3, ?_⟩"
+    explain: "With refine, give the number and leave the proof as a hole"
+
+  - id: refine.and
+    goal: "(P Q : Prop) (hP : P) (h : P → Q) : P ∧ Q"
+    tactic: "refine ⟨hP, ?_⟩"
+    explain: "With refine, fill the left part and leave a hole for the right"
+    accept: ["refine And.intro hP ?_"]
+
+  - id: refine.and-right
+    goal: "(P Q : Prop) (hQ : Q) (h : Q → P) : P ∧ Q"
+    tactic: "refine ⟨?_, hQ⟩"
+    explain: "With refine, fill the right part and leave a hole for the left"
+    accept: ["refine And.intro ?_ hQ"]
+
+  - id: refine.iff
+    goal: "(P Q : Prop) (hQ : Q) (h : P → Q) : P ↔ P ∧ Q"
+    tactic: "refine ⟨?_, fun hPQ => hPQ.1⟩"
+    explain: "With refine, leave a hole first; prove the way back with fun hPQ"
+    accept: ["refine ⟨?_, fun hPQ => hPQ.left⟩", "refine ⟨?_, And.left⟩"]
+
+  - id: simp.add-zero
+    goal: "(n : Nat) (h : n = 1) : n + 0 = 1"
+    tactic: "simp"
+    explain: "Let simp tidy away the useless part of the goal"
+    also: ["rw [Nat.add_zero]"]
+
+  - id: simp.closes
+    goal: "(n : Nat) : n * 1 + 0 * n = n"
+    tactic: "simp"
+    explain: "Let simp clean up the arithmetic and finish the goal"
+
+  - id: simp.at
+    goal: "(n : Nat) (h : n + 0 = 5) : n = 5 ∨ n = 6"
+    tactic: "simp at h"
+    explain: "Use simp to tidy the hypothesis h, not the goal"
+
+  - id: simp.with-hyp
+    goal: "(a b c : Nat) (h : b = 0) (hc : a = c) : a + b = c"
+    tactic: "simp [h]"
+    explain: "Let simp use the fact h while cleaning up the goal"
+
+  - id: induction.zero-add
+    goal: "(n : Nat) : 0 + n = n"
+    tactic: "induction n"
+    explain: "Prove it for zero, then for the next number: induct on n"
+
+  - id: induction.zero-mul
+    goal: "(n : Nat) : 0 * n = 0"
+    tactic: "induction n"
+    explain: "Use induction on n to get a base case and a step case"
+
+  - id: induction.one-mul
+    goal: "(n : Nat) : 1 * n = n"
+    tactic: "induction n"
+    explain: "Set up a proof by induction on n"
+
+  - id: induction.list
+    goal: "(xs : List Nat) : [] ++ xs ++ [] = xs"
+    tactic: "induction xs"
+    explain: "Use induction on the list xs"
