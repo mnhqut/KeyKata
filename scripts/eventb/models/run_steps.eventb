@@ -1,0 +1,33 @@
+// world: ints -1..7
+machine M0
+variables n
+invariants
+  @inv1 n : NAT
+  @inv2 n <= 5
+events
+  event INITIALISATION
+    then
+      @act1 n := 0
+  end
+
+  event one
+    where
+      @grd1 n < 5
+    then
+      @act1 n := n + 1
+  end
+
+  event two
+    where
+      @grd1 n < 4
+    then
+      @act1 n := n + 2
+  end
+
+  event back
+    where
+      @grd1 n > 0
+    then
+      @act1 n := n - 1
+  end
+end

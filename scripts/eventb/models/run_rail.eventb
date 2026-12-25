@@ -1,0 +1,56 @@
+// world: ints -1..3
+machine M0
+variables down sig train
+invariants
+  @inv1 down : BOOL
+  @inv2 sig : BOOL
+  @inv3 train : BOOL
+  @inv4 sig = TRUE => down = TRUE
+  @inv5 train = TRUE => down = TRUE
+events
+  event INITIALISATION
+    then
+      @act1 down := FALSE
+      @act2 sig := FALSE
+      @act3 train := FALSE
+  end
+
+  event lower
+    where
+      @grd1 down = FALSE
+    then
+      @act1 down := TRUE
+  end
+
+  event clear
+    where
+      @grd1 down = TRUE
+      @grd2 train = FALSE
+    then
+      @act1 sig := TRUE
+  end
+
+  event pass
+    where
+      @grd1 sig = TRUE
+    then
+      @act1 train := TRUE
+      @act2 sig := FALSE
+  end
+
+  event gone
+    where
+      @grd1 train = TRUE
+    then
+      @act1 train := FALSE
+  end
+
+  event raise
+    where
+      @grd1 down = TRUE
+      @grd2 sig = FALSE
+      @grd3 train = FALSE
+    then
+      @act1 down := FALSE
+  end
+end

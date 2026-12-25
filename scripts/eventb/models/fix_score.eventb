@@ -1,0 +1,38 @@
+// world: ints -1..4
+context C0
+sets PLAYERS
+constants blue red
+axioms
+  @axm1 partition(PLAYERS, {blue}, {red})
+end
+
+machine M0 sees C0
+variables score
+invariants
+  @inv1 score : PLAYERS --> 0..3
+events
+  event INITIALISATION
+    then
+      @act1 score := PLAYERS ** {1}
+  end
+
+  event win
+    any p
+    where
+      @grd1 p : PLAYERS
+      @grd2 score(p) < 3
+    then
+      @act1 score(p) := score(p) + 1
+  end
+
+  event pay
+    any p q
+    where
+      @grd1 p : PLAYERS
+      @grd2 q : PLAYERS
+      @grd3 p /= q
+      @grd4 score(p) > 0 & score(q) < 3
+    then
+      @act1 score := score <+ {p |-> score(p) - 1, q |-> score(q) + 1}
+  end
+end

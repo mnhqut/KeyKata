@@ -1,0 +1,70 @@
+// world: ints -1..3
+context C0
+sets BOOKS MEMBERS
+constants b1 b2 ann bob
+axioms
+  @axm1 partition(BOOKS, {b1}, {b2})
+  @axm2 partition(MEMBERS, {ann}, {bob})
+end
+
+machine M0 sees C0
+variables member loan broken
+invariants
+  @inv1 member <: MEMBERS
+  @inv2 loan : BOOKS +-> MEMBERS
+  @inv3 ran(loan) <: member
+  @inv4 broken <: BOOKS
+  @inv5 dom(loan) /\ broken = {}
+events
+  event INITIALISATION
+    then
+      @act1 member := {}
+      @act2 loan := {}
+      @act3 broken := {}
+  end
+
+  event join
+    any m
+    where
+      @grd1 m : MEMBERS
+    then
+      @act1 member := member \/ {m}
+  end
+
+  event lend
+    any b m
+    where
+      @grd1 b : BOOKS
+      @grd2 m : MEMBERS
+      @grd3 m : member
+      @grd4 b /: broken
+    then
+      @act1 loan(b) := m
+  end
+
+  event back
+    any b
+    where
+      @grd1 b : dom(loan)
+    then
+      @act1 loan := {b} <<| loan
+  end
+
+  event damage
+    any b
+    where
+      @grd1 b : BOOKS
+      @grd2 b /: dom(loan)
+    then
+      @act1 broken := broken \/ {b}
+  end
+
+  event quit
+    any m
+    where
+      @grd1 m : member
+      @grd2 m /: ran(loan)
+    then
+      @act1 member := member \ {m}
+  end
+end

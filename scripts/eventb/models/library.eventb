@@ -1,0 +1,46 @@
+// world: ints -1..3, size 2
+context C0
+sets BOOKS MEMBERS
+end
+
+machine M0 sees C0
+variables shelf loan
+invariants
+  @inv1 loan : BOOKS +-> MEMBERS
+  @inv2 shelf <: BOOKS
+  @inv3 shelf /\ dom(loan) = {}
+events
+  event INITIALISATION
+    then
+      @act1 shelf := {}
+      @act2 loan := {}
+  end
+
+  event buy
+    any b
+    where
+      @grd1 b /: shelf
+      @grd2 b /: dom(loan)
+    then
+      @act1 shelf := shelf \/ {b}
+  end
+
+  event lend
+    any b m
+    where
+      @grd1 b : shelf
+      @grd2 m : MEMBERS
+    then
+      @act1 shelf := shelf \ {b}
+      @act2 loan := loan \/ {b |-> m}
+  end
+
+  event giveBack
+    any b
+    where
+      @grd1 b : dom(loan)
+    then
+      @act1 shelf := shelf \/ {b}
+      @act2 loan := {b} <<| loan
+  end
+end

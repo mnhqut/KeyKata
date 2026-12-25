@@ -1,0 +1,90 @@
+// world: ints -1..2, size 2, USERS 1
+context C0
+sets USERS FILES
+end
+
+machine M0 sees C0
+variables access
+invariants
+  @inv1 access : USERS <-> FILES
+events
+  event INITIALISATION
+    then
+      @act1 access := {}
+  end
+
+  event grant
+    any u f
+    where
+      @grd1 u : USERS
+      @grd2 f : FILES
+    then
+      @act1 access := access \/ {u |-> f}
+  end
+
+  event revoke
+    any u f
+    where
+      @grd1 u |-> f : access
+    then
+      @act1 access := access \ {u |-> f}
+  end
+
+  event deny
+    any u f
+    where
+      @grd1 u : USERS
+      @grd2 f : FILES
+      @grd3 u |-> f /: access
+  end
+end
+
+machine M1 refines M0 sees C0
+variables own guest
+invariants
+  @inv2 own : USERS <-> FILES
+  @inv3 guest : USERS <-> FILES
+  @glue access = own \/ guest
+events
+  event INITIALISATION
+    then
+      @act1 own := {}
+      @act2 guest := {}
+  end
+
+  event create refines grant
+    any u f
+    where
+      @grd1 u : USERS
+      @grd2 f : FILES
+    then
+      @act1 own := own \/ {u |-> f}
+  end
+
+  event invite refines grant
+    any u f
+    where
+      @grd1 u : USERS
+      @grd2 f : FILES
+    then
+      @act1 guest := guest \/ {u |-> f}
+  end
+
+  event revoke refines revoke
+    any u f
+    where
+      @grd1 u |-> f : own \/ guest
+    then
+      @act1 own := own \ {u |-> f}
+      @act2 guest := guest \ {u |-> f}
+  end
+
+  event deny refines deny
+    any u f
+    where
+      @grd1 u : USERS
+      @grd2 f : FILES
+      @grd3 u |-> f /: own
+      @grd4 u |-> f /: guest
+  end
+end

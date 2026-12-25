@@ -1,0 +1,68 @@
+// world: ints -1..3
+context C0
+sets BOOKS MEMBERS
+constants b1 b2 ann bob
+axioms
+  @axm1 partition(BOOKS, {b1}, {b2})
+  @axm2 partition(MEMBERS, {ann}, {bob})
+end
+
+machine M0 sees C0
+variables loan late who
+invariants
+  @inv1 loan : BOOKS +-> MEMBERS
+  @inv2 late <: BOOKS
+  @inv3 who : MEMBERS
+  @inv4 late <: dom(loan)
+events
+  event INITIALISATION
+    then
+      @act1 loan := {}
+      @act2 late := {}
+      @act3 who := ann
+  end
+
+  event lend
+    any b m
+    where
+      @grd1 b : BOOKS
+      @grd2 b /: dom(loan)
+      @grd3 m : MEMBERS
+    then
+      @act1 loan(b) := m
+  end
+
+  event expire
+    any b
+    where
+      @grd1 b : BOOKS
+      @grd2 b : dom(loan)
+    then
+      @act1 late := late \/ {b}
+  end
+
+  event remind
+    any b
+    where
+      @grd1 b : late
+    then
+      @act1 who := loan(b)
+  end
+
+  event check
+    any b
+    where
+      @grd1 b : BOOKS
+      @grd2 b : dom(loan)
+    then
+      @act1 who := loan(b)
+  end
+  event back
+    any b
+    where
+      @grd1 b : dom(loan)
+    then
+      @act1 loan := {b} <<| loan
+      @act2 late := late \ {b}
+  end
+end

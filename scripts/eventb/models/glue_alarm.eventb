@@ -1,0 +1,67 @@
+// world: ints -1..2, size 2
+context C0
+sets SENSORS
+end
+
+machine M0 sees C0
+variables ringing
+invariants
+  @inv1 ringing <: SENSORS
+events
+  event INITIALISATION
+    then
+      @act1 ringing := {}
+  end
+
+  event detect
+    any s
+    where
+      @grd1 s : SENSORS
+    then
+      @act1 ringing := ringing \/ {s}
+  end
+
+  event reset
+    where
+      @grd1 ringing /= {}
+    then
+      @act1 ringing := {}
+  end
+
+  event sleep
+    where
+      @grd1 ringing = {}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables siren
+invariants
+  @inv2 siren : BOOL
+  @glue siren = TRUE <=> ringing /= {}
+events
+  event INITIALISATION
+    then
+      @act1 siren := FALSE
+  end
+
+  event detect refines detect
+    any s
+    where
+      @grd1 s : SENSORS
+    then
+      @act1 siren := TRUE
+  end
+
+  event reset refines reset
+    where
+      @grd1 siren = TRUE
+    then
+      @act1 siren := FALSE
+  end
+
+  event sleep refines sleep
+    where
+      @grd1 siren = FALSE
+  end
+end

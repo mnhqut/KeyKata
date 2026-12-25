@@ -40,6 +40,8 @@ src/
 │   │                      (translate an English sentence into a statement; 300 items). Real Lean checks both packs offline
 │   ├── maude/             Maude: Count the matches (50 items), Be the rewriter (53), Reach the state (34) and Find the
 │   │                      matches (35). Real Maude computes the answers in the packs offline
+│   ├── eventb/            Event-B: Name the PO (36 items), Write the goal (34), Break it (22), Fix the model (30), Say it in
+│   │                      Event-B (81) and Glue it (15). Real Rodin generates and proves the obligations offline
 │   └── typing/            errors block until fixed; English and French top 2000 words plus templates (generated
 │                          from wordfreq, French glosses from Wiktionary) and a French accents pack balanced per character
 ├── ui/                    Keycaps (answer reference), Summary (end of session)
@@ -91,6 +93,18 @@ node scripts/maude/build.mjs
 ```
 
 You can follow the command with `reach`, `rewrite` or `match` to build only that part, and `--list` prints a summary. The sources are `reach.src.yaml`, `rewrite.src.yaml` and `match.src.yaml` in `scripts/maude/`, and the Maude modules they use are in `modules.maude` and `match.modules.maude`. Maude computes every answer, so nobody writes answers by hand. The hints still need a human reader, because Maude cannot check them.
+
+## Rebuilding the Event-B packs
+
+The app never runs Rodin. A script runs it offline and writes the packs, so do not edit the YAML files in `src/modules/eventb/` by hand. It needs `rossi`, `rodin-headless` and `eventb-animate` from the [Rossi project](https://github.com/eventb-rossi) on your `PATH`, and Node 22.18 or later.
+
+```bash
+node scripts/eventb/build.mjs
+```
+
+You can follow the command with `po`, `goal`, `break`, `fix`, `say` or `glue` to build only that part, and `--list` prints a summary. Each part has a source file, such as `fix.src.yaml`, in `scripts/eventb/`, and the models are in `scripts/eventb/models/`. Results from Rodin are cached in `node_modules/.cache/keykata-eventb/`, so only new or changed models take time.
+
+The script refuses an item when its answer is wrong, when a listed alternative is not accepted, or when a listed mistake is. An obligation counts as false only if Rodin cannot prove it and a small counterexample exists. The app itself judges answers by trying them on small examples: a few elements per set and a short range of integers. A wrong answer that differs only on larger examples would therefore be accepted. The sentences and hints need a human reader.
 
 ## Not built yet
 

@@ -1,0 +1,61 @@
+// world: ints -1..4
+machine M0
+variables pot heads share full
+invariants
+  @inv1 pot : 0..4
+  @inv2 heads : 0..3
+  @inv3 share : 0..4
+  @inv4 full : BOOL
+  @inv5 full = TRUE => heads > 0
+events
+  event INITIALISATION
+    then
+      @act1 pot := 0
+      @act2 heads := 0
+      @act3 share := 0
+      @act4 full := FALSE
+  end
+
+  event add
+    where
+      @grd1 pot < 4
+    then
+      @act1 pot := pot + 1
+  end
+
+  event join
+    where
+      @grd1 heads < 3
+    then
+      @act1 heads := heads + 1
+  end
+
+  event close
+    where
+      @grd1 heads > 0
+    then
+      @act1 full := TRUE
+  end
+
+  event quit
+    where
+      @grd1 heads > 0
+      @grd2 full = FALSE
+    then
+      @act1 heads := heads - 1
+  end
+
+  event split
+    where
+      @grd1 full = TRUE
+    then
+      @act1 share := pot / heads
+  end
+
+  event each
+    where
+      @grd1 heads > 0
+    then
+      @act1 share := pot / heads
+  end
+end

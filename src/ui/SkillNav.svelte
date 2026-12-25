@@ -107,6 +107,7 @@
     LaTeX: '∑',
     Lean: '⊢',
     Maude: '⇒',
+    'Event-B': '∀',
     Typing: '✍️',
     Music: '🎵',
     'Linear Algebra': '🧮',

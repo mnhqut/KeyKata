@@ -1,0 +1,49 @@
+// world: ints -1..4
+machine M0
+variables bal pend
+invariants
+  @inv1 bal : 0..4
+  @inv2 pend : NAT
+  @inv3 pend <= bal
+events
+  event INITIALISATION
+    then
+      @act1 bal := 0
+      @act2 pend := 0
+  end
+
+  event deposit
+    any a
+    where
+      @grd1 a : NAT1
+      @grd2 bal + a <= 4
+    then
+      @act1 bal := bal + a
+  end
+
+  event reserve
+    any a
+    where
+      @grd1 a : NAT1
+      @grd2 pend + a <= bal
+    then
+      @act1 pend := pend + a
+  end
+
+  event settle
+    where
+      @grd1 pend > 0
+    then
+      @act1 bal := bal - pend
+      @act2 pend := 0
+  end
+
+  event withdraw
+    any a
+    where
+      @grd1 a : NAT1
+      @grd2 a <= bal - pend
+    then
+      @act1 bal := bal - a
+  end
+end

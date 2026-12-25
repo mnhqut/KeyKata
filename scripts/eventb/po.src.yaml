@@ -1,0 +1,189 @@
+version: "1"
+usefulness: { INV: 100, INIT: 70, GRD: 80, SIM: 60, WD: 80, FIS: 40, THM: 50 }
+items:
+  - id: carpark.enter
+    model: carpark
+    tag: INV
+    edits: [{ at: M0/enter/grd1, to: n <= d }]
+    hint: The guard still lets a car enter when the car park is full.
+  - id: carpark.leave
+    model: carpark
+    tag: INV
+    edits: [{ at: M0/leave/grd1, to: null }]
+    hint: Without the guard, n can go below zero.
+  - id: tank.fill
+    model: tank
+    tag: INV
+    edits: [{ at: M0/fill/grd1, to: level < cap }]
+    hint: The event adds 2, so room for 1 is not enough.
+  - id: elevator.down
+    model: elevator
+    tag: INV
+    edits: [{ at: M0/down/act1, to: floor := floor - 2 }]
+    hint: The guard only protects one step down.
+  - id: elevator.openDoors
+    model: elevator
+    tag: INV
+    edits: [{ at: M0/openDoors/grd1, to: null }]
+    hint: The doors can now open while the lift is moving.
+  - id: door.lock
+    model: door
+    tag: INV
+    edits: [{ at: M0/lock/grd1, to: null }]
+    hint: Locking an open door makes the right side of the implication false.
+  - id: queue.join
+    model: queue
+    tag: INV
+    edits: [{ at: M0/join/grd1, to: tail - head <= cap }]
+    hint: A full queue still accepts one more.
+  - id: queue.tooStrong
+    model: queue
+    tag: INV
+    edits: [{ at: M0/inv4, to: tail <= cap }]
+    hint: The invariant is too strong, because tail keeps growing while the queue stays short.
+  - id: committee.leave
+    model: committee
+    tag: INV
+    edits: [{ at: M0/leave/grd1, to: "p : members" }]
+    hint: The chair can now leave, but the chair must be a member.
+  - id: committee.elect
+    model: committee
+    tag: INV
+    edits: [{ at: M0/elect/grd1, to: "p : PEOPLE" }]
+    hint: A person who is not a member can become chair.
+  - id: account.withdraw
+    model: account
+    tag: INV
+    edits: [{ at: M0/withdraw/grd3, to: null }]
+    hint: The new balance can be negative, so bal no longer maps into NAT.
+  - id: scores.record
+    model: scores
+    tag: INV
+    edits: [{ at: M0/record/grd1, to: "s : 0 .. top + 1" }]
+    hint: The new score can be larger than top, which breaks the statement about all scores.
+  - id: library.lend
+    model: library
+    tag: INV
+    edits: [{ at: M0/lend/grd1, to: "b : BOOKS" }]
+    hint: A union can give a lent book a second member, so loan stops being a function.
+  - id: library.giveBack
+    model: library
+    tag: INV
+    edits: [{ at: M0/giveBack/act2, to: null }]
+    hint: The book is back on the shelf but still recorded as lent.
+  - id: library.buy
+    model: library
+    tag: INV
+    edits: [{ at: M0/buy/grd2, to: null }]
+    hint: A book that is out on loan could also be put on the shelf.
+  - id: bridge.cross
+    model: bridge
+    tag: INV
+    edits: [{ at: M1/cross/act2, to: null }]
+    hint: A car leaves a but arrives nowhere, so the gluing invariant breaks.
+
+  - id: door.init
+    model: door
+    tag: INIT
+    edits: [{ at: M0/INITIALISATION/act1, to: open := TRUE }]
+    hint: The very first state already has an open door that is locked.
+  - id: queue.init
+    model: queue
+    tag: INIT
+    edits: [{ at: M0/INITIALISATION/act1, to: head := 1 }]
+    hint: The initial values must satisfy the invariants too.
+  - id: committee.init
+    model: committee
+    tag: INIT
+    edits: [{ at: M0/INITIALISATION/act1, to: "members := {}" }]
+    hint: The first chair is not in the empty set of members.
+
+  - id: tank.share
+    model: tank
+    tag: WD
+    edits: [{ at: M0/share/grd1, to: null }]
+    hint: Division is only defined when the divisor is not zero.
+  - id: tank.spare
+    model: tank
+    tag: WD
+    edits: [{ at: M0/spare/grd1, to: pumps /= 0 }]
+    hint: mod needs a positive divisor, so excluding zero is not enough.
+  - id: account.close
+    model: account
+    tag: WD
+    edits: [{ at: M0/close/grd1, to: "a : ACCOUNTS" }]
+    hint: The next guard applies bal to a, which may be outside its domain.
+  - id: account.deposit
+    model: account
+    tag: WD
+    edits: [{ at: M0/deposit/grd1, to: "a : ACCOUNTS" }]
+    hint: The action reads bal(a) for an account that may not exist.
+  - id: scores.report
+    model: scores
+    tag: WD
+    edits: [{ at: M0/report/grd1, to: null }]
+    hint: An empty set has no maximum.
+
+  - id: queue.thmVariant
+    model: queue
+    tag: THM
+    edits: [{ at: M0/thm2, to: tail - head > 0 }]
+    hint: A theorem must follow from the invariants above it, and the queue can be empty.
+  - id: door.thm
+    model: door
+    tag: THM
+    edits: [{ at: M0/thm1, to: open = FALSE }]
+    hint: The invariants allow an open door, so this does not follow from them.
+  - id: queue.thmAxiom
+    model: queue
+    tag: THM
+    edits: [{ at: C0/thm1, to: cap > 1 }]
+    hint: The axioms allow cap to be 1.
+
+  - id: bridge.enter
+    model: bridge
+    tag: GRD
+    edits: [{ at: M1/enter/grd1, to: a < d }]
+    hint: The concrete guard ignores the cars in b, so it does not imply the abstract guard.
+  - id: door2.openDoor
+    model: door2
+    tag: GRD
+    edits: [{ at: M1/openDoor/grd2, to: null }]
+    hint: The refined event must not be enabled when the abstract event is not.
+  - id: stock2.restock
+    model: stock2
+    tag: GRD
+    edits: [{ at: M1/restock/grd1, to: "q : NAT" }]
+    hint: The refinement now accepts 0, which the abstract event refuses.
+  - id: search2.hit
+    model: search2
+    tag: GRD
+    edits: [{ at: M1/hit/grd1, to: null }]
+    hint: A refinement may strengthen guards but never drop what they require.
+
+  - id: stock2.restockSim
+    model: stock2
+    tag: SIM
+    edits: [{ at: M1/restock/act1, to: stock := stock + 1 }]
+    hint: The concrete action gives stock another value than the abstract one.
+  - id: door2.unlock
+    model: door2
+    tag: SIM
+    edits: [{ at: M1/unlock/act1, to: null }]
+    hint: The abstract event changes locked, but the refined event no longer does.
+  - id: search2.early
+    model: search2
+    tag: SIM
+    edits: [{ at: M1/hit/grd2, to: i <= key }]
+    hint: The event can now fire too early and store a value that is not key.
+
+  - id: committee.rotate
+    model: committee
+    tag: FIS
+    edits: [{ at: M0/rotate/grd1, to: null }]
+    hint: If the chair is the only member, there is nothing to choose from.
+  - id: scores.pick
+    model: scores
+    tag: FIS
+    edits: [{ at: M0/pick/grd1, to: null }]
+    hint: No element can be chosen from an empty set.

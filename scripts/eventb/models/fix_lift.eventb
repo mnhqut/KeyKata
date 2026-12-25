@@ -1,0 +1,72 @@
+// world: ints -1..3
+machine M0
+variables floor door moving ready
+invariants
+  @inv1 floor : 0..2
+  @inv2 door : BOOL
+  @inv3 moving : BOOL
+  @inv4 moving = TRUE => door = FALSE
+  @inv5 ready : BOOL
+  @inv6 ready = TRUE => door = FALSE
+events
+  event INITIALISATION
+    then
+      @act1 floor := 0
+      @act2 door := FALSE
+      @act3 moving := FALSE
+      @act4 ready := FALSE
+  end
+
+  event check
+    where
+      @grd1 door = FALSE
+    then
+      @act1 ready := TRUE
+  end
+
+  event start
+    where
+      @grd1 ready = TRUE
+    then
+      @act1 moving := TRUE
+      @act2 ready := FALSE
+  end
+
+  event stop
+    where
+      @grd1 moving = TRUE
+    then
+      @act1 moving := FALSE
+  end
+
+  event open
+    where
+      @grd1 moving = FALSE
+    then
+      @act1 door := TRUE
+      @act2 ready := FALSE
+  end
+
+  event shut
+    where
+      @grd1 door = TRUE
+    then
+      @act1 door := FALSE
+  end
+
+  event up
+    where
+      @grd1 moving = TRUE
+      @grd2 floor < 2
+    then
+      @act1 floor := floor + 1
+  end
+
+  event down
+    where
+      @grd1 moving = TRUE
+      @grd2 floor > 0
+    then
+      @act1 floor := floor - 1
+  end
+end

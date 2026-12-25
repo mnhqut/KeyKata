@@ -1,0 +1,54 @@
+// world: ints -1..3
+context C0
+sets PEOPLE
+constants p1 p2 p3
+axioms
+  @axm1 partition(PEOPLE, {p1}, {p2}, {p3})
+end
+
+machine M0 sees C0
+variables team captain vice
+invariants
+  @inv1 team <: PEOPLE
+  @inv2 captain : team
+  @inv3 vice : PEOPLE
+  @inv4 vice : team
+events
+  event INITIALISATION
+    then
+      @act1 team := PEOPLE
+      @act2 captain := p1
+      @act3 vice := p2
+  end
+
+  event join
+    any p
+    where
+      @grd1 p : PEOPLE
+    then
+      @act1 team := team \/ {p}
+  end
+
+  event leave
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /= captain & p /= vice
+    then
+      @act1 team := team \ {p}
+  end
+
+  event appoint
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p : team
+    then
+      @act1 vice := p
+  end
+
+  event promote
+    then
+      @act1 captain := vice
+  end
+end

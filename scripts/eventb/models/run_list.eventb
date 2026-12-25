@@ -1,0 +1,48 @@
+// world: ints -1..3
+context C0
+sets PEOPLE
+constants p1 p2
+axioms
+  @axm1 partition(PEOPLE, {p1}, {p2})
+end
+
+machine M0 sees C0
+variables wait seated
+invariants
+  @inv1 wait <: PEOPLE
+  @inv2 seated <: PEOPLE
+  @inv3 wait /\ seated = {}
+events
+  event INITIALISATION
+    then
+      @act1 wait := {}
+      @act2 seated := {}
+  end
+
+  event queue
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: wait
+      @grd3 p /: seated
+    then
+      @act1 wait := wait \/ {p}
+  end
+
+  event seat
+    any p
+    where
+      @grd1 p : wait
+    then
+      @act1 wait := wait \ {p}
+      @act2 seated := seated \/ {p}
+  end
+
+  event leave
+    any p
+    where
+      @grd1 p : seated
+    then
+      @act1 seated := seated \ {p}
+  end
+end

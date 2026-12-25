@@ -1,0 +1,851 @@
+version: "1"
+usefulness: { membership: 70, subset: 75, function: 95, injection: 65, domain: 85, image: 85, inverse: 80, override: 85, action: 90, choice: 55, arithmetic: 65, quantifier: 90, implication: 80, partition: 70, cardinality: 65, interval: 55, lambda-or-comprehension: 55, composition: 45, minmax: 45 }
+worlds:
+  lending:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS <-> MEMBERS" }
+    size: 2
+  library:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS", b: "BOOKS", m: "MEMBERS" }
+    size: 2
+  lend:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS", b: "BOOKS", m: "MEMBERS" }
+    assume: ["b /: dom(loan)"]
+    size: 2
+  handover:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS", m: "MEMBERS", n: "MEMBERS" }
+    assume: ["m /= n"]
+    size: 2
+  batch:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS", s: "POW(BOOKS)" }
+    size: 2
+  readers:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS", g: "POW(MEMBERS)" }
+    size: 2
+  limit:
+    sets: ["BOOKS", "MEMBERS"]
+    variables: { loan: "BOOKS +-> MEMBERS" }
+    size: 3
+  parking:
+    sets: ["CARS"]
+    constants: { cap: "NAT1" }
+    variables: { parked: "POW(CARS)", c: "CARS" }
+    size: 3
+    ints: [-1, 3]
+  enter:
+    sets: ["CARS"]
+    variables: { parked: "POW(CARS)", c: "CARS" }
+    assume: ["c /: parked"]
+    size: 3
+  leave:
+    sets: ["CARS"]
+    variables: { parked: "POW(CARS)", c: "CARS" }
+    assume: ["c : parked"]
+    size: 3
+  pick:
+    sets: ["CARS"]
+    variables: { parked: "POW(CARS)", c: "CARS" }
+    assume: ["parked /= CARS"]
+    size: 3
+  committee:
+    sets: ["PEOPLE"]
+    variables: { members: "POW(PEOPLE)", board: "POW(PEOPLE)", chair: "PEOPLE" }
+    size: 3
+  election:
+    sets: ["PEOPLE"]
+    variables: { members: "POW(PEOPLE)", chair: "PEOPLE" }
+    assume: ["members \\ {chair} /= {}"]
+    size: 3
+  school:
+    sets: ["PEOPLE"]
+    variables: { students: "POW(PEOPLE)", teachers: "POW(PEOPLE)" }
+    size: 3
+  duties:
+    sets: ["PEOPLE"]
+    variables: { staff: "POW(PEOPLE)", day: "POW(PEOPLE)", night: "POW(PEOPLE)" }
+    size: 3
+  boarding:
+    sets: ["PEOPLE", "SEATS"]
+    variables: { passengers: "POW(PEOPLE)", seat: "PEOPLE <-> SEATS" }
+    size: 2
+  matching:
+    sets: ["PEOPLE", "SEATS"]
+    variables: { passengers: "POW(PEOPLE)", used: "POW(SEATS)", seat: "PEOPLE <-> SEATS" }
+    size: 2
+  cabin:
+    sets: ["PEOPLE", "SEATS"]
+    variables: { seat: "PEOPLE +-> SEATS", p: "PEOPLE", s: "SEATS" }
+    assume: ["p : dom(seat)", "s /: ran(seat)"]
+    size: 3
+  swap:
+    sets: ["PEOPLE", "SEATS"]
+    variables: { seat: "PEOPLE >+> SEATS", p: "PEOPLE", q: "PEOPLE" }
+    assume: ["p : dom(seat)", "q : dom(seat)", "p /= q"]
+    size: 3
+  keys:
+    sets: ["PEOPLE", "ROOMS"]
+    variables: { key: "PEOPLE <-> ROOMS", inside: "PEOPLE +-> ROOMS" }
+    size: 2
+  desk:
+    sets: ["PEOPLE", "ROOMS"]
+    variables: { key: "PEOPLE <-> ROOMS", p: "PEOPLE", r: "ROOMS" }
+    size: 2
+  copy:
+    sets: ["PEOPLE", "ROOMS"]
+    variables: { key: "PEOPLE <-> ROOMS", p: "PEOPLE", q: "PEOPLE" }
+    assume: ["p /= q"]
+    size: 2
+  floors:
+    sets: ["PEOPLE", "ROOMS"]
+    constants: { floor: "ROOMS --> NAT" }
+    variables: { inside: "PEOPLE +-> ROOMS" }
+    size: 2
+    ints: [-1, 2]
+  game:
+    sets: ["PLAYERS"]
+    variables: { score: "PLAYERS --> NAT", p: "PLAYERS" }
+    size: 3
+    ints: [-1, 3]
+  two:
+    variables: { x: "INT", y: "INT" }
+    size: 2
+    ints: [-2, 3]
+  range:
+    variables: { x: "INT", y: "INT" }
+    assume: ["y >= 1"]
+    size: 2
+    ints: [-1, 3]
+  even:
+    variables: { x: "NAT" }
+    size: 2
+    ints: [-1, 6]
+  free:
+    variables: { free: "POW(NAT)", x: "NAT" }
+    assume: ["free /= {}"]
+    size: 2
+    ints: [-1, 3]
+  array:
+    constants: { n: "NAT1", s: "1..n --> NAT", v: "NAT" }
+    size: 3
+    ints: [-1, 3]
+  prefix:
+    constants: { n: "NAT1", s: "1..n --> NAT", pos: "1..n" }
+    size: 3
+    ints: [-1, 3]
+  update:
+    constants: { n: "NAT1" }
+    variables: { f: "1..n --> NAT", i: "1..n", j: "1..n" }
+    size: 3
+    ints: [-1, 2]
+  queue:
+    sets: ["ITEMS"]
+    constants: { n: "NAT" }
+    variables: { q: "1..n --> ITEMS" }
+    assume: ["n <= 3"]
+    size: 2
+    ints: [-1, 3]
+  join:
+    sets: ["ITEMS"]
+    variables: { n: "NAT", q: "1..n --> ITEMS", x: "ITEMS" }
+    assume: ["n <= 2"]
+    size: 2
+    ints: [-1, 3]
+  family:
+    meaning: "x |-> y : parent means that y is a parent of x"
+    sets: ["PEOPLE"]
+    variables: { parent: "PEOPLE <-> PEOPLE", p: "PEOPLE" }
+    size: 3
+  men:
+    meaning: "x |-> y : parent means that y is a parent of x"
+    sets: ["PEOPLE"]
+    variables: { parent: "PEOPLE <-> PEOPLE", man: "POW(PEOPLE)" }
+    size: 2
+  friends:
+    sets: ["PEOPLE"]
+    variables: { friend: "PEOPLE <-> PEOPLE" }
+    size: 3
+  social:
+    sets: ["PEOPLE"]
+    variables: { friend: "PEOPLE <-> PEOPLE", p: "PEOPLE", q: "PEOPLE" }
+    assume: ["p /= q"]
+    size: 2
+  teams:
+    sets: ["PEOPLE", "TEAMS"]
+    variables: { players: "POW(PEOPLE)", active: "POW(TEAMS)", team: "PEOPLE <-> TEAMS" }
+    size: 2
+  bank:
+    sets: ["ACCOUNTS"]
+    variables: { balance: "ACCOUNTS +-> NAT" }
+    size: 3
+    ints: [-1, 2]
+  opening:
+    sets: ["ACCOUNTS"]
+    variables: { balance: "ACCOUNTS +-> NAT", a: "ACCOUNTS" }
+    assume: ["a /: dom(balance)"]
+    size: 2
+    ints: [-1, 2]
+  withdraw:
+    sets: ["ACCOUNTS"]
+    variables: { balance: "ACCOUNTS +-> NAT", a: "ACCOUNTS", amount: "NAT1" }
+    size: 2
+    ints: [-1, 3]
+  transfer:
+    sets: ["ACCOUNTS"]
+    variables: { balance: "ACCOUNTS +-> NAT", a: "ACCOUNTS", b: "ACCOUNTS", amount: "NAT1" }
+    assume: ["a : dom(balance)", "b : dom(balance)", "a /= b", "balance(a) >= amount"]
+    size: 2
+    ints: [-1, 3]
+items:
+  - id: library.one-borrower
+    world: lending
+    tag: function
+    english: "Each book has at most one borrower"
+    answer: "loan : BOOKS +-> MEMBERS"
+    accept: ["!x.x : BOOKS => card(loan[{x}]) <= 1", "loan~ ; loan <: id"]
+    reject: ["loan : BOOKS --> MEMBERS", "loan : BOOKS >+> MEMBERS", "loan~ : MEMBERS +-> BOOKS"]
+    hint: "At most one partner each means a partial function"
+  - id: library.one-book
+    world: lending
+    tag: inverse
+    english: "Each member has borrowed at most one book"
+    answer: "loan~ : MEMBERS +-> BOOKS"
+    accept: ["!x.x : MEMBERS => card(loan~[{x}]) <= 1", "loan ; loan~ <: id"]
+    reject: ["loan : BOOKS +-> MEMBERS", "loan~ : MEMBERS --> BOOKS", "loan : BOOKS >+> MEMBERS"]
+    hint: "The limit is on members, so look at the inverse"
+  - id: library.total-function
+    world: lending
+    tag: function
+    english: "Each book is borrowed by exactly one member"
+    answer: "loan : BOOKS --> MEMBERS"
+    accept: ["!x.x : BOOKS => card(loan[{x}]) = 1", "loan : BOOKS +-> MEMBERS & dom(loan) = BOOKS"]
+    reject: ["loan : BOOKS +-> MEMBERS", "loan : BOOKS >-> MEMBERS", "dom(loan) = BOOKS"]
+    hint: "Exactly one for every element means a total function"
+  - id: library.every-book-out
+    world: lending
+    tag: domain
+    english: "Each book is borrowed by at least one member"
+    answer: "dom(loan) = BOOKS"
+    accept: ["BOOKS <: dom(loan)", "!x.x : BOOKS => loan[{x}] /= {}"]
+    reject: ["ran(loan) = MEMBERS", "loan : BOOKS --> MEMBERS", "loan /= {}"]
+    hint: "The domain holds the books that have a partner"
+  - id: library.one-has-all
+    world: lending
+    tag: quantifier
+    english: "Some member has borrowed every book"
+    answer: "#x.x : MEMBERS & loan~[{x}] = BOOKS"
+    accept: ["#x.x : MEMBERS & BOOKS ** {x} <: loan"]
+    reject: ["!y.y : BOOKS => loan[{y}] /= {}", "!x.x : MEMBERS => loan~[{x}] = BOOKS", "ran(loan) /= {}"]
+    hint: "First choose the member, then require all books for that one"
+  - id: library.on-loan
+    world: library
+    tag: membership
+    english: "Book b is borrowed"
+    answer: "b : dom(loan)"
+    accept: ["#x.b |-> x : loan", "loan[{b}] /= {}"]
+    reject: ["b /: dom(loan)", "b |-> m : loan", "dom(loan) /= {}"]
+    hint: "A book is borrowed when it is in the domain"
+  - id: library.no-books
+    world: library
+    tag: membership
+    english: "Member m has borrowed no book"
+    answer: "m /: ran(loan)"
+    accept: ["loan~[{m}] = {}", "loan |> {m} = {}"]
+    reject: ["m : ran(loan)", "b |-> m /: loan", "loan = {}"]
+    hint: "Members with a book are in the range"
+  - id: library.has-b
+    world: library
+    tag: membership
+    english: "Book b is borrowed by member m"
+    answer: "b |-> m : loan"
+    accept: ["b : dom(loan) & loan(b) = m", "m : loan[{b}]"]
+    reject: ["b : dom(loan) & m : ran(loan)", "loan = {b |-> m}", "m : ran(loan)"]
+    hint: "A function is a set of pairs"
+  - id: library.free-books
+    world: library
+    tag: domain
+    english: "The set of books that are not borrowed"
+    answer: "BOOKS \\ dom(loan)"
+    accept: ["{x | x : BOOKS & x /: dom(loan)}"]
+    reject: ["dom(loan)", "BOOKS \\ {b}", "BOOKS \\ loan~[{m}]"]
+    hint: "Take all books and remove the domain"
+  - id: library.books-of-m
+    world: library
+    tag: inverse
+    english: "The set of books that member m has borrowed"
+    answer: "loan~[{m}]"
+    accept: ["{x | x |-> m : loan}", "dom(loan |> {m})"]
+    reject: ["loan[{b}]", "dom(loan)", "dom(loan |>> {m})"]
+    hint: "Go from member to books with the inverse"
+  - id: library.readers
+    world: library
+    tag: domain
+    english: "The set of members who have borrowed at least one book"
+    answer: "ran(loan)"
+    accept: ["loan[BOOKS]", "dom(loan~)"]
+    reject: ["MEMBERS", "loan[{b}]", "MEMBERS \\ ran(loan)"]
+    hint: "The range is what the relation reaches"
+  - id: library.count-out
+    world: library
+    tag: cardinality
+    english: "The number of books that are borrowed"
+    answer: "card(dom(loan))"
+    accept: ["card(loan)", "card(BOOKS) - card(BOOKS \\ dom(loan))"]
+    reject: ["card(ran(loan))", "card(BOOKS)", "card(loan~[{m}])"]
+    hint: "Count the domain, not the members"
+  - id: library.without-m
+    world: library
+    tag: domain
+    english: "All borrowings except those of member m, as a relation"
+    answer: "loan |>> {m}"
+    accept: ["loan \\ (BOOKS ** {m})", "loan~[{m}] <<| loan"]
+    reject: ["loan |> {m}", "{b} <<| loan", "loan \\ {b |-> m}"]
+    hint: "Range subtraction removes pairs by their second part"
+  - id: library.return
+    world: library
+    tag: action
+    english: "Book b is returned"
+    answer: "loan := {b} <<| loan"
+    accept: ["loan := (BOOKS \\ {b}) <| loan", "loan := loan \\ ({b} ** MEMBERS)"]
+    reject: ["loan := loan |>> {m}", "loan := loan \\ {b |-> m}", "loan := loan \\ (BOOKS ** {m})"]
+    hint: "Drop b from the domain"
+  - id: library.return-all
+    world: library
+    tag: action
+    english: "Member m returns all of their books"
+    answer: "loan := loan |>> {m}"
+    accept: ["loan := loan~[{m}] <<| loan", "loan := loan |> (MEMBERS \\ {m})"]
+    reject: ["loan := loan |> {m}", "loan := loan \\ {b |-> m}", "loan := {b} <<| loan"]
+    hint: "Remove every pair that ends in m"
+  - id: library.lend
+    world: lend
+    tag: action
+    english: "Book b is now borrowed by member m"
+    answer: "loan(b) := m"
+    accept: ["loan := loan \\/ {b |-> m}", "loan := loan <+ {b |-> m}"]
+    reject: ["loan := {b |-> m}", "loan := loan \\/ (BOOKS ** {m})", "loan := loan <+ (dom(loan) ** {m})"]
+    hint: "Adding one pair to a function"
+  - id: library.hand-over
+    world: handover
+    tag: override
+    english: "Every book that member m has goes to member n instead"
+    answer: "loan := loan <+ (loan~[{m}] ** {n})"
+    accept: ["loan := (loan |>> {m}) \\/ (loan~[{m}] ** {n})"]
+    reject: ["loan := loan \\/ (loan~[{m}] ** {n})", "loan := loan <+ (loan~[{n}] ** {m})", "loan := loan |>> {m}"]
+    hint: "Override replaces the old pairs of those books"
+  - id: library.return-set
+    world: batch
+    tag: action
+    english: "All books in the set s are returned"
+    answer: "loan := s <<| loan"
+    accept: ["loan := (BOOKS \\ s) <| loan", "loan := loan \\ (s ** MEMBERS)"]
+    reject: ["loan := s <| loan", "loan := loan |>> loan[s]", "loan := {}"]
+    hint: "Domain subtraction works on a whole set"
+  - id: library.who-has
+    world: batch
+    tag: image
+    english: "The set of members who have at least one of the books in s"
+    answer: "loan[s]"
+    accept: ["ran(s <| loan)", "{y | #x.x : s & x |-> y : loan}"]
+    reject: ["ran(loan)", "ran(s <<| loan)", "loan[BOOKS \\ s]"]
+    hint: "The image of a set is all partners of its elements"
+  - id: library.group-reads
+    world: readers
+    tag: quantifier
+    english: "Each member in the group g has at least one book"
+    answer: "g <: ran(loan)"
+    accept: ["!x.x : g => (#y.y |-> x : loan)", "!x.x : g => loan~[{x}] /= {}"]
+    reject: ["ran(loan) <: g", "g = ran(loan)", "loan~[g] /= {}"]
+    hint: "\"Each one in g is in the range\" is a subset"
+  - id: library.max-two
+    world: limit
+    tag: cardinality
+    english: "Each member has borrowed at most 2 books"
+    answer: "!x.x : MEMBERS => card(loan~[{x}]) <= 2"
+    accept: ["!x.x : MEMBERS => card(loan |> {x}) < 3"]
+    reject: ["card(loan) <= 2", "!x.x : MEMBERS => card(loan~[{x}]) < 2", "!x.x : BOOKS => card(loan[{x}]) <= 2"]
+    hint: "Count the books of each member, one member at a time"
+  - id: carpark.limit
+    world: parking
+    tag: cardinality
+    english: "There are never more than cap cars in parked"
+    answer: "card(parked) <= cap"
+    accept: ["card(parked) : 0..cap", "not card(parked) > cap"]
+    reject: ["card(parked) < cap", "card(parked) = cap", "cap <= card(parked)"]
+    hint: "card counts the elements of a set"
+  - id: carpark.enter
+    world: enter
+    tag: action
+    english: "Car c is added to the set parked"
+    answer: "parked := parked \\/ {c}"
+    accept: ["parked := CARS \\ ((CARS \\ parked) \\ {c})"]
+    reject: ["parked := {c}", "parked := parked \\ {c}", "parked := CARS"]
+    hint: "Union with a one-element set adds it"
+  - id: carpark.leave
+    world: leave
+    tag: action
+    english: "Car c is removed from the set parked"
+    answer: "parked := parked \\ {c}"
+    accept: ["parked := parked /\\ (CARS \\ {c})", "parked := {x | x : parked & x /= c}"]
+    reject: ["parked := {}", "parked := parked /\\ {c}", "parked := CARS \\ {c}"]
+    hint: "Set difference removes elements"
+  - id: carpark.pick
+    world: pick
+    tag: choice
+    english: "c becomes any one car that is not in parked"
+    answer: "c :: CARS \\ parked"
+    accept: ["c :: {x | x /: parked}"]
+    reject: ["c :: parked", "c :: CARS", "c :: CARS \\ {c}"]
+    hint: ":: picks some element of a set"
+  - id: committee.chair
+    world: committee
+    tag: membership
+    english: "The chair is one of the members"
+    answer: "chair : members"
+    accept: ["{chair} <: members", "{chair} /\\ members /= {}"]
+    reject: ["chair : board", "chair /: members", "members = {chair}"]
+    hint: ": says that an element is in a set"
+  - id: committee.board
+    world: committee
+    tag: subset
+    english: "Everyone on the board is also in members"
+    answer: "board <: members"
+    accept: ["!x.x : board => x : members", "board \\ members = {}"]
+    reject: ["members <: board", "board <<: members", "board = members"]
+    hint: "Subset allows the two sets to be equal"
+  - id: committee.apart
+    world: committee
+    tag: subset
+    english: "No person is both in board and in members"
+    answer: "board /\\ members = {}"
+    accept: ["board <: PEOPLE \\ members", "!x.x : board => x /: members"]
+    reject: ["board /= members", "not board <: members", "board \\/ members = {}"]
+    hint: "Disjoint sets have an empty intersection"
+  - id: committee.if-chair
+    world: committee
+    tag: implication
+    english: "If the chair is on the board, then the chair is also in members"
+    answer: "chair : board => chair : members"
+    accept: ["chair /: board or chair : members", "not (chair : board \\ members)"]
+    reject: ["chair : board & chair : members", "chair : members => chair : board", "chair : board <=> chair : members"]
+    hint: "\"If ... then\" is =>, which says nothing when the first part is false"
+  - id: committee.iff
+    world: committee
+    tag: implication
+    english: "The chair is on the board exactly when the board is not empty"
+    answer: "chair : board <=> board /= {}"
+    accept: ["(board /= {} => chair : board) & (chair : board => board /= {})"]
+    reject: ["chair : board => board /= {}", "chair : board & board /= {}", "chair : board"]
+    hint: "\"Exactly when\" is <=>, true in both directions"
+  - id: committee.resign
+    world: committee
+    tag: action
+    english: "The chair is removed from members"
+    answer: "members := members \\ {chair}"
+    accept: ["members := members /\\ (PEOPLE \\ {chair})"]
+    reject: ["members := {chair}", "members := members \\/ {chair}", "board := board \\ {chair}"]
+    hint: "Braces turn the chair into a set"
+  - id: committee.new-chair
+    world: election
+    tag: choice
+    english: "chair becomes any member other than the current chair"
+    answer: "chair :: members \\ {chair}"
+    accept: ["chair :: {x | x : members & x /= chair}"]
+    reject: ["chair :: members", "chair :: PEOPLE \\ {chair}", "chair :: PEOPLE \\ members"]
+    hint: "The right side of :: still sees the old value"
+  - id: school.split
+    world: school
+    tag: partition
+    english: "Every person is a student or a teacher, and no person is both"
+    answer: "partition(PEOPLE, students, teachers)"
+    accept: ["students = PEOPLE \\ teachers", "students \\/ teachers = PEOPLE & students /\\ teachers = {}"]
+    reject: ["students \\/ teachers = PEOPLE", "students /\\ teachers = {}", "students /= teachers"]
+    hint: "A partition is a union without overlap"
+  - id: school.shifts
+    world: duties
+    tag: partition
+    english: "Each person in staff is in exactly one of day and night, and those two sets hold only staff"
+    answer: "partition(staff, day, night)"
+    accept: ["staff = day \\/ night & day /\\ night = {}"]
+    reject: ["staff = day \\/ night", "partition(PEOPLE, day, night)", "day /\\ night = {}"]
+    hint: "The first argument is the set that is cut into parts"
+  - id: seats.total-injection
+    world: boarding
+    tag: injection
+    english: "Each passenger has exactly one seat, no two share a seat, and others have none"
+    answer: "seat : passengers >-> SEATS"
+    accept: ["seat : passengers --> SEATS & seat~ : SEATS +-> PEOPLE"]
+    reject: ["seat : passengers >+> SEATS", "seat : passengers --> SEATS", "seat : PEOPLE >+> SEATS"]
+    hint: "A total injection gives everyone a partner of their own"
+  - id: seats.bijection
+    world: matching
+    tag: injection
+    english: "Each passenger has exactly one seat, which is in used; each seat in used has exactly one passenger; nobody else has a seat"
+    answer: "seat : passengers >->> used"
+    accept: ["seat : passengers --> used & seat~ : used --> passengers"]
+    reject: ["seat : passengers >-> used", "seat : passengers -->> used", "seat : passengers --> used"]
+    hint: "A bijection is total, injective and surjective"
+  - id: seats.surjection
+    world: matching
+    tag: function
+    english: "seat is a partial function from PEOPLE to used that reaches every seat in used"
+    answer: "seat : PEOPLE +->> used"
+    accept: ["seat : PEOPLE +-> used & ran(seat) = used"]
+    reject: ["seat : PEOPLE -->> used", "seat : PEOPLE +-> used", "seat : PEOPLE >+> used"]
+    hint: "A double head on the right means every target is reached"
+  - id: seats.move
+    world: cabin
+    tag: override
+    english: "Person p moves to the seat s"
+    answer: "seat(p) := s"
+    accept: ["seat := seat <+ {p |-> s}", "seat := ({p} <<| seat) \\/ {p |-> s}"]
+    reject: ["seat := seat \\/ {p |-> s}", "seat := {p |-> s}", "seat := seat <+ (dom(seat) ** {s})"]
+    hint: "Override changes the value at one point"
+  - id: seats.swap
+    world: swap
+    tag: override
+    english: "Persons p and q exchange their seats"
+    answer: "seat := seat <+ {p |-> seat(q), q |-> seat(p)}"
+    accept: ["seat := ({p, q} <<| seat) \\/ {p |-> seat(q), q |-> seat(p)}"]
+    reject: ["seat(p) := seat(q)", "seat := seat <+ {p |-> seat(p), q |-> seat(q)}", "seat := seat \\/ {p |-> seat(q), q |-> seat(p)}"]
+    hint: "Both new pairs use the old values"
+  - id: rooms.allowed
+    world: keys
+    tag: subset
+    english: "Whoever is inside a room has a key for that room"
+    answer: "inside <: key"
+    accept: ["!x.x : dom(inside) => x |-> inside(x) : key", "!x,y.x |-> y : inside => x |-> y : key"]
+    reject: ["key <: inside", "dom(inside) <: dom(key)", "ran(inside) <: ran(key)"]
+    hint: "Relations are sets of pairs, so subset compares pairs"
+  - id: rooms.give
+    world: desk
+    tag: action
+    english: "Person p gets a key for room r and keeps all other keys"
+    answer: "key := key \\/ {p |-> r}"
+    accept: ["key := key \\/ ({p} ** {r})"]
+    reject: ["key(p) := r", "key := {p |-> r}", "key := key \\/ ({p} ** ROOMS)"]
+    hint: "A relation may hold several pairs for p, so do not override"
+  - id: rooms.my-rooms
+    world: desk
+    tag: image
+    english: "The set of rooms for which person p has a key"
+    answer: "key[{p}]"
+    accept: ["{y | p |-> y : key}", "ran({p} <| key)"]
+    reject: ["ran(key)", "ran({p} <<| key)", "{r}"]
+    hint: "The image of {p} is everything p is related to"
+  - id: rooms.copy
+    world: copy
+    tag: image
+    english: "Person p also gets every key that person q has"
+    answer: "key := key \\/ ({p} ** key[{q}])"
+    accept: ["key := key <+ ({p} ** (key[{p}] \\/ key[{q}]))"]
+    reject: ["key := key <+ ({p} ** key[{q}])", "key := key \\/ ({q} ** key[{p}])", "key := {p} ** key[{q}]"]
+    hint: "Build the new pairs as p times the rooms of q"
+  - id: rooms.floor-of
+    world: floors
+    tag: composition
+    english: "The relation that links each person inside a room to the floor of that room"
+    answer: "inside ; floor"
+    accept: ["%x.x : dom(inside) | floor(inside(x))", "{x, y, z . x |-> y : inside & y |-> z : floor | x |-> z}"]
+    reject: ["floor[ran(inside)]", "ran(inside) <| floor", "PEOPLE ** floor[ran(inside)]"]
+    hint: "; chains two relations from left to right"
+  - id: scores.point
+    world: game
+    tag: override
+    english: "Player p gets one more point"
+    answer: "score(p) := score(p) + 1"
+    accept: ["score := score <+ {p |-> score(p) + 1}"]
+    reject: ["score := score \\/ {p |-> score(p) + 1}", "score := {p |-> score(p) + 1}", "score(p) := 1"]
+    hint: "The new value is computed from the old one"
+  - id: scores.best
+    world: game
+    tag: minmax
+    english: "The highest score of all players"
+    answer: "max(ran(score))"
+    accept: ["max(score[PLAYERS])"]
+    reject: ["min(ran(score))", "score(p)", "card(ran(score))"]
+    hint: "max needs a set of numbers, here the range"
+  - id: scores.leader
+    world: game
+    tag: quantifier
+    english: "No player has a higher score than player p"
+    answer: "!x.x : PLAYERS => score(x) <= score(p)"
+    accept: ["score(p) = max(ran(score))"]
+    reject: ["!x.x : PLAYERS \\ {p} => score(x) < score(p)", "!x.x : PLAYERS => score(x) >= score(p)", "#x.x : PLAYERS & score(x) <= score(p)"]
+    hint: "A tie is allowed, so use <="
+  - id: scores.only-leader
+    world: game
+    tag: quantifier
+    english: "Every player other than p has a lower score than p"
+    answer: "!x.x : PLAYERS \\ {p} => score(x) < score(p)"
+    accept: ["!x.x /= p => score(x) < score(p)", "score~[{max(ran(score))}] = {p}"]
+    reject: ["!x.x : PLAYERS => score(x) <= score(p)", "#x.x /= p & score(x) < score(p)", "!x.x : PLAYERS => score(x) < score(p)"]
+    hint: "Leave p out, or the statement can never be true"
+  - id: scores.zeros
+    world: game
+    tag: inverse
+    english: "The set of players whose score is 0"
+    answer: "score~[{0}]"
+    accept: ["{x | x : PLAYERS & score(x) = 0}", "dom(score |> {0})"]
+    reject: ["dom(score |>> {0})", "ran(score |> {0})", "{p}"]
+    hint: "The inverse image finds who has a value"
+  - id: scores.reset
+    world: game
+    tag: lambda-or-comprehension
+    english: "The score of every player is set to 0"
+    answer: "score := PLAYERS ** {0}"
+    accept: ["score := %x.x : PLAYERS | 0"]
+    reject: ["score(p) := 0", "score := {}", "score := {p |-> 0}"]
+    hint: "A product with one value is a constant function"
+  - id: scores.all-point
+    world: game
+    tag: lambda-or-comprehension
+    english: "Every player gets one more point"
+    answer: "score := %x.x : PLAYERS | score(x) + 1"
+    accept: ["score := {x . x : PLAYERS | x |-> score(x) + 1}"]
+    reject: ["score(p) := score(p) + 1", "score := %x.x : PLAYERS | 1", "score := %x.x : PLAYERS \\ {p} | score(x) + 1"]
+    hint: "A lambda builds a new function, one value per element"
+  - id: numbers.add
+    world: two
+    tag: arithmetic
+    english: "x is increased by the value of y"
+    answer: "x := x + y"
+    accept: ["x := y + x"]
+    reject: ["x := y", "y := x + y", "x := x + 1"]
+    hint: ":= reads the old values on the right"
+  - id: numbers.exchange
+    world: two
+    tag: action
+    english: "x and y exchange their values, in one step"
+    answer: "x, y := y, x"
+    accept: ["y, x := x, y"]
+    reject: ["x := y", "y := x", "x, y := x, y"]
+    hint: "A multiple assignment reads all old values first"
+  - id: numbers.if-positive
+    world: two
+    tag: implication
+    english: "Whenever x is greater than 0, y is greater than 0 too"
+    answer: "x > 0 => y > 0"
+    accept: ["x <= 0 or y > 0"]
+    reject: ["x > 0 & y > 0", "y > 0 => x > 0", "x > 0 <=> y > 0"]
+    hint: "\"Whenever\" is an implication"
+  - id: numbers.between
+    world: range
+    tag: interval
+    english: "x is between 1 and y, and may be equal to either of them"
+    answer: "x : 1..y"
+    accept: ["1 <= x & x <= y"]
+    reject: ["x : 0..y", "1 < x & x <= y", "x : 1..y - 1"]
+    hint: "a..b includes both ends"
+  - id: numbers.any
+    world: range
+    tag: choice
+    english: "x becomes any number from 1 to y, both included"
+    answer: "x :: 1..y"
+    accept: ["x :: {n | n >= 1 & n <= y}", "x :: NAT1 /\\ (0..y)"]
+    reject: ["x :: 0..y", "x := y", "x :: 1..y - 1"]
+    hint: "Choose from an interval with ::"
+  - id: numbers.even
+    world: even
+    tag: arithmetic
+    english: "x is an even number"
+    answer: "x mod 2 = 0"
+    accept: ["#k.k : NAT & x = 2 * k"]
+    reject: ["x mod 2 = 1", "x / 2 = 0", "x = 2"]
+    hint: "mod gives the remainder of a division"
+  - id: numbers.smallest
+    world: free
+    tag: minmax
+    english: "x becomes the smallest number in the set free"
+    answer: "x := min(free)"
+    accept: ["x :: {n | n : free & (!k.k : free => n <= k)}"]
+    reject: ["x := max(free)", "x :: free", "x := 0"]
+    hint: "min and max work on non-empty sets of numbers"
+  - id: array.sorted
+    world: array
+    tag: quantifier
+    english: "The array s is sorted in increasing order, and equal neighbours are allowed"
+    answer: "!i,j.i : 1..n & j : 1..n & i < j => s(i) <= s(j)"
+    accept: ["!i.i : 1..n - 1 => s(i) <= s(i + 1)"]
+    reject: ["!i.i : 1..n - 1 => s(i) < s(i + 1)", "!i,j.i : 1..n & j : 1..n => s(i) <= s(j)", "!i.i : 1..n - 1 => s(i) >= s(i + 1)"]
+    hint: "Compare every pair of positions in order"
+  - id: array.contains
+    world: array
+    tag: quantifier
+    english: "The value v occurs somewhere in the array s"
+    answer: "v : ran(s)"
+    accept: ["#i.i : 1..n & s(i) = v", "s~[{v}] /= {}"]
+    reject: ["v : dom(s)", "!i.i : 1..n => s(i) = v", "s(n) = v"]
+    hint: "The range of an array is its contents"
+  - id: array.distinct
+    world: array
+    tag: injection
+    english: "No value occurs twice in the array s"
+    answer: "s : 1..n >-> NAT"
+    accept: ["!i,j.i : 1..n & j : 1..n & s(i) = s(j) => i = j", "card(ran(s)) = n"]
+    reject: ["!i.i : 1..n - 1 => s(i) /= s(i + 1)", "!i,j.i : 1..n & j : 1..n => s(i) /= s(j)", "card(s) = n"]
+    hint: "Different positions hold different values"
+  - id: array.last-max
+    world: array
+    tag: minmax
+    english: "No element of the array s is larger than its last element"
+    answer: "s(n) = max(ran(s))"
+    accept: ["!i.i : 1..n => s(i) <= s(n)"]
+    reject: ["s(1) = max(ran(s))", "!i.i : 1..n - 1 => s(i) < s(n)", "s(n) = min(ran(s))"]
+    hint: "The last position is n"
+  - id: array.prefix
+    world: prefix
+    tag: interval
+    english: "The set of values at positions 1 to pos of the array s"
+    answer: "s[1..pos]"
+    accept: ["{i . i : 1..pos | s(i)}", "ran(1..pos <| s)"]
+    reject: ["s[{pos}]", "s[1..pos - 1]", "ran(s)"]
+    hint: "The image of an interval is a slice"
+  - id: array.write
+    world: update
+    tag: action
+    english: "The array f gets the value 0 at position i"
+    answer: "f(i) := 0"
+    accept: ["f := f <+ {i |-> 0}"]
+    reject: ["f := {i |-> 0}", "f := f \\/ {i |-> 0}", "f := (1..n) ** {0}"]
+    hint: "Writing to an array is an override at one position"
+  - id: queue.drop-front
+    world: queue
+    tag: lambda-or-comprehension
+    english: "The queue q without its first item, with every other item moved one place up"
+    answer: "%i.i : 1..n - 1 | q(i + 1)"
+    accept: ["{i . i : 1..n - 1 | i |-> q(i + 1)}"]
+    reject: ["{1} <<| q", "%i.i : 2..n | q(i)", "1..n - 1 <| q"]
+    hint: "The new position i holds what was at i + 1"
+  - id: queue.join
+    world: join
+    tag: action
+    english: "Item x joins the end of the queue q, and the length n grows by 1"
+    answer: "q, n := q \\/ {n + 1 |-> x}, n + 1"
+    accept: ["n, q := n + 1, q <+ {n + 1 |-> x}"]
+    reject: ["q(n + 1) := x", "q, n := q <+ {n |-> x}, n + 1", "n := n + 1"]
+    hint: "Both variables must change in the same step"
+  - id: family.children
+    world: family
+    tag: inverse
+    english: "The set of children of p"
+    answer: "parent~[{p}]"
+    accept: ["{x | x |-> p : parent}", "dom(parent |> {p})"]
+    reject: ["parent[{p}]", "dom(parent)", "dom({p} <| parent)"]
+    hint: "The arrow points to the parent, so go backwards"
+  - id: family.grandparents
+    world: family
+    tag: composition
+    english: "The set of grandparents of p"
+    answer: "parent[parent[{p}]]"
+    accept: ["(parent ; parent)[{p}]"]
+    reject: ["parent[{p}]", "(parent ; parent)~[{p}]", "(parent ; parent~)[{p}]"]
+    hint: "Take two steps along the relation"
+  - id: family.siblings
+    world: family
+    tag: composition
+    english: "Everyone who shares a parent with p, including p"
+    answer: "parent~[parent[{p}]]"
+    accept: ["(parent ; parent~)[{p}]", "{x | #y.x |-> y : parent & p |-> y : parent}"]
+    reject: ["parent[parent~[{p}]]", "parent~[parent[{p}]] \\ {p}", "parent[parent[{p}]]"]
+    hint: "Go up to the parents, then down again"
+  - id: family.father
+    world: men
+    tag: domain
+    english: "The relation linking each child to each parent who is in man"
+    answer: "parent |> man"
+    accept: ["parent /\\ (PEOPLE ** man)", "{x, y . x |-> y : parent & y : man | x |-> y}"]
+    reject: ["man <| parent", "parent |>> man", "parent[man]"]
+    hint: "Restrict the range to keep only those parents"
+  - id: friends.symmetric
+    world: friends
+    tag: inverse
+    english: "Whenever x is linked to y by friend, y is also linked to x"
+    answer: "friend = friend~"
+    accept: ["friend~ <: friend", "!x,y.x |-> y : friend => y |-> x : friend"]
+    reject: ["friend /\\ friend~ = {}", "friend ; friend <: friend", "id <: friend"]
+    hint: "A symmetric relation equals its inverse"
+  - id: friends.not-self
+    world: friends
+    tag: quantifier
+    english: "No person is linked to themselves by friend"
+    answer: "!x.x |-> x /: friend"
+    accept: ["friend /\\ id = {}"]
+    reject: ["friend /= id", "not id <: friend", "friend = {}"]
+    hint: "id is the set of all pairs x |-> x"
+  - id: friends.transitive
+    world: friends
+    tag: composition
+    english: "A friend of a friend of x is always a friend of x too"
+    answer: "friend ; friend <: friend"
+    accept: ["!x,y,z.x |-> y : friend & y |-> z : friend => x |-> z : friend"]
+    reject: ["friend <: friend ; friend", "friend~ ; friend <: friend", "friend = friend~"]
+    hint: "Two steps must never leave the relation"
+  - id: friends.add
+    world: social
+    tag: action
+    english: "p and q become linked by friend in both directions, and all old links stay"
+    answer: "friend := friend \\/ {p |-> q, q |-> p}"
+    accept: ["friend := friend \\/ {p |-> q} \\/ {q |-> p}"]
+    reject: ["friend := friend \\/ {p |-> q}", "friend := friend <+ {p |-> q, q |-> p}", "friend := {p |-> q, q |-> p}"]
+    hint: "Add both pairs with a union"
+  - id: friends.leave
+    world: social
+    tag: domain
+    english: "Every friend link from or to p is removed"
+    answer: "friend := ({p} <<| friend) |>> {p}"
+    accept: ["friend := friend \\ (({p} ** PEOPLE) \\/ (PEOPLE ** {p}))"]
+    reject: ["friend := {p} <<| friend", "friend := friend |>> {p}", "friend := friend \\ {p |-> q, q |-> p}"]
+    hint: "Remove p on both sides of the pairs"
+  - id: teams.cover
+    world: teams
+    tag: function
+    english: "Each player is in exactly one active team, each active team has a player, and no other pairs exist"
+    answer: "team : players -->> active"
+    accept: ["team : players --> active & ran(team) = active"]
+    reject: ["team : players --> active", "team : players +->> active", "team : players >->> active"]
+    hint: "Total on the left, surjective on the right"
+  - id: bank.positive
+    world: bank
+    tag: subset
+    english: "No open account has a balance of 0"
+    answer: "0 /: ran(balance)"
+    accept: ["ran(balance) <: NAT1", "!x.x : dom(balance) => balance(x) > 0"]
+    reject: ["ran(balance) = NAT1", "balance : ACCOUNTS --> NAT1", "balance /= {}"]
+    hint: "Speak about all values through the range"
+  - id: bank.purge
+    world: bank
+    tag: action
+    english: "Every account with balance 0 is removed"
+    answer: "balance := balance |>> {0}"
+    accept: ["balance := balance |> NAT1", "balance := balance~[{0}] <<| balance"]
+    reject: ["balance := balance |> {0}", "balance := {}", "balance := balance~[{0}] <| balance"]
+    hint: "Remove pairs by their value with |>>"
+  - id: bank.open
+    world: opening
+    tag: action
+    english: "A new account a is opened with balance 0"
+    answer: "balance(a) := 0"
+    accept: ["balance := balance \\/ {a |-> 0}", "balance := balance <+ {a |-> 0}"]
+    reject: ["balance := {a |-> 0}", "balance := balance <+ (ACCOUNTS ** {0})", "balance(a) := 1"]
+    hint: "f(x) := y also works when x is new"
+  - id: bank.enough
+    world: withdraw
+    tag: implication
+    english: "Account a is open (it has a balance), and that balance is at least amount"
+    answer: "a : dom(balance) & balance(a) >= amount"
+    accept: ["a : dom(balance) & not balance(a) < amount", "#v.a |-> v : balance & v >= amount"]
+    reject: ["a : dom(balance) => balance(a) >= amount", "a : dom(balance) & balance(a) > amount", "balance(a) >= amount"]
+    hint: "Check the domain before using balance(a)"
+  - id: bank.transfer
+    world: transfer
+    tag: override
+    english: "The amount moves from account a to account b"
+    answer: "balance := balance <+ {a |-> balance(a) - amount, b |-> balance(b) + amount}"
+    accept: ["balance := ({a, b} <<| balance) \\/ {a |-> balance(a) - amount, b |-> balance(b) + amount}"]
+    reject: ["balance(a) := balance(a) - amount", "balance := balance <+ {a |-> balance(a) + amount, b |-> balance(b) - amount}", "balance := balance <+ {a |-> balance(a) - amount, b |-> amount}"]
+    hint: "Two points of one function change in a single override"

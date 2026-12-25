@@ -1,0 +1,108 @@
+version: "1"
+usefulness: { function: 90, flag: 85, set: 80, counter: 75, split: 70 }
+items:
+  - id: bridge.split
+    model: bridge
+    tag: split
+    hole: M1/glue
+    accept: [a + b = n, a = n - b]
+    reject: [n = a, n >= a + b, n = a + b + 1]
+    hint: Crossing changes no total, so the cars on both parts make up the old count.
+  - id: free.remaining
+    model: glue_free
+    tag: counter
+    hole: M1/glue
+    accept: [free = d - n, n + free = d]
+    reject: [n = free, free = n - d, n <= d - free]
+    hint: Counting what is left instead of what is used carries the same information.
+  - id: io.difference
+    model: glue_io
+    tag: counter
+    hole: M1/glue
+    accept: [added = n + taken, n + taken = added]
+    reject: [n = added, n = taken - added, n = added + taken]
+    hint: Two counters that only go up can stand for one that goes up and down.
+  - id: shoes.double
+    model: glue_shoes
+    tag: counter
+    hole: M1/glue
+    accept: [2 * pairs = shoes, shoes = pairs + pairs]
+    reject: [shoes = pairs, pairs = 2 * shoes, shoes >= pairs]
+    hint: One abstract step is two concrete items, so the gluing invariant carries the factor.
+  - id: gone.complement
+    model: glue_gone
+    tag: set
+    hole: M1/glue
+    accept: [done = TASKS \ todo, "partition(TASKS, todo, done)"]
+    reject: ["todo <: TASKS \\ done", "todo /\\ done = {}", todo = done]
+    hint: Storing the finished tasks is enough, because every other task is still to do.
+  - id: phone.domain
+    model: glue_phone
+    tag: function
+    hole: M1/glue
+    accept: [dom(phone) = users, "!p. p : users <=> p : dom(phone)"]
+    reject: ["users <: dom(phone)", "dom(phone) <: users"]
+    hint: The users are exactly the people who now have a number.
+  - id: desk.range
+    model: glue_desk
+    tag: function
+    hole: M1/glue
+    accept: [ran(seat) = used, "used = seat[PEOPLE]"]
+    reject: ["used <: ran(seat)", "ran(seat) <: used", "used = DESKS \\ ran(seat)"]
+    hint: A desk is in use exactly when somebody is mapped to it.
+  - id: roll.inverse
+    model: glue_roll
+    tag: function
+    hole: M1/glue
+    accept: ["present = dom(here |> {TRUE})", "!k. k : present <=> k |-> TRUE : here"]
+    reject: ["present <: here~[{TRUE}]", "here~[{TRUE}] <: present", "present = here~[{FALSE}]", present = dom(here)]
+    hint: A set can be stored as a Boolean function; the set is what maps to TRUE.
+  - id: share.union
+    model: glue_share
+    tag: set
+    hole: M1/glue
+    accept: [own \/ guest = access, "access = union({own, guest})"]
+    reject: ["access = own <+ guest", "access = own /\\ guest", "own <: access & guest <: access", access = own]
+    hint: A pair has access if either relation holds it, and both may hold it.
+  - id: rooms.partition
+    model: glue_rooms
+    tag: split
+    hole: M1/glue
+    accept: ["inside = hall \\/ office & hall /\\ office = {}", "partition(inside, office, hall)"]
+    reject: [inside = hall \/ office, "hall /\\ office = {}", "hall <: inside & office <: inside"]
+    hint: The parts must also be disjoint, or leaving the office could leave a copy in the hall.
+  - id: alarm.flag
+    model: glue_alarm
+    tag: flag
+    hole: M1/glue
+    accept: ["siren = FALSE <=> ringing = {}", "siren = bool(ringing /= {})"]
+    reject: ["siren = TRUE => ringing /= {}", "ringing /= {} => siren = TRUE", "siren = TRUE <=> ringing = SENSORS"]
+    hint: Both directions are needed, since one guard relies on TRUE and another on FALSE.
+  - id: door.position
+    model: glue_door
+    tag: flag
+    hole: M1/glue
+    accept: ["pos = 2 <=> open = TRUE", "open = bool(pos = 2)"]
+    reject: ["open = TRUE <=> pos > 0", "open = TRUE => pos = 2", "pos = 2 => open = TRUE"]
+    hint: Only the last position counts as open; a door on its way is still closed to M0.
+  - id: stairs.switches
+    model: glue_stairs
+    tag: flag
+    hole: M1/glue
+    accept: ["lit = bool(top /= low)", "lit = FALSE <=> top = low"]
+    reject: ["lit = TRUE <=> top = TRUE", "lit = bool(top = low)", "lit = TRUE => top /= low"]
+    hint: With two-way switches the lamp depends on whether the switches differ, not on either one.
+  - id: full.threshold
+    model: glue_full
+    tag: flag
+    hole: M1/glue
+    accept: ["full = bool(n = d)", "full = FALSE <=> n < d"]
+    reject: ["full = TRUE <=> n = 0", "full = TRUE => n = d", "n = d => full = TRUE"]
+    hint: The abstract flag only remembers whether the counter has reached the limit.
+  - id: queue.interval
+    model: glue_queue
+    tag: set
+    hole: M1/glue
+    accept: ["waiting = (served + 1) .. issued", "!t. t : waiting <=> served < t & t <= issued"]
+    reject: ["waiting = served .. issued", "waiting <: served + 1 .. issued", "waiting = 1 .. issued"]
+    hint: Tickets are served in order, so two numbers describe the whole waiting set.

@@ -1,0 +1,213 @@
+version: "1"
+usefulness: { guard: 100, wd: 90, invariant: 95 }
+items:
+  - id: carpark.enter
+    model: carpark
+    tag: guard
+    hole: M0/enter/grd1
+    accept: [d > n, n + 1 <= d, n /= d]
+    reject: [n <= d, n < d - 1]
+    hint: A car may only enter while there is room
+  - id: fix_seats.hold
+    model: fix_seats
+    tag: guard
+    hole: M0/hold/grd1
+    accept: [free /= 0, free >= 1, held + sold < 2]
+    reject: [free >= 0, free > 1, held < 2]
+    hint: The action must not make free negative
+  - id: fix_seats.refund
+    model: fix_seats
+    tag: guard
+    hole: M0/refund/grd1
+    accept: [sold /= 0, sold >= 1, free + held < 2]
+    reject: [held > 0, sold >= 0, free < 2]
+    hint: Only a sold seat can be returned
+  - id: fix_wallet.deposit
+    model: fix_wallet
+    tag: guard
+    hole: M0/deposit/grd2
+    accept: [a <= 4 - bal, a + bal < 5]
+    reject: [a <= 4, bal + a < 4, bal < 4]
+    hint: The new balance must stay in its range
+  - id: fix_wallet.withdraw
+    model: fix_wallet
+    tag: guard
+    hole: M0/withdraw/grd2
+    accept: [a + pend <= bal, pend <= bal - a]
+    reject: [a <= bal, a < bal - pend, pend = 0]
+    hint: Money that is reserved cannot be spent twice
+  - id: fix_library.lend
+    model: fix_library
+    tag: guard
+    hole: M0/lend/grd3
+    accept: ["{m} <: member", "not m /: member"]
+    reject: ["m : MEMBERS", "m /: ran(loan)"]
+    hint: Every borrower must be a member
+  - id: fix_library.broken
+    model: fix_library
+    tag: guard
+    hole: M0/lend/grd4
+    accept: ["not b : broken", "b : BOOKS \\ broken", "{b} /\\ broken = {}"]
+    reject: ["b /: dom(loan)", "broken = {}"]
+    hint: A damaged book must not be on loan
+  - id: fix_library.damage
+    model: fix_library
+    tag: guard
+    hole: M0/damage/grd2
+    accept: ["not b : dom(loan)", "{b} <| loan = {}", "b : BOOKS \\ dom(loan)"]
+    reject: ["b /: broken", "loan = {}"]
+    hint: The same invariant must be protected from both sides
+  - id: fix_library.quit
+    model: fix_library
+    tag: guard
+    hole: M0/quit/grd2
+    accept: ["loan |> {m} = {}", "!b. b : dom(loan) => loan(b) /= m", "m /: loan[dom(loan)]"]
+    reject: ["m /: dom(loan~) & loan = {}", "m : ran(loan)", "loan = {}"]
+    hint: A member who still has a book must stay a member
+  - id: fix_team.leave
+    model: fix_team
+    tag: guard
+    hole: M0/leave/grd2
+    accept: ["p /: {captain, vice}", "not (p = captain or p = vice)", "p : PEOPLE \\ {vice, captain}"]
+    reject: ["p /= captain", "p /= vice", "p /= captain or p /= vice"]
+    hint: Both offices must stay inside the team
+  - id: fix_team.appoint
+    model: fix_team
+    tag: guard
+    hole: M0/appoint/grd2
+    accept: ["{p} <: team", "team /\\ {p} /= {}"]
+    reject: ["p : PEOPLE", "p /= captain", "p : team \\ {captain}"]
+    hint: The new vice-captain must already be in the team
+  - id: fix_score.win
+    model: fix_score
+    tag: guard
+    hole: M0/win/grd2
+    accept: ["score(p) <= 2", "score(p) /= 3", "p /: score~[{3}]"]
+    reject: ["score(p) <= 3", "score(p) < 2", "p : dom(score)"]
+    hint: A function value must stay inside its range
+  - id: fix_score.pay
+    model: fix_score
+    tag: guard
+    hole: M0/pay/grd4
+    accept: ["score(q) /= 3 & score(p) /= 0", "score(p) >= 1 & score(q) <= 2"]
+    reject: ["score(p) > 0", "score(q) < 3", "score(p) > score(q)"]
+    hint: One value goes down and one goes up, so there are two limits
+  - id: fix_lift.open
+    model: fix_lift
+    tag: guard
+    hole: M0/open/grd1
+    accept: [moving /= TRUE, "not moving = TRUE"]
+    reject: [moving = TRUE, door = FALSE, floor = 0]
+    hint: The door may not open while the lift moves
+  - id: fix_lift.up
+    model: fix_lift
+    tag: guard
+    hole: M0/up/grd2
+    accept: [floor <= 1, floor /= 2, "floor : {0, 1}"]
+    reject: [floor <= 2, floor < 1]
+    hint: The top floor is the end of the range
+  - id: fix_split.each
+    model: fix_split
+    tag: wd
+    hole: M0/each/grd1
+    accept: [heads /= 0, heads >= 1, "heads : 1..3"]
+    reject: [heads >= 0, pot > 0, heads > 1]
+    hint: Division is only defined when the divisor is not zero
+  - id: fix_remind.check
+    model: fix_remind
+    tag: wd
+    hole: M0/check/grd2
+    accept: ["{b} <: dom(loan)", "#m. b |-> m : loan"]
+    reject: ["b : late", "loan /= {}"]
+    hint: A partial function may only be applied inside its domain
+  - id: fix_remind.expire
+    model: fix_remind
+    tag: guard
+    hole: M0/expire/grd2
+    accept: ["{b} <: dom(loan)", "not b /: dom(loan)"]
+    reject: ["b : BOOKS", "b /: late", "loan /= {}"]
+    hint: Every late book must be on loan
+  - id: fix_jobs.peek
+    model: fix_jobs
+    tag: wd
+    hole: M0/peek/grd1
+    accept: ["card(jobs) > 0", "#j. j : jobs", "not jobs = {}"]
+    reject: ["jobs = {}", "busy = TRUE", "card(jobs) > 1"]
+    hint: max is only defined for a set with something in it
+  - id: fix_jobs.drop
+    model: fix_jobs
+    tag: guard
+    hole: M0/drop/grd2
+    accept: ["busy = TRUE => card(jobs) > 1", "busy = FALSE or jobs /= {j}", "not (busy = TRUE & jobs = {j})"]
+    reject: ["busy = FALSE", "jobs /= {j}", "card(jobs) > 1"]
+    hint: While busy, the set of jobs must not become empty
+  - id: fix_seats.total
+    model: fix_seats
+    tag: invariant
+    hole: M0/inv4
+    accept: [free = 2 - held - sold, free + held + sold <= 2, held + sold <= 2 - free]
+    reject: [free <= 2, free + sold = 2, held <= 2]
+    hint: Nothing links free seats to the others until you say so
+  - id: fix_wallet.pend
+    model: fix_wallet
+    tag: invariant
+    hole: M0/inv3
+    accept: [bal >= pend, bal - pend >= 0, "bal - pend : NAT"]
+    reject: [pend <= 4, pend < bal, pend = 0]
+    hint: settle subtracts the reserved amount, so it must be covered
+  - id: fix_queue.waiting
+    model: fix_queue
+    tag: invariant
+    hole: M0/inv5
+    accept: [waiting = TRUE => next > served, "served = next => waiting = FALSE", "waiting = FALSE or served + 1 <= next"]
+    reject: [waiting = TRUE => served <= next, served < next, waiting = FALSE]
+    hint: The guard of call checked something that serve later relies on
+  - id: fix_jobs.busy
+    model: fix_jobs
+    tag: invariant
+    hole: M0/inv4
+    accept: ["jobs = {} => busy = FALSE", "busy = FALSE or card(jobs) > 0", "busy = TRUE => (#j. j : jobs)"]
+    reject: ["jobs /= {}", "busy = FALSE", "busy = TRUE => top > 0"]
+    hint: stop takes max(jobs), and only the invariant can say that jobs is not empty
+  - id: fix_remind.late
+    model: fix_remind
+    tag: invariant
+    hole: M0/inv4
+    accept: ["!b. b : late => b : dom(loan)", "late \\ dom(loan) = {}"]
+    reject: ["late <: BOOKS", "late = {}", "dom(loan) <: late"]
+    hint: remind reads loan(b), so every late book must be on loan
+  - id: fix_team.vice
+    model: fix_team
+    tag: invariant
+    hole: M0/inv4
+    accept: ["{vice} <: team", "{captain, vice} <: team"]
+    reject: ["vice : PEOPLE", "vice /= captain", "vice = p2"]
+    hint: promote can only be proved if the vice-captain is known to be in the team
+  - id: fix_lock.a
+    model: fix_lock
+    tag: invariant
+    hole: M0/inv4
+    accept: ["lock = FALSE => a = idle", "a = idle or lock = TRUE"]
+    reject: ["lock = TRUE => a /= idle", "a = busy => lock = TRUE", "a = idle"]
+    hint: askB trusts the lock, so the lock must say something about A
+  - id: fix_lock.mutex
+    model: fix_lock
+    tag: invariant
+    hole: M0/inv6
+    accept: ["a /= idle => b = idle", "not (a /= idle & b /= idle)"]
+    reject: ["lock = TRUE", "a = idle", "a = idle & b = idle"]
+    hint: This is the property itself, with waiting processes counted too
+  - id: fix_split.full
+    model: fix_split
+    tag: invariant
+    hole: M0/inv5
+    accept: ["heads = 0 => full = FALSE", "full = FALSE or heads /= 0", "full = TRUE => heads >= 1"]
+    reject: ["heads > 0", "full = TRUE => heads >= 0", "full = FALSE"]
+    hint: split divides by heads, and no guard says it is not zero
+  - id: fix_lift.ready
+    model: fix_lift
+    tag: invariant
+    hole: M0/inv6
+    accept: [door = TRUE => ready = FALSE, door = FALSE or ready = FALSE, "not (ready = TRUE & door = TRUE)"]
+    reject: [door = FALSE, ready = TRUE => moving = FALSE, door = FALSE => ready = TRUE]
+    hint: start trusts ready, so ready must say something about the door

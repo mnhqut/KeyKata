@@ -1,0 +1,51 @@
+// world: ints -1..3
+context C0
+sets DOCTORS
+constants ann bob
+axioms
+  @axm1 partition(DOCTORS, {ann}, {bob})
+end
+
+machine M0 sees C0
+variables duty leaving
+invariants
+  @inv1 duty <: DOCTORS
+  @inv2 leaving <: duty
+  @inv3 duty /= {}
+  @inv4 leaving /= duty
+  @inv5 !x, y. x : leaving & y : leaving => x = y
+events
+  event INITIALISATION
+    then
+      @act1 duty := DOCTORS
+      @act2 leaving := {}
+  end
+
+  event ask
+    any p
+    where
+      @grd1 p : duty
+      @grd2 leaving = {}
+      @grd3 duty /= {p}
+    then
+      @act1 leaving := leaving \/ {p}
+  end
+
+  event off
+    any p
+    where
+      @grd1 p : leaving
+    then
+      @act1 duty := duty \ {p}
+      @act2 leaving := leaving \ {p}
+  end
+
+  event come
+    any p
+    where
+      @grd1 p : DOCTORS
+      @grd2 p /: duty
+    then
+      @act1 duty := duty \/ {p}
+  end
+end

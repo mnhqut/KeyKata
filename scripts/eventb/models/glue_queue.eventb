@@ -1,0 +1,61 @@
+// world: ints -1..3
+machine M0
+variables waiting
+invariants
+  @inv1 waiting <: NAT
+events
+  event INITIALISATION
+    then
+      @act1 waiting := {}
+  end
+
+  event arrive
+    any t
+    where
+      @grd1 t : NAT1
+      @grd2 !m. m : waiting => m < t
+    then
+      @act1 waiting := waiting \/ {t}
+  end
+
+  event serve
+    any t
+    where
+      @grd1 t : waiting
+      @grd2 !m. m : waiting => t <= m
+    then
+      @act1 waiting := waiting \ {t}
+  end
+end
+
+machine M1 refines M0
+variables served issued
+invariants
+  @inv2 served : NAT
+  @inv3 issued : NAT
+  @inv4 served <= issued
+  @glue waiting = served + 1 .. issued
+events
+  event INITIALISATION
+    then
+      @act1 served := 0
+      @act2 issued := 0
+  end
+
+  event arrive refines arrive
+    any t
+    where
+      @grd1 t = issued + 1
+    then
+      @act1 issued := t
+  end
+
+  event serve refines serve
+    any t
+    where
+      @grd1 t = served + 1
+      @grd2 t <= issued
+    then
+      @act1 served := t
+  end
+end

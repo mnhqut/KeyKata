@@ -1,0 +1,73 @@
+// world: ints -1..2, size 2
+context C0
+sets PEOPLE
+end
+
+machine M0 sees C0
+variables inside
+invariants
+  @inv1 inside <: PEOPLE
+events
+  event INITIALISATION
+    then
+      @act1 inside := {}
+  end
+
+  event enter
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: inside
+    then
+      @act1 inside := inside \/ {p}
+  end
+
+  event leave
+    any p
+    where
+      @grd1 p : inside
+    then
+      @act1 inside := inside \ {p}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables hall office
+invariants
+  @inv2 hall <: PEOPLE
+  @inv3 office <: PEOPLE
+  @glue partition(inside, hall, office)
+events
+  event INITIALISATION
+    then
+      @act1 hall := {}
+      @act2 office := {}
+  end
+
+  event enter refines enter
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: hall
+      @grd3 p /: office
+    then
+      @act1 hall := hall \/ {p}
+  end
+
+  event walk
+    any p
+    where
+      @grd1 p : hall
+    then
+      @act1 hall := hall \ {p}
+      @act2 office := office \/ {p}
+  end
+
+  event leave refines leave
+    any p
+    where
+      @grd1 p : office
+    then
+      @act1 office := office \ {p}
+  end
+end

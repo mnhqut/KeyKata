@@ -1,0 +1,73 @@
+// world: ints -1..3
+context C0
+sets PHASE
+constants idle ready busy
+axioms
+  @axm1 partition(PHASE, {idle}, {ready}, {busy})
+end
+
+machine M0 sees C0
+variables a b lock
+invariants
+  @inv1 a : PHASE
+  @inv2 b : PHASE
+  @inv3 lock : BOOL
+  @inv4 a /= idle => lock = TRUE
+  @inv5 b /= idle => lock = TRUE
+  @inv6 a = idle or b = idle
+events
+  event INITIALISATION
+    then
+      @act1 a := idle
+      @act2 b := idle
+      @act3 lock := FALSE
+  end
+
+  event askA
+    where
+      @grd1 a = idle
+      @grd2 lock = FALSE
+    then
+      @act1 a := ready
+      @act2 lock := TRUE
+  end
+
+  event inA
+    where
+      @grd1 a = ready
+    then
+      @act1 a := busy
+  end
+
+  event outA
+    where
+      @grd1 a = busy
+    then
+      @act1 a := idle
+      @act2 lock := FALSE
+  end
+
+  event askB
+    where
+      @grd1 b = idle
+      @grd2 lock = FALSE
+    then
+      @act1 b := ready
+      @act2 lock := TRUE
+  end
+
+  event inB
+    where
+      @grd1 b = ready
+    then
+      @act1 b := busy
+  end
+
+  event outB
+    where
+      @grd1 b = busy
+    then
+      @act1 b := idle
+      @act2 lock := FALSE
+  end
+end

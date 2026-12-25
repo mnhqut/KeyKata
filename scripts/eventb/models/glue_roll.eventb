@@ -1,0 +1,62 @@
+// world: ints -1..2, size 2
+context C0
+sets KIDS
+end
+
+machine M0 sees C0
+variables present
+invariants
+  @inv1 present <: KIDS
+events
+  event INITIALISATION
+    then
+      @act1 present := {}
+  end
+
+  event arrive
+    any k
+    where
+      @grd1 k : KIDS
+      @grd2 k /: present
+    then
+      @act1 present := present \/ {k}
+  end
+
+  event leave
+    any k
+    where
+      @grd1 k : present
+    then
+      @act1 present := present \ {k}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables here
+invariants
+  @inv2 here : KIDS --> BOOL
+  @glue present = here~[{TRUE}]
+events
+  event INITIALISATION
+    then
+      @act1 here := KIDS ** {FALSE}
+  end
+
+  event arrive refines arrive
+    any k
+    where
+      @grd1 k : KIDS
+      @grd2 here(k) = FALSE
+    then
+      @act1 here(k) := TRUE
+  end
+
+  event leave refines leave
+    any k
+    where
+      @grd1 k : KIDS
+      @grd2 here(k) = TRUE
+    then
+      @act1 here(k) := FALSE
+  end
+end

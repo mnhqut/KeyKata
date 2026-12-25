@@ -1,0 +1,38 @@
+// world: ints -1..5
+machine M0
+variables tries locked
+invariants
+  @inv1 tries : 0..3
+  @inv2 locked : BOOL
+  @inv3 tries = 3 => locked = TRUE
+events
+  event INITIALISATION
+    then
+      @act1 tries := 0
+      @act2 locked := TRUE
+  end
+
+  event wrong
+    where
+      @grd1 locked = TRUE
+      @grd2 tries < 3
+    then
+      @act1 tries := tries + 1
+  end
+
+  event right
+    where
+      @grd1 locked = TRUE
+      @grd2 tries < 3
+    then
+      @act1 locked := FALSE
+      @act2 tries := 0
+  end
+
+  event lock
+    where
+      @grd1 locked = FALSE
+    then
+      @act1 locked := TRUE
+  end
+end

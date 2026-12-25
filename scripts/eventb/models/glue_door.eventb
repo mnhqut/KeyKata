@@ -1,0 +1,58 @@
+// world: ints -1..3
+machine M0
+variables open
+invariants
+  @inv1 open : BOOL
+events
+  event INITIALISATION
+    then
+      @act1 open := FALSE
+  end
+
+  event opened
+    where
+      @grd1 open = FALSE
+    then
+      @act1 open := TRUE
+  end
+
+  event close
+    where
+      @grd1 open = TRUE
+    then
+      @act1 open := FALSE
+  end
+end
+
+machine M1 refines M0
+variables pos
+invariants
+  @inv2 pos : 0 .. 2
+  @glue open = TRUE <=> pos = 2
+events
+  event INITIALISATION
+    then
+      @act1 pos := 0
+  end
+
+  event start
+    where
+      @grd1 pos = 0
+    then
+      @act1 pos := 1
+  end
+
+  event opened refines opened
+    where
+      @grd1 pos = 1
+    then
+      @act1 pos := 2
+  end
+
+  event close refines close
+    where
+      @grd1 pos = 2
+    then
+      @act1 pos := 0
+  end
+end

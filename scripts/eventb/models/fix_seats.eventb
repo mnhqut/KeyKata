@@ -1,0 +1,41 @@
+// world: ints -1..3
+machine M0
+variables free held sold
+invariants
+  @inv1 free : NAT
+  @inv2 held : NAT
+  @inv3 sold : NAT
+  @inv4 free + held + sold = 2
+  @inv5 held + sold <= 2
+events
+  event INITIALISATION
+    then
+      @act1 free := 2
+      @act2 held := 0
+      @act3 sold := 0
+  end
+
+  event hold
+    where
+      @grd1 free > 0
+    then
+      @act1 free := free - 1
+      @act2 held := held + 1
+  end
+
+  event pay
+    where
+      @grd1 held > 0
+    then
+      @act1 held := held - 1
+      @act2 sold := sold + 1
+  end
+
+  event refund
+    where
+      @grd1 sold > 0
+    then
+      @act1 sold := sold - 1
+      @act2 free := free + 1
+  end
+end

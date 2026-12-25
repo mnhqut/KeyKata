@@ -1,0 +1,32 @@
+// world: ints -1..4
+context C0
+constants d
+axioms
+  @axm1 d : NAT1
+end
+
+machine M0 sees C0
+variables n
+invariants
+  @inv1 n : NAT
+  @inv2 n <= d
+events
+  event INITIALISATION
+    then
+      @act1 n := 0
+  end
+
+  event enter
+    where
+      @grd1 n < d
+    then
+      @act1 n := n + 1
+  end
+
+  event leave
+    where
+      @grd1 n > 0
+    then
+      @act1 n := n - 1
+  end
+end

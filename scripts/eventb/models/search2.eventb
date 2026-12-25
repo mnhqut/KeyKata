@@ -1,0 +1,57 @@
+// world: ints -1..3
+context C0
+constants key
+axioms
+  @axm1 key : NAT
+end
+
+machine M0 sees C0
+variables result found
+invariants
+  @inv1 result : INT
+  @inv2 found : BOOL
+events
+  event INITIALISATION
+    then
+      @act1 result := 0
+      @act2 found := FALSE
+  end
+
+  event hit
+    where
+      @grd1 found = FALSE
+    then
+      @act1 result := key
+      @act2 found := TRUE
+  end
+end
+
+machine M1 refines M0 sees C0
+variables result found i
+invariants
+  @inv3 i : NAT
+  @inv4 i <= key
+events
+  event INITIALISATION
+    then
+      @act1 result := 0
+      @act2 found := FALSE
+      @act3 i := 0
+  end
+
+  event step
+    where
+      @grd1 i < key
+    then
+      @act1 i := i + 1
+  end
+
+  event hit refines hit
+    where
+      @grd1 found = FALSE
+      @grd2 i = key
+    then
+      @act1 result := i
+      @act2 found := TRUE
+  end
+end

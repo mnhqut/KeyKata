@@ -1,0 +1,127 @@
+version: "1"
+usefulness: { guard: 100, mutex: 90, flag: 90, sets: 80, counter: 80 }
+items:
+  - id: carpark.enter
+    model: carpark
+    tag: counter
+    edits: [{ at: M0/enter/grd1, to: n <= d }, { at: C0/axm1, to: d = 2 }]
+    hint: "<= lets one more car in when the park is already full"
+  - id: run_vending.price
+    model: run_vending
+    tag: guard
+    edits: [{ at: M0/vend/grd1, to: credit >= 1 }]
+    hint: The guard must ask for at least as much as the action takes
+  - id: run_steps.two
+    model: run_steps
+    tag: guard
+    edits: [{ at: M0/two/grd1, to: n < 5 }]
+    hint: A step of 2 needs a stricter guard than a step of 1
+  - id: run_vending.coin
+    model: run_vending
+    tag: guard
+    edits: [{ at: M0/coin/grd1, to: credit <= 3 }]
+    hint: The guard speaks about the value before the event, not after
+  - id: run_vault.pull
+    model: run_vault
+    tag: flag
+    edits: [{ at: M0/pullA/grd2, to: null }, { at: M0/pullB/grd2, to: null }]
+    hint: A condition that was checked when opening must also be kept while open
+  - id: run_lights.yellow
+    model: run_lights
+    tag: guard
+    edits: [{ at: M0/goA/grd2, to: b /= green }]
+    hint: Not green does not mean red
+  - id: run_lift.ready
+    model: run_lift
+    tag: flag
+    edits: [{ at: M0/unlock/act2, to: null }, { at: M0/inv5, to: null }]
+    hint: A flag that says "checked" must be cleared when the checked thing changes
+  - id: run_lift.moving
+    model: run_lift
+    tag: guard
+    edits: [{ at: M0/unlock/grd1, to: ready = FALSE }]
+    hint: The guard tests a flag that is also false while the lift moves
+  - id: run_gym.quit
+    model: run_gym
+    tag: sets
+    edits: [{ at: M0/quit/grd2, to: null }]
+    hint: Removing from the larger set must respect the subset
+  - id: run_list.queue
+    model: run_list
+    tag: sets
+    edits: [{ at: M0/queue/grd3, to: null }]
+    hint: Keeping two sets disjoint means checking the other one before adding
+  - id: run_mutex.check
+    model: run_mutex
+    tag: mutex
+    edits:
+      - { at: M0/askA/act2, to: null }
+      - { at: M0/askB/act2, to: null }
+      - { at: M0/inA/act1, to: "a, lock := busy, TRUE" }
+      - { at: M0/inB/act1, to: "b, lock := busy, TRUE" }
+      - { at: M0/inv4, to: null }
+      - { at: M0/inv5, to: null }
+      - { at: M0/inv6, to: "not (a = busy & b = busy)" }
+    hint: Checking in one event and locking in a later one leaves a gap
+  - id: run_rail.raise
+    model: run_rail
+    tag: flag
+    edits: [{ at: M0/raise/grd2, to: null }, { at: M0/inv4, to: null }]
+    hint: A permission already given must be taken into account before the barrier rises
+  - id: run_road.turn
+    model: run_road
+    tag: guard
+    edits: [{ at: M0/setE/grd2, to: null }, { at: M0/inv4, to: null }, { at: M0/inv5, to: null }]
+    hint: The direction may only change when both counts are zero
+  - id: run_safe.right
+    model: run_safe
+    tag: guard
+    edits: [{ at: M0/right/grd2, to: null }, { at: M0/right/act2, to: null }]
+    hint: After three failures nothing may unlock the safe
+  - id: run_safe.wrong
+    model: run_safe
+    tag: flag
+    edits: [{ at: M0/wrong/grd1, to: null }]
+    hint: An event that only makes sense in one mode must check the mode
+  - id: run_tank.total
+    model: run_tank
+    tag: guard
+    edits: [{ at: M0/fill/grd2, to: null }]
+    hint: A limit on a sum is not implied by a limit on one part
+  - id: run_tank.wrong
+    model: run_tank
+    tag: guard
+    edits: [{ at: M0/pour/grd2, to: a + b <= 4 }]
+    hint: The guard must limit the tank that receives, not the total
+  - id: run_club.vip
+    model: run_club
+    tag: counter
+    edits: [{ at: M0/vip/act2, to: null }, { at: M0/inv3, to: null }]
+    hint: Every way in must update the counter that the guards read
+  - id: run_club.night
+    model: run_club
+    tag: counter
+    edits: [{ at: M0/night/grd1, to: count <= 1 }, { at: M0/inv3, to: null }]
+    hint: Resetting a counter is only right when the thing it counts is zero
+  - id: run_vending.stock
+    model: run_vending
+    tag: counter
+    edits: [{ at: M0/vend/grd2, to: null }]
+    hint: Money is not the only thing that runs out
+  - id: run_mutex.release
+    model: run_mutex
+    tag: mutex
+    edits:
+      - { at: M0/outA/grd1, to: lock = TRUE }
+      - { at: M0/inv4, to: null }
+      - { at: M0/inv5, to: null }
+      - { at: M0/inv6, to: "not (a = busy & b = busy)" }
+    hint: Only the owner of a lock may release it
+  - id: run_duty.ask
+    model: run_duty
+    tag: mutex
+    edits:
+      - { at: M0/ask/grd2, to: null }
+      - { at: M0/inv4, to: null }
+      - { at: M0/inv5, to: null }
+    hint: Each request is fine alone, but both together leave nobody

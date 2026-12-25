@@ -1,0 +1,37 @@
+// world: ints -1..4
+context C0
+constants cap
+axioms
+  @axm1 cap : NAT1
+  theorem @thm1 cap > 0
+end
+
+machine M0 sees C0
+variables head tail
+invariants
+  @inv1 head : NAT
+  @inv2 tail : NAT
+  @inv3 head <= tail
+  @inv4 tail - head <= cap
+  theorem @thm2 tail - head >= 0
+events
+  event INITIALISATION
+    then
+      @act1 head := 0
+      @act2 tail := 0
+  end
+
+  event join
+    where
+      @grd1 tail - head < cap
+    then
+      @act1 tail := tail + 1
+  end
+
+  event serve
+    where
+      @grd1 head < tail
+    then
+      @act1 head := head + 1
+  end
+end

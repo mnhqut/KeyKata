@@ -1,0 +1,63 @@
+// world: ints -1..2, size 2
+context C0
+sets PEOPLE DESKS
+end
+
+machine M0 sees C0
+variables used
+invariants
+  @inv1 used <: DESKS
+events
+  event INITIALISATION
+    then
+      @act1 used := {}
+  end
+
+  event sit
+    any k
+    where
+      @grd1 k : DESKS
+      @grd2 k /: used
+    then
+      @act1 used := used \/ {k}
+  end
+
+  event stand
+    any k
+    where
+      @grd1 k : used
+    then
+      @act1 used := used \ {k}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables seat
+invariants
+  @inv2 seat : PEOPLE >+> DESKS
+  @glue used = ran(seat)
+events
+  event INITIALISATION
+    then
+      @act1 seat := {}
+  end
+
+  event sit refines sit
+    any p k
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: dom(seat)
+      @grd3 k : DESKS
+      @grd4 k /: ran(seat)
+    then
+      @act1 seat(p) := k
+  end
+
+  event stand refines stand
+    any k
+    where
+      @grd1 k : ran(seat)
+    then
+      @act1 seat := seat |>> {k}
+  end
+end

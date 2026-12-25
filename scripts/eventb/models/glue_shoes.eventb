@@ -1,0 +1,47 @@
+// world: ints -1..3
+machine M0
+variables pairs
+invariants
+  @inv1 pairs : NAT
+events
+  event INITIALISATION
+    then
+      @act1 pairs := 0
+  end
+
+  event buy
+    then
+      @act1 pairs := pairs + 1
+  end
+
+  event wear
+    where
+      @grd1 pairs > 0
+    then
+      @act1 pairs := pairs - 1
+  end
+end
+
+machine M1 refines M0
+variables shoes
+invariants
+  @inv2 shoes : NAT
+  @glue shoes = 2 * pairs
+events
+  event INITIALISATION
+    then
+      @act1 shoes := 0
+  end
+
+  event buy refines buy
+    then
+      @act1 shoes := shoes + 2
+  end
+
+  event wear refines wear
+    where
+      @grd1 shoes >= 2
+    then
+      @act1 shoes := shoes - 2
+  end
+end

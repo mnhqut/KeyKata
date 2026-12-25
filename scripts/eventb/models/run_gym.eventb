@@ -1,0 +1,55 @@
+// world: ints -1..3
+context C0
+sets PEOPLE
+constants p1 p2
+axioms
+  @axm1 partition(PEOPLE, {p1}, {p2})
+end
+
+machine M0 sees C0
+variables member inside
+invariants
+  @inv1 member <: PEOPLE
+  @inv2 inside <: member
+events
+  event INITIALISATION
+    then
+      @act1 member := {}
+      @act2 inside := {}
+  end
+
+  event join
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: member
+    then
+      @act1 member := member \/ {p}
+  end
+
+  event enter
+    any p
+    where
+      @grd1 p : member
+      @grd2 p /: inside
+    then
+      @act1 inside := inside \/ {p}
+  end
+
+  event exit
+    any p
+    where
+      @grd1 p : inside
+    then
+      @act1 inside := inside \ {p}
+  end
+
+  event quit
+    any p
+    where
+      @grd1 p : member
+      @grd2 p /: inside
+    then
+      @act1 member := member \ {p}
+  end
+end

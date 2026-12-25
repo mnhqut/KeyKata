@@ -1,0 +1,39 @@
+// world: ints -1..3
+machine M0
+variables next served waiting
+invariants
+  @inv1 next : 0..3
+  @inv2 served : 0..3
+  @inv3 waiting : BOOL
+  @inv4 served <= next
+  @inv5 waiting = TRUE => served < next
+events
+  event INITIALISATION
+    then
+      @act1 next := 0
+      @act2 served := 0
+      @act3 waiting := FALSE
+  end
+
+  event take
+    where
+      @grd1 next < 3
+    then
+      @act1 next := next + 1
+  end
+
+  event call
+    where
+      @grd1 served < next
+    then
+      @act1 waiting := TRUE
+  end
+
+  event serve
+    where
+      @grd1 waiting = TRUE
+    then
+      @act1 served := served + 1
+      @act2 waiting := FALSE
+  end
+end

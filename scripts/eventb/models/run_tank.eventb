@@ -1,0 +1,40 @@
+// world: ints -1..6
+machine M0
+variables a b
+invariants
+  @inv1 a : NAT
+  @inv2 b : NAT
+  @inv3 a <= 3
+  @inv4 b <= 2
+  @inv5 a + b <= 4
+events
+  event INITIALISATION
+    then
+      @act1 a := 0
+      @act2 b := 0
+  end
+
+  event fill
+    where
+      @grd1 a < 3
+      @grd2 a + b < 4
+    then
+      @act1 a := a + 1
+  end
+
+  event pour
+    where
+      @grd1 a > 0
+      @grd2 b < 2
+    then
+      @act1 a := a - 1
+      @act2 b := b + 1
+  end
+
+  event drink
+    where
+      @grd1 b > 0
+    then
+      @act1 b := b - 1
+  end
+end

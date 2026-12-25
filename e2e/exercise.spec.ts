@@ -80,6 +80,19 @@ for (const leaf of ['Count the matches', 'Be the rewriter', 'Reach the state', '
   });
 }
 
+for (const leaf of ['Name the PO', 'Write the goal', 'Break it', 'Fix the model', 'Say it in Event-B', 'Glue it']) {
+  test(`Event-B ${leaf}: typing the answer completes the exercise`, async ({ page }) => {
+    await page.goto('/');
+    await selectSkill(page, 'Event-B', leaf);
+    for (let i = 1; i <= 2; i++) {
+      await expect(page.locator('footer')).toContainText(`${i} / 20`);
+      await expect(feedback(page)).toHaveText('');
+      await page.keyboard.type(await page.locator('.answer .source').innerText());
+      await expect(feedback(page)).toHaveText('✓ Correct');
+    }
+  });
+}
+
 test('pause chord and session summary', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('footer')).toContainText('1 / 20');

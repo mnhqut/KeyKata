@@ -1,0 +1,191 @@
+version: "1"
+usefulness: { INV: 100, GRD: 70, INIT: 60, WD: 70, SIM: 50, FIS: 40 }
+items:
+  - id: carpark.enter
+    model: carpark
+    tag: INV
+    po: enter/inv2/INV
+    reject: [n < d]
+    hint: Put n + 1 where the invariant says n.
+  - id: carpark.leave
+    model: carpark
+    tag: INV
+    po: leave/inv1/INV
+    reject: [n > 0]
+    hint: The invariant must hold for the new value n - 1.
+  - id: elevator.up
+    model: elevator
+    tag: INV
+    po: up/inv1/INV
+    reject: [floor < top]
+    hint: The interval stays, only floor gets its new value.
+  - id: tank.fill
+    model: tank
+    tag: INV
+    po: fill/inv1/INV
+    hint: The typing invariant must hold for the level after filling.
+  - id: queue.join
+    model: queue
+    tag: INV
+    po: join/inv4/INV
+    reject: [tail - head < cap]
+    hint: Only tail changes, so only tail is replaced.
+  - id: queue.serve
+    model: queue
+    tag: INV
+    po: serve/inv4/INV
+    hint: The new head needs brackets because it is subtracted.
+  - id: bridge.cross
+    model: bridge
+    tag: INV
+    po: cross/glue/INV
+    reject: [n = a + b]
+    hint: Put the new values of a and b into the gluing invariant.
+  - id: bridge.enter
+    model: bridge
+    tag: INV
+    po: enter/glue/INV
+    reject: [n = a + b]
+    hint: The abstract n and the concrete a both change, and both are replaced.
+  - id: door.open
+    model: door
+    tag: INV
+    po: openDoor/inv3/INV
+    reject: [locked = FALSE]
+    hint: Rodin substitutes TRUE for open and does not simplify the implication.
+  - id: door.lock
+    model: door
+    tag: INV
+    po: lock/inv3/INV
+    reject: [open = FALSE]
+    hint: The right side of the implication gets the new value of locked.
+  - id: elevator.openDoors
+    model: elevator
+    tag: INV
+    po: openDoors/inv4/INV
+    hint: Only the left side of the implication mentions open.
+  - id: committee.join
+    model: committee
+    tag: INV
+    po: join/inv2/INV
+    hint: The chair must belong to the enlarged set.
+  - id: committee.leave
+    model: committee
+    tag: INV
+    po: leave/inv2/INV
+    hint: The chair must still belong to the smaller set.
+  - id: committee.elect
+    model: committee
+    tag: INV
+    po: elect/inv2/INV
+    hint: The new chair takes the place of chair in the invariant.
+  - id: library.lendFunction
+    model: library
+    tag: INV
+    po: lend/inv1/INV
+    hint: The new relation must still be a partial function.
+  - id: library.giveBack
+    model: library
+    tag: INV
+    po: giveBack/inv1/INV
+    hint: Domain subtraction is the new value of loan.
+  - id: account.deposit
+    model: account
+    tag: INV
+    po: deposit/inv1/INV
+    hint: Assigning bal(a) means overriding bal with one pair.
+  - id: account.close
+    model: account
+    tag: INV
+    po: close/inv1/INV
+    hint: The invariant must hold after the account is removed from the domain.
+
+  - id: carpark.init
+    model: carpark
+    tag: INIT
+    po: INITIALISATION/inv2/INV
+    hint: At initialisation there is no old state, so n is just replaced by 0.
+  - id: queue.init
+    model: queue
+    tag: INIT
+    po: INITIALISATION/inv4/INV
+    hint: Both initial values are substituted and nothing is computed.
+  - id: door.init
+    model: door
+    tag: INIT
+    po: INITIALISATION/inv3/INV
+    hint: Both sides of the implication get their initial values.
+
+  - id: bridge.grdEnter
+    model: bridge
+    tag: GRD
+    po: enter/grd1/GRD
+    reject: [a + b < d]
+    hint: The goal is the abstract guard, proved from the concrete guard and the gluing invariant.
+  - id: bridge.grdLeave
+    model: bridge
+    tag: GRD
+    po: leave/grd1/GRD
+    reject: [b > 0]
+    hint: Guard strengthening asks for the guard of the abstract event.
+  - id: stock2.restock
+    model: stock2
+    tag: GRD
+    po: restock/grd2/GRD
+    reject: [q <= cap - stock]
+    hint: The concrete guard is written differently, so Rodin asks for the abstract form.
+  - id: stock2.sell
+    model: stock2
+    tag: GRD
+    po: sell/grd2/GRD
+    hint: The stronger concrete guard must imply the abstract one.
+
+  - id: tank.share
+    model: tank
+    tag: WD
+    po: share/act1/WD
+    hint: A division needs a divisor that is not zero.
+  - id: tank.spare
+    model: tank
+    tag: WD
+    po: spare/act1/WD
+    reject: [pumps /= 0]
+    hint: mod needs a natural number on the left and a positive one on the right.
+  - id: account.wd
+    model: account
+    tag: WD
+    po: close/grd2/WD
+    hint: Applying a function needs the argument in its domain and the relation to be a function.
+
+  - id: stock2.sim
+    model: stock2
+    tag: SIM
+    po: restock/act1/SIM
+    hint: The concrete value must equal the value the abstract action gives.
+  - id: search2.sim
+    model: search2
+    tag: SIM
+    po: hit/act1/SIM
+    reject: [result = key]
+    hint: The abstract action stores key and the concrete one stores i.
+
+  - id: library.lendShelf
+    model: library
+    tag: INV
+    po: lend/inv3/INV
+    hint: Both shelf and loan change, so both get their new value.
+  - id: scores.record
+    model: scores
+    tag: INV
+    po: record/inv2/INV
+    hint: The statement about all scores must hold for the enlarged set.
+  - id: committee.rotate
+    model: committee
+    tag: FIS
+    po: rotate/act1/FIS
+    hint: Something can be chosen only if the set is not empty.
+  - id: scores.pick
+    model: scores
+    tag: FIS
+    po: pick/act1/FIS
+    hint: Choosing an element needs a set that has one.

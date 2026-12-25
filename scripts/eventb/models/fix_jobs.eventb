@@ -1,0 +1,55 @@
+// world: ints -1..3
+machine M0
+variables jobs busy top
+invariants
+  @inv1 jobs <: 1..3
+  @inv2 busy : BOOL
+  @inv3 top : 0..3
+  @inv4 busy = TRUE => jobs /= {}
+events
+  event INITIALISATION
+    then
+      @act1 jobs := {}
+      @act2 busy := FALSE
+      @act3 top := 0
+  end
+
+  event add
+    any j
+    where
+      @grd1 j : 1..3
+    then
+      @act1 jobs := jobs \/ {j}
+  end
+
+  event drop
+    any j
+    where
+      @grd1 j : jobs
+      @grd2 busy = TRUE => jobs /= {j}
+    then
+      @act1 jobs := jobs \ {j}
+  end
+
+  event start
+    where
+      @grd1 jobs /= {}
+    then
+      @act1 busy := TRUE
+  end
+
+  event peek
+    where
+      @grd1 jobs /= {}
+    then
+      @act1 top := max(jobs)
+  end
+
+  event stop
+    where
+      @grd1 busy = TRUE
+    then
+      @act1 top := max(jobs)
+      @act2 busy := FALSE
+  end
+end

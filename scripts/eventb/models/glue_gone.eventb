@@ -1,0 +1,61 @@
+// world: ints -1..2, size 2
+context C0
+sets TASKS
+end
+
+machine M0 sees C0
+variables todo
+invariants
+  @inv1 todo <: TASKS
+events
+  event INITIALISATION
+    then
+      @act1 todo := TASKS
+  end
+
+  event finish
+    any t
+    where
+      @grd1 t : todo
+    then
+      @act1 todo := todo \ {t}
+  end
+
+  event reopen
+    any t
+    where
+      @grd1 t : TASKS
+      @grd2 t /: todo
+    then
+      @act1 todo := todo \/ {t}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables done
+invariants
+  @inv2 done <: TASKS
+  @glue todo = TASKS \ done
+events
+  event INITIALISATION
+    then
+      @act1 done := {}
+  end
+
+  event finish refines finish
+    any t
+    where
+      @grd1 t : TASKS
+      @grd2 t /: done
+    then
+      @act1 done := done \/ {t}
+  end
+
+  event reopen refines reopen
+    any t
+    where
+      @grd1 t : done
+    then
+      @act1 done := done \ {t}
+  end
+end

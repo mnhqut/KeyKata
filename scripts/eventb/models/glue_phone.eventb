@@ -1,0 +1,62 @@
+// world: ints -1..2, size 2
+context C0
+sets PEOPLE PHONES
+end
+
+machine M0 sees C0
+variables users
+invariants
+  @inv1 users <: PEOPLE
+events
+  event INITIALISATION
+    then
+      @act1 users := {}
+  end
+
+  event join
+    any p
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: users
+    then
+      @act1 users := users \/ {p}
+  end
+
+  event quit
+    any p
+    where
+      @grd1 p : users
+    then
+      @act1 users := users \ {p}
+  end
+end
+
+machine M1 refines M0 sees C0
+variables phone
+invariants
+  @inv2 phone : PEOPLE +-> PHONES
+  @glue users = dom(phone)
+events
+  event INITIALISATION
+    then
+      @act1 phone := {}
+  end
+
+  event join refines join
+    any p n
+    where
+      @grd1 p : PEOPLE
+      @grd2 p /: dom(phone)
+      @grd3 n : PHONES
+    then
+      @act1 phone(p) := n
+  end
+
+  event quit refines quit
+    any p
+    where
+      @grd1 p : dom(phone)
+    then
+      @act1 phone := {p} <<| phone
+  end
+end

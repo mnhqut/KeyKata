@@ -1,0 +1,67 @@
+// world: ints -1..2
+machine M0
+variables lit
+invariants
+  @inv1 lit : BOOL
+events
+  event INITIALISATION
+    then
+      @act1 lit := FALSE
+  end
+
+  event lightUp
+    where
+      @grd1 lit = FALSE
+    then
+      @act1 lit := TRUE
+  end
+
+  event lightOff
+    where
+      @grd1 lit = TRUE
+    then
+      @act1 lit := FALSE
+  end
+end
+
+machine M1 refines M0
+variables top low
+invariants
+  @inv2 top : BOOL
+  @inv3 low : BOOL
+  @glue lit = TRUE <=> top /= low
+events
+  event INITIALISATION
+    then
+      @act1 top := FALSE
+      @act2 low := FALSE
+  end
+
+  event topOn refines lightUp
+    where
+      @grd1 top = low
+    then
+      @act1 top := bool(top = FALSE)
+  end
+
+  event topOff refines lightOff
+    where
+      @grd1 top /= low
+    then
+      @act1 top := bool(top = FALSE)
+  end
+
+  event lowOn refines lightUp
+    where
+      @grd1 top = low
+    then
+      @act1 low := bool(low = FALSE)
+  end
+
+  event lowOff refines lightOff
+    where
+      @grd1 top /= low
+    then
+      @act1 low := bool(low = FALSE)
+  end
+end

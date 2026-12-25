@@ -1,0 +1,82 @@
+// world: ints -1..3
+context C0
+constants d
+axioms
+  @axm1 d : NAT1
+end
+
+machine M0 sees C0
+variables full
+invariants
+  @inv1 full : BOOL
+events
+  event INITIALISATION
+    then
+      @act1 full := FALSE
+  end
+
+  event enter
+    where
+      @grd1 full = FALSE
+  end
+
+  event enterLast
+    where
+      @grd1 full = FALSE
+    then
+      @act1 full := TRUE
+  end
+
+  event leave
+    where
+      @grd1 full = FALSE
+  end
+
+  event leaveFull
+    where
+      @grd1 full = TRUE
+    then
+      @act1 full := FALSE
+  end
+end
+
+machine M1 refines M0 sees C0
+variables n
+invariants
+  @inv2 n : 0 .. d
+  @glue full = TRUE <=> n = d
+events
+  event INITIALISATION
+    then
+      @act1 n := 0
+  end
+
+  event enter refines enter
+    where
+      @grd1 n + 1 < d
+    then
+      @act1 n := n + 1
+  end
+
+  event enterLast refines enterLast
+    where
+      @grd1 n + 1 = d
+    then
+      @act1 n := n + 1
+  end
+
+  event leave refines leave
+    where
+      @grd1 n > 0
+      @grd2 n < d
+    then
+      @act1 n := n - 1
+  end
+
+  event leaveFull refines leaveFull
+    where
+      @grd1 n = d
+    then
+      @act1 n := n - 1
+  end
+end

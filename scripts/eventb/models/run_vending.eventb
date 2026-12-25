@@ -1,0 +1,36 @@
+// world: ints -1..4
+machine M0
+variables credit stock
+invariants
+  @inv1 credit : 0..3
+  @inv2 stock : 0..1
+events
+  event INITIALISATION
+    then
+      @act1 credit := 0
+      @act2 stock := 1
+  end
+
+  event coin
+    where
+      @grd1 credit < 3
+    then
+      @act1 credit := credit + 1
+  end
+
+  event vend
+    where
+      @grd1 credit >= 2
+      @grd2 stock > 0
+    then
+      @act1 credit := credit - 2
+      @act2 stock := stock - 1
+  end
+
+  event refill
+    where
+      @grd1 stock = 0
+    then
+      @act1 stock := 1
+  end
+end

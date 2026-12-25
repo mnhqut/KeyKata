@@ -1,0 +1,62 @@
+// world: ints -1..3
+machine M0
+variables ka kb vault
+invariants
+  @inv1 ka : BOOL
+  @inv2 kb : BOOL
+  @inv3 vault : BOOL
+  @inv4 vault = TRUE => ka = TRUE
+  @inv5 vault = TRUE => kb = TRUE
+events
+  event INITIALISATION
+    then
+      @act1 ka := FALSE
+      @act2 kb := FALSE
+      @act3 vault := FALSE
+  end
+
+  event keyA
+    where
+      @grd1 ka = FALSE
+    then
+      @act1 ka := TRUE
+  end
+
+  event keyB
+    where
+      @grd1 kb = FALSE
+    then
+      @act1 kb := TRUE
+  end
+
+  event open
+    where
+      @grd1 ka = TRUE
+      @grd2 kb = TRUE
+    then
+      @act1 vault := TRUE
+  end
+
+  event close
+    where
+      @grd1 vault = TRUE
+    then
+      @act1 vault := FALSE
+  end
+
+  event pullA
+    where
+      @grd1 ka = TRUE
+      @grd2 vault = FALSE
+    then
+      @act1 ka := FALSE
+  end
+
+  event pullB
+    where
+      @grd1 kb = TRUE
+      @grd2 vault = FALSE
+    then
+      @act1 kb := FALSE
+  end
+end

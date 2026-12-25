@@ -1,0 +1,52 @@
+// world: ints -1..3, size 2
+context C0
+sets ACCOUNTS
+end
+
+machine M0 sees C0
+variables bal
+invariants
+  @inv1 bal : ACCOUNTS +-> NAT
+  theorem @thm1 !x. x : dom(bal) => bal(x) >= 0
+events
+  event INITIALISATION
+    then
+      @act1 bal := {}
+  end
+
+  event create
+    any a
+    where
+      @grd1 a /: dom(bal)
+    then
+      @act1 bal := bal \/ {a |-> 0}
+  end
+
+  event deposit
+    any a v
+    where
+      @grd1 a : dom(bal)
+      @grd2 v : NAT1
+    then
+      @act1 bal(a) := bal(a) + v
+  end
+
+  event withdraw
+    any a v
+    where
+      @grd1 a : dom(bal)
+      @grd2 v : NAT1
+      @grd3 v <= bal(a)
+    then
+      @act1 bal(a) := bal(a) - v
+  end
+
+  event close
+    any a
+    where
+      @grd1 a : dom(bal)
+      @grd2 bal(a) = 0
+    then
+      @act1 bal := {a} <<| bal
+  end
+end

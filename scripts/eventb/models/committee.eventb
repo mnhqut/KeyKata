@@ -1,0 +1,51 @@
+// world: ints -1..3, size 3
+context C0
+sets PEOPLE
+constants founder
+axioms
+  @axm1 founder : PEOPLE
+end
+
+machine M0 sees C0
+variables members chair
+invariants
+  @inv1 members <: PEOPLE
+  @inv2 chair : members
+events
+  event INITIALISATION
+    then
+      @act1 members := {founder}
+      @act2 chair := founder
+  end
+
+  event join
+    any p
+    where
+      @grd1 p : PEOPLE
+    then
+      @act1 members := members \/ {p}
+  end
+
+  event leave
+    any p
+    where
+      @grd1 p : members \ {chair}
+    then
+      @act1 members := members \ {p}
+  end
+
+  event elect
+    any p
+    where
+      @grd1 p : members
+    then
+      @act1 chair := p
+  end
+
+  event rotate
+    where
+      @grd1 members \ {chair} /= {}
+    then
+      @act1 chair :: members \ {chair}
+  end
+end

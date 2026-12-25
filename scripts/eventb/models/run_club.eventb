@@ -1,0 +1,46 @@
+// world: ints -1..5
+machine M0
+variables inside count
+invariants
+  @inv1 inside : NAT
+  @inv2 count : NAT
+  @inv3 count = inside
+  @inv4 inside <= 3
+events
+  event INITIALISATION
+    then
+      @act1 inside := 0
+      @act2 count := 0
+  end
+
+  event enter
+    where
+      @grd1 count < 3
+    then
+      @act1 inside := inside + 1
+      @act2 count := count + 1
+  end
+
+  event vip
+    where
+      @grd1 count < 3
+    then
+      @act1 inside := inside + 1
+      @act2 count := count + 1
+  end
+
+  event exit
+    where
+      @grd1 count > 0
+    then
+      @act1 inside := inside - 1
+      @act2 count := count - 1
+  end
+
+  event night
+    where
+      @grd1 inside = 0
+    then
+      @act1 count := 0
+  end
+end

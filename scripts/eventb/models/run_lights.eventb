@@ -1,0 +1,65 @@
+// world: ints -1..3
+context C0
+sets COLOUR
+constants red yellow green
+axioms
+  @axm1 partition(COLOUR, {red}, {yellow}, {green})
+end
+
+machine M0 sees C0
+variables a b
+invariants
+  @inv1 a : COLOUR
+  @inv2 b : COLOUR
+  @inv3 a = red or b = red
+events
+  event INITIALISATION
+    then
+      @act1 a := red
+      @act2 b := red
+  end
+
+  event goA
+    where
+      @grd1 a = red
+      @grd2 b = red
+    then
+      @act1 a := green
+  end
+
+  event slowA
+    where
+      @grd1 a = green
+    then
+      @act1 a := yellow
+  end
+
+  event stopA
+    where
+      @grd1 a = yellow
+    then
+      @act1 a := red
+  end
+
+  event goB
+    where
+      @grd1 b = red
+      @grd2 a = red
+    then
+      @act1 b := green
+  end
+
+  event slowB
+    where
+      @grd1 b = green
+    then
+      @act1 b := yellow
+  end
+
+  event stopB
+    where
+      @grd1 b = yellow
+    then
+      @act1 b := red
+  end
+end

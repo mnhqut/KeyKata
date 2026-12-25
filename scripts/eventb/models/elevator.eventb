@@ -1,0 +1,62 @@
+// world: ints -1..3
+context C0
+constants top
+axioms
+  @axm1 top : NAT1
+end
+
+machine M0 sees C0
+variables floor moving open
+invariants
+  @inv1 floor : 0 .. top
+  @inv2 moving : BOOL
+  @inv3 open : BOOL
+  @inv4 open = TRUE => moving = FALSE
+events
+  event INITIALISATION
+    then
+      @act1 floor := 0
+      @act2 moving := FALSE
+      @act3 open := TRUE
+  end
+
+  event up
+    where
+      @grd1 moving = TRUE
+      @grd2 floor < top
+    then
+      @act1 floor := floor + 1
+  end
+
+  event down
+    where
+      @grd1 moving = TRUE
+      @grd2 floor > 0
+    then
+      @act1 floor := floor - 1
+  end
+
+  event start
+    where
+      @grd1 open = FALSE
+    then
+      @act1 moving := TRUE
+  end
+
+  event stop
+    then
+      @act1 moving := FALSE
+  end
+
+  event openDoors
+    where
+      @grd1 moving = FALSE
+    then
+      @act1 open := TRUE
+  end
+
+  event closeDoors
+    then
+      @act1 open := FALSE
+  end
+end
