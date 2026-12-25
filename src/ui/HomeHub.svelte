@@ -28,6 +28,7 @@
     Editor: '⌨️',
     LaTeX: '∑',
     Lean: '⊢',
+    Maude: '⇒',
     Typing: '✍️',
     Music: '🎵',
     'Linear Algebra': '🧮',

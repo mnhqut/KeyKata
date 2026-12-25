@@ -1,0 +1,255 @@
+# Source of "Reach the state". Edit here, then run: node scripts/maude/build.mjs reach
+#   start arrow goal: the search Maude runs in the module; any route to one of its solutions is accepted
+version: "1"
+usefulness:
+  choice: 95       # rules are choices: the wrong one can lead to a dead end
+  concurrency: 90  # locks, races, deadlocks: what Maude is used for most
+  resources: 82    # terms as bags of things that rules consume and produce
+  conditions: 78   # conditional rules, and equations that simplify every state
+items:
+  - id: vending.cake
+    module: VENDING
+    tag: resources
+    start: q q q q
+    arrow: =>!
+    goal: cake
+    hint: Only dollars buy things, so change the quarters first
+  - id: vending.apple-change
+    module: VENDING
+    tag: resources
+    start: $ $
+    arrow: =>!
+    goal: apple cake q
+    hint: Each dollar can take a different rule
+  - id: vending.cake-apple
+    module: VENDING
+    tag: choice
+    start: $ q q q
+    arrow: =>!
+    goal: cake apple
+    hint: Four quarters make a dollar, so get one more quarter first
+  - id: vending.two-cakes
+    module: VENDING
+    tag: choice
+    start: $ q q q q
+    arrow: =>!
+    goal: cake cake
+    hint: Turn everything into dollars, then buy
+  - id: vending.no-choice-left
+    module: VENDING
+    tag: choice
+    start: $ $ q q
+    arrow: =>!
+    goal: apple apple cake
+    hint: Two apples give back two quarters
+
+  - id: beans.one-white
+    module: BEANS
+    tag: resources
+    start: b b w
+    arrow: =>!
+    goal: w
+    hint: "Each rule takes two beans and puts one back"
+  - id: beans.two-white
+    module: BEANS
+    tag: resources
+    start: b w w
+    arrow: =>!
+    goal: b
+    hint: Two white beans become one black bean
+  - id: beans.pass-through
+    module: BEANS
+    tag: choice
+    start: w w w
+    arrow: "=>*"
+    goal: b w
+    hint: "=>* also accepts states where rules still apply"
+  - id: beans.pair-first
+    module: BEANS
+    tag: choice
+    start: w w w w
+    arrow: "=>*"
+    goal: b b
+    hint: Pair up the white beans before mixing colours
+
+  - id: workshop.axe
+    module: WORKSHOP
+    tag: resources
+    start: wood stone
+    arrow: "=>*"
+    goal: axe stick
+    hint: The axe rule needs a stick, a plank and a stone at the same time
+  - id: workshop.ladder
+    module: WORKSHOP
+    tag: resources
+    start: wood
+    arrow: =>!
+    goal: ladder stick
+    hint: A rule fires on one match at a time, so splitting two planks takes two steps
+  - id: workshop.both
+    module: WORKSHOP
+    tag: choice
+    start: wood wood stone
+    arrow: =>!
+    goal: axe ladder stick stick
+    hint: Split all the planks except the one the axe needs
+
+  - id: lamps.all-on
+    module: LAMPS
+    tag: conditions
+    start: < off, off, on >
+    arrow: "=>*"
+    goal: < on, on, on >
+    hint: A lamp changes on every press that covers it; look for one press that is enough
+  - id: lamps.middle
+    module: LAMPS
+    tag: conditions
+    start: < off, off, off >
+    arrow: "=>*"
+    goal: < off, on, off >
+    hint: Press all three buttons; the outer lamps then change twice
+  - id: lamps.ends
+    module: LAMPS
+    tag: conditions
+    start: < on, off, on >
+    arrow: "=>*"
+    goal: < off, off, off >
+    hint: Two presses that share the middle lamp leave it as it was
+
+  - id: jugs.measure-2
+    module: JUGS
+    tag: conditions
+    start: < 0, 0 >
+    arrow: "=>*"
+    goal: < 3, 2 >
+    hint: Fill the 5 and pour it into the 3; the rest stays behind
+  - id: jugs.measure-1
+    module: JUGS
+    tag: conditions
+    start: < 0, 0 >
+    arrow: "=>*"
+    goal: < 1, 5 >
+    hint: Pour the 3 into the 5 twice
+  - id: jugs.measure-4
+    module: JUGS
+    tag: conditions
+    start: < 0, 2 >
+    arrow: "=>*"
+    goal: < 3, 4 >
+    hint: Store the 2 in the small jug, then top it up from a full 5
+  - id: jugs.pattern
+    module: JUGS
+    tag: conditions
+    start: < 3, 1 >
+    arrow: "=>*"
+    goal: < 0, B > such that B == 4
+    hint: The goal can be a pattern with a condition; here only B is tested
+
+  - id: river.first-trip
+    module: RIVER
+    tag: choice
+    start: < l, l, l, l >
+    arrow: "=>*"
+    goal: < l, l, r, l >
+    hint: The order is farmer, wolf, goat, cabbage; wolf and cabbage may stay together
+  - id: river.halfway
+    module: RIVER
+    tag: choice
+    start: < l, l, r, l >
+    arrow: "=>*"
+    goal: < l, r, l, l >
+    hint: The goat may travel back
+  - id: river.last-trips
+    module: RIVER
+    tag: choice
+    start: < l, r, l, l >
+    arrow: "=>*"
+    goal: < r, r, r, r >
+    hint: Leave the goat until last
+  - id: river.all
+    module: RIVER
+    tag: choice
+    start: < l, l, l, l >
+    arrow: "=>*"
+    goal: < r, r, r, r >
+    hint: Seven trips; one of them brings the goat back
+
+  - id: mutex.enter
+    module: MUTEX
+    tag: concurrency
+    start: a-idle b-idle lock
+    arrow: "=>*"
+    goal: a-crit b-wait
+    hint: Entering consumes the lock, so the other process has to wait
+  - id: mutex.hand-over
+    module: MUTEX
+    tag: concurrency
+    start: a-crit b-idle
+    arrow: "=>*"
+    goal: a-wait b-crit
+    hint: a gives the lock back when it exits
+  - id: mutex.any-critical
+    module: MUTEX
+    tag: concurrency
+    start: a-idle b-wait lock
+    arrow: "=>*"
+    goal: b-crit X:S
+    hint: "X:S matches whatever else is in the state"
+  - id: race.both-critical
+    module: RACE
+    tag: concurrency
+    start: a-idle b-idle free
+    arrow: "=>*"
+    goal: a-crit b-crit busy
+    hint: Looking and entering are two steps here, so both can look before either enters
+  - id: race.from-inside
+    module: RACE
+    tag: concurrency
+    start: a-crit b-idle busy
+    arrow: "=>*"
+    goal: a-crit b-crit X:S
+    hint: b can only look while the state holds free
+
+  - id: forks.eat
+    module: FORKS
+    tag: concurrency
+    start: a-think b-think fork1 fork2
+    arrow: "=>*"
+    goal: b-eat X:S
+    hint: b takes fork2 first
+  - id: forks.deadlock
+    module: FORKS
+    tag: concurrency
+    start: a-think b-think fork1 fork2
+    arrow: =>!
+    goal: X:S
+    hint: "=>! with a bare variable asks for any state where nothing can move, a deadlock"
+  - id: forks.deadlock-later
+    module: FORKS
+    tag: concurrency
+    start: a-eat b-think
+    arrow: =>!
+    goal: X:S
+    hint: Let a finish, then make each one hold a single fork
+
+  - id: channel.deliver
+    module: CHANNEL
+    tag: concurrency
+    start: ready listening
+    arrow: "=>*"
+    goal: sent got
+    hint: Send, receive, confirm
+  - id: channel.lost-message
+    module: CHANNEL
+    tag: concurrency
+    start: waiting lost listening
+    arrow: "=>*"
+    goal: sent got
+    hint: A lost message is sent again
+  - id: channel.lost-ack
+    module: CHANNEL
+    tag: concurrency
+    start: waiting ack got
+    arrow: "=>*"
+    goal: waiting msg got
+    hint: Lose the acknowledgement, and the message goes out twice

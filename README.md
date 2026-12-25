@@ -38,6 +38,8 @@ src/
 │   ├── latex-text/        document markup (sections, emphasis, lists, references) with a small HTML preview (42 items)
 │   ├── lean/              Lean 4: Goal Morph (see a goal before and after, type the tactic; 65 items) and Say it in Lean
 │   │                      (translate an English sentence into a statement; 300 items). Real Lean checks both packs offline
+│   ├── maude/             Maude: Count the matches (50 items), Be the rewriter (53), Reach the state (34) and Find the
+│   │                      matches (35). Real Maude computes the answers in the packs offline
 │   └── typing/            errors block until fixed; English and French top 2000 words plus templates (generated
 │                          from wordfreq, French glosses from Wiktionary) and a French accents pack balanced per character
 ├── ui/                    Keycaps (answer reference), Summary (end of session)
@@ -79,6 +81,16 @@ KEYKATA_MATHLIB=/path/to/your/lean/project
 To make one, follow [Using mathlib4 as a dependency](https://github.com/leanprover-community/mathlib4/wiki/Using-mathlib4-as-a-dependency). The packs were last built with Lean 4.37.
 
 Lean checks that every answer is valid and that the accepted alternatives are equivalent to it. It cannot check that the English sentence says the same thing: `node scripts/lean/build-say.mjs --review pairs.md` also writes a checklist of all pairs for a person to read.
+
+## Rebuilding the Maude packs
+
+The app never runs Maude. A script runs it offline and writes the packs, so do not edit the YAML files in `src/modules/maude/` by hand. It needs [Maude](https://github.com/maude-lang/Maude) 3.5, either on your `PATH` or with its path in the `MAUDE` environment variable, and Node 22.18 or later.
+
+```bash
+node scripts/maude/build.mjs
+```
+
+You can follow the command with `reach`, `rewrite` or `match` to build only that part, and `--list` prints a summary. The sources are `reach.src.yaml`, `rewrite.src.yaml` and `match.src.yaml` in `scripts/maude/`, and the Maude modules they use are in `modules.maude` and `match.modules.maude`. Maude computes every answer, so nobody writes answers by hand. The hints still need a human reader, because Maude cannot check them.
 
 ## Not built yet
 

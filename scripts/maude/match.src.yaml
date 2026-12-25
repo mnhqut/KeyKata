@@ -1,0 +1,126 @@
+# Source of "Count the matches" and "Find the matches". Edit here, then run: node scripts/maude/build.mjs match
+# Items with 1 to 4 matches go into both packs, unless they say find: false. The hint must not give the number.
+version: "1"
+usefulness: { assoc-comm: 95, identity: 90, assoc: 85, free: 80, sorts: 80, nonlinear: 70, comm: 60 }
+items:
+  # free
+  - { id: free.args, module: TERMS, tag: free, pattern: "f(X, Y)", subject: "f(a, b)",
+      hint: "With no attributes, arguments pair up position by position" }
+  - { id: free.whole-subterm, module: TERMS, tag: free, pattern: "f(X, Y)", subject: "f(f(a, b), g(c))",
+      hint: "A variable can stand for a whole subterm, not just a constant" }
+  - { id: free.constant-clash, module: TERMS, tag: free, pattern: "f(a, X)", subject: "f(b, a)",
+      hint: "A constant in the pattern matches only that constant, in that position" }
+  - { id: free.top-only, module: TERMS, tag: free, pattern: "f(X, Y)", subject: "g(f(a, b))",
+      hint: "match compares the whole terms from the top; it does not search inside" }
+  - { id: free.plus, module: TERMS, tag: free, pattern: X + Y, subject: a + b,
+      hint: "Without comm, a plus sign is just a name: left stays left" }
+  - { id: free.plus-constant, module: TERMS, tag: free, pattern: a + X, subject: b + a,
+      hint: "Without comm the arguments of + cannot be swapped" }
+
+  # comm
+  - { id: comm.unordered, module: COUPLE, tag: comm, pattern: X + Y, subject: a + b,
+      hint: "comm lets the two arguments be tried in either order" }
+  - { id: comm.constant, module: COUPLE, tag: comm, pattern: a + X, subject: b + a,
+      hint: "comm can swap the sides to line up a constant" }
+  - { id: comm.same-args, module: COUPLE, tag: comm, pattern: X + Y, subject: a + a,
+      hint: "Orders that give the same substitution are listed only once" }
+  - { id: comm.no-assoc, module: COUPLE, tag: comm, pattern: a + X, subject: (a + b) + c,
+      hint: "comm swaps the two arguments but never regroups brackets" }
+
+  # assoc
+  - id: assoc.two-vars
+    module: WORD
+    tag: assoc
+    pattern: X Y
+    subject: a b c
+    hint: assoc lets the list split at any point, but keeps its order
+  - { id: assoc.three-of-four, module: WORD, tag: assoc, pattern: X Y Z, subject: a b c d,
+      hint: "Choose where to cut the list; every piece must be non-empty" }
+  - { id: assoc.too-few, module: WORD, tag: assoc, pattern: X Y Z, subject: a b,
+      hint: "Without an identity, no variable can be empty" }
+  - { id: assoc.first, module: WORD, tag: assoc, pattern: a X, subject: a b c,
+      hint: "A leading constant is pinned to the front; the variable takes the rest" }
+  - { id: assoc.wrong-order, module: WORD, tag: assoc, pattern: c X, subject: a b c,
+      hint: "assoc does not reorder: a constant written first must come first" }
+  - { id: assoc.middle, module: WORD, tag: assoc, pattern: X b Y, subject: a b a b a,
+      hint: "Try each occurrence of the constant as the dividing point" }
+
+  # sorts
+  - { id: sorts.head, module: ELEMENTS, tag: sorts, pattern: E L, subject: a b c,
+      hint: "E has the element sort, so it takes exactly one element" }
+  - { id: sorts.whole-list, module: ELEMENTS, tag: sorts, pattern: L R, subject: a b c,
+      hint: "Variables of the list sort can take one element or several" }
+  - { id: sorts.anywhere, module: ELEMENTS, tag: sorts, pattern: L E R, subject: a b c,
+      hint: "E is one element, and without an identity L and R cannot be empty" }
+  - { id: sorts.head-single, module: ELEMENTS, tag: sorts, pattern: E L, subject: a,
+      hint: "This list has no identity, so L must hold at least one element" }
+  - { id: sorts.nonzero, module: NUMBERS, tag: sorts, pattern: P, subject: "0",
+      hint: "A variable only takes terms of its own sort or a subsort; P is NzN" }
+  - { id: sorts.supersort, module: NUMBERS, tag: sorts, pattern: N, subject: "0",
+      hint: "Zero is a subsort of N, so an N variable accepts it" }
+  - { id: sorts.successor-zero, module: NUMBERS, tag: sorts, pattern: s P, subject: s 0,
+      hint: "After peeling off one s, what is left must still be non-zero" }
+  - { id: sorts.any-pet, module: PETS, tag: sorts, pattern: P R, subject: tom rex felix,
+      hint: "Cats and dogs are both pets, so P can pick any one of them" }
+  - { id: sorts.only-cats, module: PETS, tag: sorts, pattern: C R, subject: tom rex felix,
+      hint: "C can only pick a Cat; everything else goes into R" }
+
+  # assoc comm
+  - id: bag.two-vars
+    module: BAG
+    tag: assoc-comm
+    pattern: X Y
+    subject: a b c
+    hint: With assoc comm, X can take any part of the bag, but never nothing
+  - { id: assoc-comm.two-of-two, module: BAG, tag: assoc-comm, pattern: X Y, subject: a b,
+      hint: "Order is ignored in the subject, but which variable gets what matters" }
+  - { id: assoc-comm.constant, module: BAG, tag: assoc-comm, pattern: c X, subject: a b c,
+      hint: "comm lets a constant be found anywhere; the variable takes the rest" }
+  - { id: assoc-comm.pick-one, module: PICK, tag: assoc-comm, pattern: E R, subject: a b c,
+      hint: "E picks one element; R gets all the others" }
+  - { id: assoc-comm.repeated, module: PICK, tag: assoc-comm, pattern: E R, subject: a a b,
+      hint: "Picking one copy or another of the same element is the same match" }
+  - { id: assoc-comm.parts-repeated, module: BAG, tag: assoc-comm, pattern: X Y, subject: a a b,
+      hint: "List the different parts X can take; Y is whatever remains" }
+  - { id: assoc-comm.pick-two, module: PICK, tag: assoc-comm, pattern: E F R, subject: a b c,
+      hint: "E and F are different variables, so swapping their values is a new match" }
+  - { id: assoc-comm.lookup, module: STORE, tag: assoc-comm, pattern: (y |-> V) M, subject: (x |-> a) (y |-> b),
+      hint: "A fixed key finds its entry wherever it is; M keeps the other entries" }
+  - { id: assoc-comm.any-entry, module: STORE, tag: assoc-comm, pattern: (K |-> V) M, subject: (x |-> a) (y |-> b) (z |-> a),
+      hint: "With a variable key, any entry can be the one picked out" }
+  - { id: assoc-comm.missing-key, module: STORE, tag: assoc-comm, pattern: (z |-> V) M, subject: (x |-> a) (y |-> b),
+      hint: "A key written in the pattern must be present in the store" }
+  - { id: assoc-comm.message, module: SOUP, tag: assoc-comm, pattern: msg(N) S, subject: obj(a) msg(b) msg(c),
+      hint: "Any one message can be picked from the soup; S keeps everything else" }
+
+  # identity
+  - { id: identity.no-identity, module: ELEMENTS, tag: identity, pattern: X Y, subject: a b,
+      hint: "Without id:, both variables need at least one element" }
+  - { id: identity.two-vars, module: ELEMENTS-NIL, tag: identity, pattern: X Y, subject: a b,
+      hint: "With id: nil, a variable of the list sort may also be empty" }
+  - { id: identity.anywhere, module: ELEMENTS-NIL, tag: identity, pattern: L E R, subject: a b c,
+      hint: "L and R may be nil, so E can be any element, including the ends" }
+  - { id: identity.head-single, module: ELEMENTS-NIL, tag: identity, pattern: E L, subject: a,
+      hint: "With id: nil, the variable for the rest of the list may be empty" }
+  - { id: identity.element-not-empty, module: ELEMENTS-NIL, tag: identity, pattern: E F, subject: a,
+      hint: "nil is a list, not an element, so an element variable cannot take it" }
+  - { id: identity.bag, module: PICK-EMPTY, tag: identity, pattern: X Y, subject: a b,
+      hint: "Each element goes to X or Y, and either one may end up empty" }
+  - { id: identity.pick-last, module: PICK-EMPTY, tag: identity, pattern: E R, subject: a,
+      hint: "With id: empty, the variable for the rest of the bag may be empty" }
+
+  # nonlinear
+  - { id: nonlinear.same-args, module: TERMS, tag: nonlinear, pattern: "f(X, X)", subject: "f(g(a), g(a))",
+      hint: "A repeated variable must get the same term in every place" }
+  - { id: nonlinear.different-args, module: TERMS, tag: nonlinear, pattern: "f(X, X)", subject: "f(a, b)",
+      hint: "One variable cannot stand for two different terms at once" }
+  - { id: nonlinear.doubled-word, module: WORD, tag: nonlinear, pattern: X X, subject: a b a b,
+      hint: "X X needs the list to be some block followed by the same block" }
+  - { id: nonlinear.odd-word, module: WORD, tag: nonlinear, pattern: X X, subject: a b a,
+      hint: "X X needs two identical halves, in the same order" }
+  - { id: nonlinear.bag-halves, module: BAG, tag: nonlinear, pattern: X X, subject: a b b a,
+      hint: "With comm, the two copies of X need not be side by side in the subject" }
+  - { id: nonlinear.duplicate, module: ELEMENTS-NIL, tag: nonlinear, pattern: L E M E R, subject: a b a c b,
+      hint: "Look for each pair of equal elements, not necessarily neighbours" }
+  - { id: nonlinear.delivery, module: SOUP, tag: nonlinear, pattern: msg(N) obj(N) S, subject: obj(a) msg(b) obj(b) msg(a),
+      hint: "The shared name pairs a message with its own receiver only" }

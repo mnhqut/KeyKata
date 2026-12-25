@@ -1,0 +1,110 @@
+fmod WORD is
+  sort L .
+  ops a b c d : -> L .
+  op __ : L L -> L [assoc] .
+  vars X Y Z : L .
+endfm
+
+fmod BAG is
+  sort B .
+  ops a b c : -> B .
+  op __ : B B -> B [assoc comm] .
+  vars X Y Z : B .
+endfm
+
+fmod TERMS is
+  sort T .
+  ops a b c : -> T .
+  op f : T T -> T .
+  op g : T -> T .
+  op _+_ : T T -> T .
+  vars X Y Z : T .
+endfm
+
+fmod COUPLE is
+  sort T .
+  ops a b c : -> T .
+  op _+_ : T T -> T [comm] .
+  vars X Y Z : T .
+endfm
+
+fmod ELEMENTS is
+  sorts E L .
+  subsort E < L .
+  ops a b c d : -> E .
+  op __ : L L -> L [assoc] .
+  vars E F : E .
+  vars L R X Y : L .
+endfm
+
+fmod ELEMENTS-NIL is
+  sorts E L .
+  subsort E < L .
+  ops a b c d : -> E .
+  op nil : -> L .
+  op __ : L L -> L [assoc id: nil] .
+  vars E F : E .
+  vars L M R X Y : L .
+endfm
+
+fmod PICK is
+  sorts E B .
+  subsort E < B .
+  ops a b c : -> E .
+  op __ : B B -> B [assoc comm] .
+  vars E F : E .
+  vars R X Y : B .
+endfm
+
+fmod PICK-EMPTY is
+  sorts E B .
+  subsort E < B .
+  ops a b c : -> E .
+  op empty : -> B .
+  op __ : B B -> B [assoc comm id: empty] .
+  vars E F : E .
+  vars R X Y : B .
+endfm
+
+fmod NUMBERS is
+  sorts Zero NzN N .
+  subsorts Zero NzN < N .
+  op 0 : -> Zero .
+  op s_ : N -> NzN .
+  var N : N .
+  var P : NzN .
+endfm
+
+fmod PETS is
+  sorts Cat Dog Pet Pets .
+  subsorts Cat Dog < Pet < Pets .
+  ops tom felix : -> Cat .
+  op rex : -> Dog .
+  op __ : Pets Pets -> Pets [assoc comm] .
+  var C : Cat .
+  var P : Pet .
+  var R : Pets .
+endfm
+
+fmod STORE is
+  sorts K V S .
+  ops x y z : -> K .
+  ops a b : -> V .
+  op empty : -> S .
+  op _|->_ : K V -> S [prec 30] .
+  op __ : S S -> S [assoc comm id: empty prec 40] .
+  var K : K .
+  var V : V .
+  var M : S .
+endfm
+
+fmod SOUP is
+  sorts Name Thing Soup .
+  subsort Thing < Soup .
+  ops a b c : -> Name .
+  ops obj msg : Name -> Thing .
+  op none : -> Soup .
+  op __ : Soup Soup -> Soup [assoc comm id: none] .
+  var N : Name .
+  var S : Soup .
+endfm

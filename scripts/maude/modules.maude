@@ -1,0 +1,293 @@
+fmod PEANO is
+  sort N .
+  op 0 : -> N .
+  op s_ : N -> N .
+  op _+_ : N N -> N .
+  vars X Y : N .
+  eq [z] : 0 + Y = Y .
+  eq [s] : s X + Y = s (X + Y) .
+endfm
+
+fmod DOUBLE is
+  sort N .
+  op 0 : -> N .
+  op s_ : N -> N .
+  ops double half : N -> N .
+  var X : N .
+  eq [d0] : double(0) = 0 .
+  eq [ds] : double(s X) = s s double(X) .
+  eq [h0] : half(0) = 0 .
+  eq [h1] : half(s 0) = 0 .
+  eq [hs] : half(s s X) = s half(X) .
+endfm
+
+fmod TIMES is
+  sort N .
+  op 0 : -> N .
+  op s_ : N -> N .
+  op _+_ : N N -> N [prec 33] .
+  op _*_ : N N -> N [prec 31] .
+  vars X Y : N .
+  eq [z] : 0 + Y = Y .
+  eq [s] : s X + Y = s (X + Y) .
+  eq [tz] : 0 * Y = 0 .
+  eq [ts] : s X * Y = Y + X * Y .
+endfm
+
+fmod PARITY is
+  sorts N Answer .
+  op 0 : -> N .
+  op s_ : N -> N .
+  ops even odd : N -> Answer .
+  ops yes no : -> Answer .
+  var X : N .
+  eq [e0] : even(0) = yes .
+  eq [es] : even(s X) = odd(X) .
+  eq [o0] : odd(0) = no .
+  eq [os] : odd(s X) = even(X) .
+endfm
+
+fmod LOGIC is
+  sort P .
+  ops T F p q : -> P .
+  op ~_ : P -> P [prec 15] .
+  op _&_ : P P -> P [assoc comm prec 31] .
+  op _v_ : P P -> P [assoc comm prec 33] .
+  var X : P .
+  eq [nt] : ~ T = F .
+  eq [nf] : ~ F = T .
+  eq [nn] : ~ ~ X = X .
+  eq [at] : X & T = X .
+  eq [af] : X & F = F .
+  eq [ot] : X v T = T .
+  eq [of] : X v F = X .
+endfm
+
+fmod REVERSE is
+  sorts E L .
+  subsort E < L .
+  ops a b c : -> E .
+  op nil : -> L .
+  op __ : L L -> L [assoc id: nil] .
+  op rev : L -> L .
+  var X : E .  var Xs : L .
+  eq [stop] : rev(nil) = nil .
+  eq [move] : rev(X Xs) = rev(Xs) X .
+endfm
+
+fmod MIRROR is
+  sort Tree .
+  ops a b c : -> Tree .
+  op [_,_] : Tree Tree -> Tree .
+  op flip : Tree -> Tree .
+  vars X Y : Tree .
+  eq [node] : flip([X, Y]) = [flip(Y), flip(X)] .
+  eq [leaf-a] : flip(a) = a .
+  eq [leaf-b] : flip(b) = b .
+  eq [leaf-c] : flip(c) = c .
+endfm
+
+fmod COLOURS is
+  sorts Colour Set .
+  subsort Colour < Set .
+  ops red green blue : -> Colour .
+  op none : -> Set .
+  op _,_ : Set Set -> Set [assoc comm id: none prec 50] .
+  var C : Colour .
+  eq [dup] : C, C = C .
+endfm
+
+fmod MEMBER is
+  sorts E Bag Answer .
+  subsort E < Bag .
+  ops a b c : -> E .
+  op none : -> Bag .
+  op __ : Bag Bag -> Bag [assoc comm id: none] .
+  op _in_ : E Bag -> Answer [prec 50] .
+  ops yes no : -> Answer .
+  var X : E .  var B : Bag .
+  eq [found] : X in X B = yes .
+  eq [absent] : X in B = no [owise] .
+endfm
+
+fmod CHECK is
+  sorts Zero Pos N Answer .
+  subsorts Zero Pos < N .
+  op 0 : -> Zero .
+  op s_ : N -> Pos .
+  op positive : N -> Answer .
+  op pred : N -> N .
+  ops yes no : -> Answer .
+  var P : Pos .  var X : N .
+  eq [pos] : positive(P) = yes .
+  eq [other] : positive(X) = no [owise] .
+  eq [down] : pred(s X) = X .
+  eq [zero] : pred(0) = 0 .
+endfm
+
+fmod GRADE is
+  pr NAT .
+  sort Grade .
+  ops pass fail top : -> Grade .
+  op grade : Nat -> Grade .
+  var X : Nat .
+  ceq [top] : grade(X) = top if X >= 18 .
+  ceq [pass] : grade(X) = pass if X >= 10 /\ X < 18 .
+  eq [fail] : grade(X) = fail [owise] .
+endfm
+
+fmod BIGGER is
+  pr NAT .
+  sort Pair .
+  op <_,_> : Nat Nat -> Pair .
+  op sorted : Pair -> Pair .
+  vars X Y : Nat .
+  ceq [swap] : sorted(< X, Y >) = < Y, X > if X > Y .
+  ceq [keep] : sorted(< X, Y >) = < X, Y > if X <= Y .
+endfm
+
+fmod FACT is
+  pr NAT .
+  op fact : Nat -> Nat .
+  op sum : Nat -> Nat .
+  var X : Nat .
+  eq [f0] : fact(0) = 1 .
+  eq [fs] : fact(s X) = s X * fact(X) .
+  eq [s0] : sum(0) = 0 .
+  eq [ss] : sum(s X) = s X + sum(X) .
+endfm
+
+mod VENDING is
+  sorts M Coin Item .
+  subsorts Coin Item < M .
+  op null : -> M .
+  op __ : M M -> M [assoc comm id: null] .
+  ops $ q : -> Coin .
+  ops cake apple : -> Item .
+  rl [buy-c] : $ => cake .
+  rl [buy-a] : $ => apple q .
+  rl [change] : q q q q => $ .
+endm
+
+mod BEANS is
+  sort Can .
+  ops b w : -> Can .
+  op __ : Can Can -> Can [assoc comm] .
+  rl [bb] : b b => b .
+  rl [ww] : w w => b .
+  rl [bw] : b w => w .
+endm
+
+mod WORKSHOP is
+  sort Bag .
+  ops wood plank stick stone axe ladder : -> Bag .
+  op __ : Bag Bag -> Bag [assoc comm] .
+  rl [saw] : wood => plank plank .
+  rl [split] : plank => stick stick .
+  rl [axe] : stick plank stone => axe .
+  rl [ladder] : stick stick stick => ladder .
+endm
+
+mod LAMPS is
+  sorts Lamps Lamp .
+  ops on off : -> Lamp .
+  op <_,_,_> : Lamp Lamp Lamp -> Lamps .
+  op not_ : Lamp -> Lamp .
+  vars A B C : Lamp .
+  eq not on = off .
+  eq not off = on .
+  rl [left] : < A, B, C > => < not A, not B, C > .
+  rl [mid] : < A, B, C > => < not A, not B, not C > .
+  rl [right] : < A, B, C > => < A, not B, not C > .
+endm
+
+mod JUGS is
+  pr NAT .
+  sort Jugs .
+  op <_,_> : Nat Nat -> Jugs .
+  vars A B : Nat .
+  rl [fill3] : < A, B > => < 3, B > .
+  rl [fill5] : < A, B > => < A, 5 > .
+  rl [empty3] : < A, B > => < 0, B > .
+  rl [empty5] : < A, B > => < A, 0 > .
+  crl [pour3] : < A, B > => < 0, A + B > if A + B <= 5 .
+  crl [pour3] : < A, B > => < sd(A + B, 5), 5 > if A + B > 5 .
+  crl [pour5] : < A, B > => < A + B, 0 > if A + B <= 3 .
+  crl [pour5] : < A, B > => < 3, sd(A + B, 3) > if A + B > 3 .
+endm
+
+mod RIVER is
+  sorts River Side .
+  ops l r : -> Side .
+  op <_,_,_,_> : Side Side Side Side -> River .
+  op eaten : -> River .
+  op over : Side -> Side .
+  vars F W G C : Side .
+  eq over(l) = r .
+  eq over(r) = l .
+  ceq < F, G, G, C > = eaten if F =/= G .
+  ceq < F, W, G, G > = eaten if F =/= G .
+  rl [alone] : < F, W, G, C > => < over(F), W, G, C > .
+  rl [wolf] : < F, F, G, C > => < over(F), over(F), G, C > .
+  rl [goat] : < F, W, F, C > => < over(F), W, over(F), C > .
+  rl [cabbage] : < F, W, G, F > => < over(F), W, G, over(F) > .
+endm
+
+mod MUTEX is
+  sort S .
+  ops a-idle a-wait a-crit : -> S .
+  ops b-idle b-wait b-crit : -> S .
+  op lock : -> S .
+  op __ : S S -> S [assoc comm] .
+  rl [a-ask] : a-idle => a-wait .
+  rl [a-enter] : a-wait lock => a-crit .
+  rl [a-exit] : a-crit => a-idle lock .
+  rl [b-ask] : b-idle => b-wait .
+  rl [b-enter] : b-wait lock => b-crit .
+  rl [b-exit] : b-crit => b-idle lock .
+endm
+
+mod RACE is
+  sort S .
+  ops a-idle a-ok a-crit : -> S .
+  ops b-idle b-ok b-crit : -> S .
+  ops free busy : -> S .
+  op __ : S S -> S [assoc comm] .
+  rl [a-look] : a-idle free => a-ok free .
+  rl [a-enter] : a-ok free => a-crit busy .
+  rl [a-force] : a-ok busy => a-crit busy .
+  rl [a-exit] : a-crit busy => a-idle free .
+  rl [b-look] : b-idle free => b-ok free .
+  rl [b-enter] : b-ok free => b-crit busy .
+  rl [b-force] : b-ok busy => b-crit busy .
+  rl [b-exit] : b-crit busy => b-idle free .
+endm
+
+mod FORKS is
+  sort S .
+  ops a-think a-holds a-eat : -> S .
+  ops b-think b-holds b-eat : -> S .
+  ops fork1 fork2 : -> S .
+  op __ : S S -> S [assoc comm] .
+  rl [a-take1] : a-think fork1 => a-holds .
+  rl [a-take2] : a-holds fork2 => a-eat .
+  rl [a-done] : a-eat => a-think fork1 fork2 .
+  rl [b-take2] : b-think fork2 => b-holds .
+  rl [b-take1] : b-holds fork1 => b-eat .
+  rl [b-done] : b-eat => b-think fork1 fork2 .
+endm
+
+mod CHANNEL is
+  sort Net .
+  ops ready waiting sent : -> Net .
+  ops listening got : -> Net .
+  ops msg ack lost : -> Net .
+  op __ : Net Net -> Net [assoc comm] .
+  rl [send] : ready => waiting msg .
+  rl [lose] : msg => lost .
+  rl [drop] : ack => lost .
+  rl [retry] : waiting lost => ready .
+  rl [receive] : listening msg => got ack .
+  rl [again] : got msg => got ack .
+  rl [confirm] : waiting ack => sent .
+endm

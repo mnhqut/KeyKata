@@ -54,7 +54,9 @@
   }
   .source {
     font: 1.15rem ui-monospace, monospace;
-    white-space: pre;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-width: 0;
   }
   .source .pressed {
     color: var(--accent);

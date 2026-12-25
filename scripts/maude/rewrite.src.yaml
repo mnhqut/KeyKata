@@ -1,0 +1,341 @@
+# Source of "Be the rewriter". Edit here, then run: node scripts/maude/build.mjs rewrite
+#   kind steps: type every term; result: type only the last one; rule: name the first equation used
+version: "1"
+usefulness:
+  recursion: 95   # equations by cases on 0/s or nil/cons
+  lists: 88       # assoc and id: nil at work
+  sets: 80        # matching modulo assoc, comm and id
+  owise: 78
+  conditions: 76  # ceq
+  sorts: 74       # an equation only fires when the sort fits
+  strategy: 72    # innermost first
+items:
+  - id: peano.zero-one
+    module: PEANO
+    tag: recursion
+    kind: steps
+    term: 0 + s 0
+    hint: "X and Y are variables: Y stands for whatever is to the right of +"
+  - id: peano.one-one
+    module: PEANO
+    tag: recursion
+    kind: steps
+    term: s 0 + s 0
+    hint: Move the s outside, then add zero
+  - id: peano.two-one
+    module: PEANO
+    tag: recursion
+    kind: steps
+    term: s s 0 + s 0
+    hint: Each step takes one s from the left of + and puts it outside
+  - id: peano.one-two
+    module: PEANO
+    tag: recursion
+    kind: steps
+    term: s 0 + s s 0
+    hint: Only the left side decides how many steps it takes
+  - id: peano.three
+    module: PEANO
+    tag: recursion
+    kind: result
+    term: s s 0 + (s 0 + s s 0)
+    hint: No equation removes an s, so count them
+  - id: peano.first-plain
+    module: PEANO
+    tag: recursion
+    kind: rule
+    term: s 0 + 0
+    hint: Compare the left side of + with the left sides of the equations
+  - id: peano.first-nested
+    module: PEANO
+    tag: strategy
+    kind: rule
+    term: s 0 + (0 + s 0)
+    hint: Maude rewrites the arguments of an operator before the operator itself
+  - id: peano.first-left
+    module: PEANO
+    tag: strategy
+    kind: rule
+    term: (s 0 + 0) + (0 + 0)
+    hint: Arguments come first, and the left one before the right one
+
+  - id: double.one
+    module: DOUBLE
+    tag: recursion
+    kind: steps
+    term: double(s 0)
+    hint: One s inside becomes two outside
+  - id: double.two
+    module: DOUBLE
+    tag: recursion
+    kind: steps
+    term: double(s s 0)
+    hint: Repeat until double reaches 0
+  - id: double.half
+    module: DOUBLE
+    tag: recursion
+    kind: steps
+    term: half(s s s 0)
+    hint: half takes two s at a time and drops a single one that is left
+  - id: double.half-double
+    module: DOUBLE
+    tag: recursion
+    kind: result
+    term: half(double(s s 0))
+    hint: Work out the inner function first
+  - id: double.first-inner
+    module: DOUBLE
+    tag: strategy
+    kind: rule
+    term: half(double(s 0))
+    hint: No equation for half matches while its argument is still double(...)
+
+  - id: times.one-one
+    module: TIMES
+    tag: recursion
+    kind: steps
+    term: s 0 * s 0
+    hint: s X * Y is one Y plus X times Y
+  - id: times.zero-first
+    module: TIMES
+    tag: recursion
+    kind: steps
+    term: 0 * s s 0 + s 0
+    hint: "* binds tighter than + here, because its prec is lower"
+  - id: times.two-two
+    module: TIMES
+    tag: recursion
+    kind: result
+    term: s s 0 * s s 0
+    hint: Two times two, written with s
+  - id: times.first-prec
+    module: TIMES
+    tag: strategy
+    kind: rule
+    term: 0 + s 0 * 0
+    hint: "This reads as 0 + (s 0 * 0), and arguments come first"
+
+  - id: parity.even-two
+    module: PARITY
+    tag: recursion
+    kind: steps
+    term: even(s s 0)
+    hint: even and odd call each other, removing one s each time
+  - id: parity.odd-two
+    module: PARITY
+    tag: recursion
+    kind: result
+    term: odd(s s 0)
+    hint: Follow the calls down to 0
+  - id: parity.even-three
+    module: PARITY
+    tag: recursion
+    kind: result
+    term: even(s s s 0)
+    hint: Three switches between even and odd, then a case for 0
+
+  - id: logic.and-true
+    module: LOGIC
+    tag: sets
+    kind: steps
+    term: T & p & T
+    hint: "& is assoc and comm, so X & T finds a T anywhere"
+  - id: logic.double-not
+    module: LOGIC
+    tag: recursion
+    kind: steps
+    term: ~ ~ ~ p
+    hint: Two negations go in one step
+  - id: logic.mixed
+    module: LOGIC
+    tag: sets
+    kind: steps
+    term: ~ T v p
+    hint: "~ binds tightest, so it applies to T only"
+  - id: logic.absorb
+    module: LOGIC
+    tag: sets
+    kind: result
+    term: p & q & ~ T
+    hint: One F is enough to decide the whole conjunction
+  - id: logic.stuck
+    module: LOGIC
+    tag: sets
+    kind: result
+    term: p & (q v F) & T
+    hint: "No equation joins p and q, so they stay"
+
+  - id: reverse.one
+    module: REVERSE
+    tag: lists
+    kind: steps
+    term: rev(a)
+    hint: "a is the list a nil, because nil is the identity"
+  - id: reverse.two
+    module: REVERSE
+    tag: lists
+    kind: steps
+    term: rev(a b)
+    hint: The first element goes to the end
+  - id: reverse.three
+    module: REVERSE
+    tag: lists
+    kind: result
+    term: rev(a b c)
+    hint: Each step moves one element behind the rest
+  - id: reverse.twice
+    module: REVERSE
+    tag: lists
+    kind: result
+    term: rev(rev(b c) a)
+    hint: Do the inner rev first
+  - id: reverse.first
+    module: REVERSE
+    tag: sorts
+    kind: rule
+    term: rev(c)
+    hint: "X has sort E, and nil is not an E, so X must take the element"
+
+  - id: mirror.leaf-pair
+    module: MIRROR
+    tag: recursion
+    kind: steps
+    term: flip([a, b])
+    hint: Swap the two sides and flip each of them
+  - id: mirror.nested
+    module: MIRROR
+    tag: recursion
+    kind: result
+    term: flip([a, [b, c]])
+    hint: The swap happens at every level
+  - id: mirror.twice
+    module: MIRROR
+    tag: strategy
+    kind: result
+    term: flip([flip([a, b]), c])
+    hint: The inner flip is finished before the outer one starts
+
+  - id: colours.dup
+    module: COLOURS
+    tag: sets
+    kind: steps
+    term: red, blue, red
+    hint: "With comm, the two copies do not need to be neighbours"
+  - id: colours.two-dups
+    module: COLOURS
+    tag: sets
+    kind: steps
+    term: red, blue, red, blue
+    hint: One step removes one copy; start with either colour
+  - id: colours.triple
+    module: COLOURS
+    tag: sets
+    kind: result
+    term: green, green, blue, green
+    hint: The equation applies until every colour is there once
+
+  - id: member.present
+    module: MEMBER
+    tag: sets
+    kind: rule
+    term: c in a b c
+    hint: X B can split the bag so that X is any of its elements
+  - id: member.absent
+    module: MEMBER
+    tag: owise
+    kind: rule
+    term: b in a c
+    hint: An owise equation is used only when no other equation applies
+  - id: member.empty
+    module: MEMBER
+    tag: owise
+    kind: rule
+    term: a in none
+    hint: The empty bag has no element for X to take
+  - id: member.only
+    module: MEMBER
+    tag: sets
+    kind: result
+    term: a in a
+    hint: "B can be none, the identity"
+
+  - id: check.positive
+    module: CHECK
+    tag: sorts
+    kind: rule
+    term: positive(s 0)
+    hint: "s_ gives a term of sort Pos, and P has sort Pos"
+  - id: check.zero
+    module: CHECK
+    tag: sorts
+    kind: rule
+    term: positive(0)
+    hint: "0 has sort Zero, so a variable of sort Pos cannot match it"
+  - id: check.pred
+    module: CHECK
+    tag: strategy
+    kind: rule
+    term: positive(pred(s 0))
+    hint: "pred gives sort N, so reduce it before choosing an equation for positive"
+  - id: check.pred-result
+    module: CHECK
+    tag: sorts
+    kind: result
+    term: positive(pred(s 0))
+    hint: "Find what pred gives, then look at its sort"
+
+  - id: grade.top
+    module: GRADE
+    tag: conditions
+    kind: rule
+    term: grade(19)
+    hint: ceq fires only when its condition holds
+  - id: grade.pass
+    module: GRADE
+    tag: conditions
+    kind: rule
+    term: grade(12)
+    hint: "/\\ means that both parts of the condition must hold"
+  - id: grade.edge
+    module: GRADE
+    tag: conditions
+    kind: result
+    term: grade(18)
+    hint: ">= includes the number itself, < does not"
+  - id: grade.fail
+    module: GRADE
+    tag: owise
+    kind: result
+    term: grade(9)
+    hint: Both conditions are false, so the owise equation is used
+  - id: bigger.swap
+    module: BIGGER
+    tag: conditions
+    kind: result
+    term: sorted(< 7, 3 >)
+    hint: "First find X and Y by matching, then test the condition"
+  - id: bigger.equal
+    module: BIGGER
+    tag: conditions
+    kind: rule
+    term: sorted(< 4, 4 >)
+    hint: Test each condition with X and Y both 4
+
+  - id: fact.three
+    module: FACT
+    tag: recursion
+    kind: result
+    term: fact(3)
+    hint: "In NAT, 3 is s 2, so s X matches it with X = 2"
+  - id: fact.sum
+    module: FACT
+    tag: recursion
+    kind: result
+    term: sum(4)
+    hint: "Unfold: 4 plus the sum up to 3, and so on"
+  - id: fact.first
+    module: FACT
+    tag: recursion
+    kind: rule
+    term: fact(1)
+    hint: "1 is s 0, not 0"
