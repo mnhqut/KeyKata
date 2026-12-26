@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { parse } from 'yaml';
 
 const KEY_NAMES: Record<string, string> = { Ctrl: 'Control', '←': 'ArrowLeft', '→': 'ArrowRight', '↑': 'ArrowUp', '↓': 'ArrowDown' };
 
@@ -228,6 +230,65 @@ test('cuisine: Find the Dishes keyboard flow, tag filter, and photo reveal', asy
   await page.keyboard.press('1');
   await page.keyboard.press('Enter');
   await expect(page.locator('.reveal-gallery .photo-card').first()).toBeVisible();
+});
+
+const cocktailYaml = (file: string) => parse(readFileSync(new URL(`../src/modules/cocktail/${file}`, import.meta.url), 'utf8'));
+
+test('cocktails: Build the Drink answered by keyboard only', async ({ page }) => {
+  const { cocktails } = cocktailYaml('cocktails.yaml') as {
+    cocktails: { name: string; ingredients: { name: string; optional?: boolean }[] }[];
+  };
+  await page.goto('/');
+  await selectSkill(page, 'Cocktails', 'Build the Drink');
+  await expect(page.getByRole('button', { name: 'Tags: All (194/194)' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Generate' }).click();
+  const input = page.locator('.answer-input');
+  await expect(input).toBeFocused();
+  const name = (await page.locator('.drink-title').innerText()).trim();
+  const drink = cocktails.find((d) => d.name === name);
+  if (!drink) throw new Error(`No recipe for ${name}`);
+  for (const ingredient of drink.ingredients.filter((i) => !i.optional)) {
+    await page.keyboard.type(ingredient.name);
+    await page.keyboard.press('Enter');
+    await expect(input).toHaveValue('');
+  }
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.banner.ok')).toBeVisible();
+  await expect(page.locator('.reveal-gallery .photo-card').first()).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.banner.ok')).toBeHidden();
+  await expect(input).toHaveValue('');
+  await expect(input).toBeFocused();
+});
+
+test('cocktails: a wrong One Swap Away answer shows both drinks, and Family Sort takes number keys', async ({ page }) => {
+  await page.goto('/');
+  await selectSkill(page, 'Cocktails', 'One Swap Away');
+  await page.getByRole('button', { name: 'Generate' }).click();
+  const input = page.locator('.answer-input');
+  const wrong = page.locator('.banner.wrong');
+  await expect(input).toBeFocused();
+
+  // The round asks for a drink or for ingredients. Neither answer below is in any swap, so both are always wrong,
+  // and each one finds no suggestion in the other kind of round.
+  for (let i = 0; i < 6 && !(await wrong.isVisible()); i++) {
+    await input.fill('Bloody Mary');
+    await input.press('Enter');
+    if (await wrong.isVisible()) break;
+    await input.fill('tomato juice');
+    await input.press('Enter');
+  }
+  await expect(wrong).toBeVisible();
+  await expect(page.locator('.reveal-gallery .photo-card')).toHaveCount(2);
+
+  await selectSkill(page, 'Cocktails', 'Family Template');
+  await page.getByRole('button', { name: 'Sort', exact: true }).click();
+  await page.getByRole('button', { name: 'Generate' }).click();
+  await expect(page.locator('.option-card')).toHaveCount(5);
+  await page.keyboard.press('1');
+  await expect(page.locator('.banner')).toBeVisible();
 });
 
 test('fallacies: Spot the Fallacies and Guard Check keyboard flows', async ({ page }) => {

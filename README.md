@@ -42,6 +42,8 @@ src/
 │   │                      matches (35). Real Maude computes the answers in the packs offline
 │   ├── eventb/            Event-B: Name the PO (36 items), Write the goal (34), Break it (22), Fix the model (30), Say it in
 │   │                      Event-B (81) and Glue it (15). Real Rodin generates and proves the obligations offline
+│   ├── cocktail/          cocktails from memory: Build the Drink, One Swap Away and Family Template (194 drinks; recipes from
+│   │                      the IBA official list and Wikipedia, CC BY-SA 4.0; photos from Wikimedia Commons, credited in the app)
 │   └── typing/            errors block until fixed; English and French top 2000 words plus templates (generated
 │                          from wordfreq, French glosses from Wiktionary) and a French accents pack balanced per character
 ├── ui/                    Keycaps (answer reference), Summary (end of session)

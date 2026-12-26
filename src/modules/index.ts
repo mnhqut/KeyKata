@@ -306,6 +306,27 @@ export const SKILL_LIST: SkillEntry[] = [
     () => import('./cuisine/pack').then((m) => m.cuisinePackData('reveal')),
   ),
   lazyDataSkill(
+    'cocktail-build',
+    'Build the Drink',
+    ['Cocktails', 'Build the Drink'],
+    () => import('./cocktail').then((m) => m.cocktail),
+    () => import('./cocktail/pack').then((m) => m.cocktailPackData('build')),
+  ),
+  lazyDataSkill(
+    'cocktail-swap',
+    'One Swap Away',
+    ['Cocktails', 'One Swap Away'],
+    () => import('./cocktail').then((m) => m.cocktail),
+    () => import('./cocktail/pack').then((m) => m.cocktailPackData('swap')),
+  ),
+  lazyDataSkill(
+    'cocktail-family',
+    'Family Template',
+    ['Cocktails', 'Family Template'],
+    () => import('./cocktail').then((m) => m.cocktail),
+    () => import('./cocktail/pack').then((m) => m.cocktailPackData('family')),
+  ),
+  lazyDataSkill(
     'fallacy-spot',
     'Spot the Fallacies',
     ['Fallacies', 'Spot the Fallacies'],

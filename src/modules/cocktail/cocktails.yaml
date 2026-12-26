@@ -1,0 +1,2926 @@
+# Cocktail recipes: ingredient facts from the IBA official list and Wikipedia (CC BY-SA 4.0). Generated file.
+# Amounts in ml unless "parts" or "amount". Photos: Wikimedia Commons, author and licence in imageCredit.
+cocktails:
+  - id: old-fashioned
+    name: "Old Fashioned"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Whiskey", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ingredients:
+      - {name: "bourbon", role: "spirit", accept: ["bourbon", "rye"], ml: 45}
+      - {name: "sugar", role: "sweetener", amount: "1 cube"}
+      - {name: "angostura bitters", role: "bitters", amount: "few dashes"}
+      - {name: "water", role: "mixer", optional: true, amount: "few dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Whiskey_Old_Fashioned1.jpg/500px-Whiskey_Old_Fashioned1.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Whiskey_Old_Fashioned1.jpg"
+    imageCredit: "Erich Wagner (www.eventografie.de), CC BY-SA 4.0"
+  - id: sazerac
+    name: "Sazerac"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Brandy", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "5:1"
+    ratioOf: ["cognac", "absinthe"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 50}
+      - {name: "absinthe", role: "liqueur", ml: 10}
+      - {name: "sugar", role: "sweetener", amount: "1 cube"}
+      - {name: "peychaud's bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/SazeracCocktail.jpg/500px-SazeracCocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:SazeracCocktail.jpg"
+    imageCredit: "Gtandersson, CC BY 4.0"
+  - id: mint-julep
+    name: "Mint Julep"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Whiskey", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ingredients:
+      - {name: "bourbon", role: "spirit", ml: 60}
+      - {name: "mint", role: "accent", amount: "4 sprigs"}
+      - {name: "sugar", role: "sweetener", amount: "1 tsp"}
+      - {name: "water", role: "mixer", optional: true, amount: "2 tsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mint_Julep_im_Silberbecher.jpg/500px-Mint_Julep_im_Silberbecher.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Mint_Julep_im_Silberbecher.jpg"
+    imageCredit: "Cocktailmarler, CC BY-SA 3.0"
+  - id: toronto
+    name: "Toronto"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Whiskey"]
+    weight: 3
+    source: wiki
+    ratio: "8:1"
+    ratioOf: ["rye", "fernet"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 60}
+      - {name: "fernet", role: "bitter", ml: 7.5}
+      - {name: "sugar", role: "sweetener", amount: "1/4 tsp"}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Toronto_Cocktail_%2813570423424%29.jpg/500px-The_Toronto_Cocktail_%2813570423424%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:The_Toronto_Cocktail_(13570423424).jpg"
+    imageCredit: "Farther Along, CC BY 2.0"
+  - id: pink-gin
+    name: "Pink Gin"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Gin", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", parts: 1}
+      - {name: "water", role: "mixer", optional: true, parts: 1}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+  - id: derby
+    name: "Derby"
+    family: "Old Fashioned"
+    tags: ["Old Fashioned", "Gin", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "peach bitters", role: "bitters", amount: "2 dashes"}
+      - {name: "mint", role: "accent", amount: "2 leaves"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/IBA_Cocktail_Derby_%2828968231993%29.jpg/500px-IBA_Cocktail_Derby_%2828968231993%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:IBA_Cocktail_Derby_(28968231993).jpg"
+    imageCredit: "Michael Styne from Averill Park, NY, USA, CC BY-SA 2.0"
+  - id: dry-martini
+    name: "Dry Martini"
+    aliases: ["Martini"]
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "6:1"
+    ratioOf: ["gin", "dry vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "dry vermouth", role: "wine", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/15-09-26-RalfR-WLC-0084.jpg/500px-15-09-26-RalfR-WLC-0084.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0084.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: vesper
+    name: "Vesper"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "6:2:1"
+    ratioOf: ["gin", "vodka", "lillet blanc"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "vodka", role: "spirit", ml: 15}
+      - {name: "lillet blanc", role: "wine", ml: 7.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/The_Vesper.png/500px-The_Vesper.png"
+    imagePage: "https://commons.wikimedia.org/wiki/File:The_Vesper.png"
+    imageCredit: "Matthias Friedlein (www.augustine-bar.de), CC BY-SA 4.0"
+  - id: martinez
+    name: "Martinez"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["gin", "sweet vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "sweet vermouth", role: "wine", ml: 45}
+      - {name: "maraschino", role: "liqueur", amount: "1 bar spoon"}
+      - {name: "orange bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Martinez_Cocktail.jpg/500px-Martinez_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Martinez_Cocktail.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: tuxedo
+    name: "Tuxedo"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["gin", "dry vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "dry vermouth", role: "wine", ml: 30}
+      - {name: "maraschino", role: "liqueur", amount: "1/2 bar spoon"}
+      - {name: "absinthe", role: "liqueur", amount: "1/4 bar spoon"}
+      - {name: "orange bitters", role: "bitters", amount: "3 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tuxedo_No._2_cocktail.jpg/500px-Tuxedo_No._2_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Tuxedo_No._2_cocktail.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: manhattan
+    name: "Manhattan"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "5:2"
+    ratioOf: ["rye", "sweet vermouth"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 50}
+      - {name: "sweet vermouth", role: "wine", ml: 20}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/A_Manhattan.jpg/500px-A_Manhattan.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:A_Manhattan.jpg"
+    imageCredit: "Graeme Maclean from Glasgow, UK, CC BY 2.0"
+  - id: rob-roy
+    name: "Rob Roy"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "9:5"
+    ratioOf: ["scotch", "sweet vermouth"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 45}
+      - {name: "sweet vermouth", role: "wine", ml: 25}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/15-09-26-RalfR-WLC-0266.jpg/500px-15-09-26-RalfR-WLC-0266.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0266.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: bobby-burns
+    name: "Bobby Burns"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["scotch", "sweet vermouth"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 45}
+      - {name: "sweet vermouth", role: "wine", ml: 45}
+      - {name: "benedictine", role: "liqueur", amount: "3 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Bobby_Burns_cocktail.jpg/500px-Bobby_Burns_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bobby_Burns_cocktail.jpg"
+    imageCredit: "preater, CC BY-SA 2.0"
+  - id: brooklyn
+    name: "Brooklyn"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey"]
+    weight: 3
+    source: wiki
+    ratio: "8:4:1:1"
+    ratioOf: ["rye", "dry vermouth", "maraschino", "amer picon"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 60}
+      - {name: "dry vermouth", role: "wine", ml: 30}
+      - {name: "maraschino", role: "liqueur", ml: 7.5}
+      - {name: "amer picon", role: "bitter", ml: 7.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Brooklyn_cocktail%2C_The_Post_Brewing_Co%2C_Boulder_CO.jpg/500px-Brooklyn_cocktail%2C_The_Post_Brewing_Co%2C_Boulder_CO.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Brooklyn_cocktail,_The_Post_Brewing_Co,_Boulder_CO.jpg"
+    imageCredit: "John Phelan, CC BY-SA 4.0"
+  - id: remember-the-maine
+    name: "Remember the Maine"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "8:3:2:1"
+    ratioOf: ["rye", "sweet vermouth", "cherry liqueur", "absinthe"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 60}
+      - {name: "sweet vermouth", role: "wine", ml: 22.5}
+      - {name: "cherry liqueur", role: "liqueur", ml: 15}
+      - {name: "absinthe", role: "liqueur", ml: 7.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Remember_the_Maine_-_Cocktail.jpg/500px-Remember_the_Maine_-_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Remember_the_Maine_-_Cocktail.jpg"
+    imageCredit: "Adrian Scottow, CC BY-SA 2.0"
+  - id: tipperary
+    name: "Tipperary"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "10:5:3"
+    ratioOf: ["irish whiskey", "sweet vermouth", "green chartreuse"]
+    ingredients:
+      - {name: "irish whiskey", role: "spirit", ml: 50}
+      - {name: "sweet vermouth", role: "wine", ml: 25}
+      - {name: "green chartreuse", role: "liqueur", ml: 15}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+  - id: vieux-carre
+    name: "Vieux Carré"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Brandy", "Whiskey", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1"
+    ratioOf: ["rye", "cognac", "sweet vermouth"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 30}
+      - {name: "cognac", role: "spirit", ml: 30}
+      - {name: "sweet vermouth", role: "wine", ml: 30}
+      - {name: "benedictine", role: "liqueur", amount: "1 bar spoon"}
+      - {name: "peychaud's bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Vieux_Carr%C3%A9_in_Tumbler.jpg/500px-Vieux_Carr%C3%A9_in_Tumbler.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Vieux_Carr%C3%A9_in_Tumbler.jpg"
+    imageCredit: "CocktailStevee, CC BY-SA 4.0"
+  - id: hanky-panky
+    name: "Hanky Panky"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "6:6:1"
+    ratioOf: ["gin", "sweet vermouth", "fernet"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "sweet vermouth", role: "wine", ml: 45}
+      - {name: "fernet", role: "bitter", ml: 7.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hanky_Panky_cocktail.jpg/500px-Hanky_Panky_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Hanky_Panky_cocktail.jpg"
+    imageCredit: "Tim Sackton from Somerville, MA, CC BY-SA 2.0"
+  - id: bijou
+    name: "Bijou"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin"]
+    weight: 3
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["gin", "green chartreuse", "sweet vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", parts: 1}
+      - {name: "green chartreuse", role: "liqueur", parts: 1}
+      - {name: "sweet vermouth", role: "wine", parts: 1}
+      - {name: "orange bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bijou_Cocktail.jpg/500px-Bijou_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bijou_Cocktail.jpg"
+    imageCredit: "Chris Palmer from San Diego, CC BY-SA 2.0"
+  - id: rabo-de-galo
+    name: "Rabo de Galo"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "12:4:3"
+    ratioOf: ["cachaça", "sweet vermouth", "cynar"]
+    ingredients:
+      - {name: "cachaça", role: "spirit", ml: 60}
+      - {name: "sweet vermouth", role: "wine", ml: 20}
+      - {name: "cynar", role: "bitter", ml: 15}
+      - {name: "angostura bitters", role: "bitters", optional: true, amount: "2 dashes"}
+  - id: el-presidente
+    name: "El Presidente"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Rum & Cachaça"]
+    weight: 3
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["white rum", "blanc vermouth"]
+    ingredients:
+      - {name: "white rum", role: "spirit", parts: 1}
+      - {name: "blanc vermouth", role: "wine", parts: 1}
+      - {name: "orange curaçao", role: "liqueur", amount: "1 tsp"}
+      - {name: "grenadine", role: "sweetener", amount: "1/2 tsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/El_Presidente_Cocktail.jpg/500px-El_Presidente_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:El_Presidente_Cocktail.jpg"
+    imageCredit: "Cocktailmarler, CC BY-SA 4.0"
+  - id: corpse-reviver-no-1
+    name: "Corpse Reviver No. 1"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Brandy", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "2:1:1"
+    ratioOf: ["cognac", "calvados", "sweet vermouth"]
+    ingredients:
+      - {name: "cognac", role: "spirit", parts: 2}
+      - {name: "calvados", role: "spirit", parts: 1}
+      - {name: "sweet vermouth", role: "wine", parts: 1}
+  - id: old-etonian
+    name: "Old Etonian"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin"]
+    weight: 1
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["gin", "lillet blanc"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lillet blanc", role: "wine", ml: 45}
+      - {name: "orange bitters", role: "bitters", amount: "2 dashes"}
+      - {name: "crème de noyaux", role: "liqueur", amount: "2 dashes"}
+  - id: up-to-date
+    name: "Up to Date"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey"]
+    weight: 1
+    source: wiki
+    ratio: "5:5:1"
+    ratioOf: ["rye", "dry sherry", "grand marnier"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 37.5}
+      - {name: "dry sherry", role: "wine", ml: 37.5}
+      - {name: "grand marnier", role: "liqueur", ml: 7.5}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Up_to_Date_cocktail_%28unedited%29.jpg/500px-Up_to_Date_cocktail_%28unedited%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Up_to_Date_cocktail_(unedited).jpg"
+    imageCredit: "SamHolt6, CC BY-SA 4.0"
+  - id: chrysanthemum
+    name: "Chrysanthemum"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "2:1"
+    ratioOf: ["dry vermouth", "benedictine"]
+    ingredients:
+      - {name: "dry vermouth", role: "wine", ml: 45}
+      - {name: "benedictine", role: "liqueur", ml: 22.5}
+      - {name: "absinthe", role: "liqueur", amount: "2-3 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Chrysanthemum_cocktail.jpg/500px-Chrysanthemum_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Chrysanthemum_cocktail.jpg"
+    imageCredit: "popvoid, CC BY 2.0"
+  - id: rose
+    name: "Rose"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Brandy", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ratio: "2:1"
+    ratioOf: ["dry vermouth", "kirsch"]
+    ingredients:
+      - {name: "dry vermouth", role: "wine", ml: 40}
+      - {name: "kirsch", role: "spirit", ml: 20}
+      - {name: "strawberry syrup", role: "sweetener", amount: "3 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Rose_%28cocktail%29.jpg/500px-Rose_%28cocktail%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Rose_(cocktail).jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: bronx
+    name: "Bronx"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin"]
+    weight: 3
+    source: wiki
+    ratio: "6:3:2:3"
+    ratioOf: ["gin", "sweet vermouth", "dry vermouth", "orange juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "sweet vermouth", role: "wine", ml: 15}
+      - {name: "dry vermouth", role: "wine", ml: 10}
+      - {name: "orange juice", role: "juice", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Bronx_%28cocktail%29.jpg/500px-Bronx_%28cocktail%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bronx_(cocktail).jpg"
+    imageCredit: "Stuart Webster, CC BY 2.0"
+  - id: queens
+    name: "Queens"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin"]
+    weight: 1
+    source: wiki
+    ratio: "6:3:3:4"
+    ratioOf: ["gin", "sweet vermouth", "dry vermouth", "pineapple juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", parts: 6}
+      - {name: "sweet vermouth", role: "wine", parts: 3}
+      - {name: "dry vermouth", role: "wine", parts: 3}
+      - {name: "pineapple juice", role: "juice", parts: 4}
+  - id: damn-the-weather
+    name: "Damn the Weather"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Gin"]
+    weight: 1
+    source: wiki
+    ratio: "4:2:2:1"
+    ratioOf: ["gin", "sweet vermouth", "orange juice", "triple sec"]
+    ingredients:
+      - {name: "gin", role: "spirit", parts: 4}
+      - {name: "sweet vermouth", role: "wine", parts: 2}
+      - {name: "orange juice", role: "juice", parts: 2}
+      - {name: "triple sec", role: "liqueur", accept: ["triple sec", "orange curaçao"], parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Damn_the_weather_cocktail.jpg/500px-Damn_the_weather_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Damn_the_weather_cocktail.jpg"
+    imageCredit: "Kenneth C. Zirkel, CC BY-SA 4.0"
+  - id: blood-and-sand
+    name: "Blood and Sand"
+    family: "Martini & Manhattan"
+    tags: ["Martini & Manhattan", "Whiskey", "Equal Parts"]
+    weight: 4
+    source: wiki
+    ratio: "1:1:1:1"
+    ratioOf: ["scotch", "sweet vermouth", "cherry liqueur", "orange juice"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 22.5}
+      - {name: "sweet vermouth", role: "wine", ml: 22.5}
+      - {name: "cherry liqueur", role: "liqueur", ml: 22.5}
+      - {name: "orange juice", role: "juice", ml: 22.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/VTR_-_Blood_and_Sand.jpg/500px-VTR_-_Blood_and_Sand.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:VTR_-_Blood_and_Sand.jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: negroni
+    name: "Negroni"
+    family: "Negroni"
+    tags: ["Negroni", "Gin", "IBA", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "1:1:1"
+    ratioOf: ["gin", "campari", "sweet vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "campari", role: "bitter", ml: 30}
+      - {name: "sweet vermouth", role: "wine", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/C%C3%B3ctel_Negroni_Campari.jpg/500px-C%C3%B3ctel_Negroni_Campari.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:C%C3%B3ctel_Negroni_Campari.jpg"
+    imageCredit: "Desdealbert00, CC BY-SA 4.0"
+  - id: boulevardier
+    name: "Boulevardier"
+    family: "Negroni"
+    tags: ["Negroni", "Whiskey", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "3:2:2"
+    ratioOf: ["bourbon", "campari", "sweet vermouth"]
+    ingredients:
+      - {name: "bourbon", role: "spirit", accept: ["bourbon", "rye"], ml: 45}
+      - {name: "campari", role: "bitter", ml: 30}
+      - {name: "sweet vermouth", role: "wine", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/VTR_Happy_Hour_-_Boulevardier.jpg/500px-VTR_Happy_Hour_-_Boulevardier.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:VTR_Happy_Hour_-_Boulevardier.jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: old-pal
+    name: "Old Pal"
+    family: "Negroni"
+    tags: ["Negroni", "Whiskey", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["rye", "campari", "dry vermouth"]
+    ingredients:
+      - {name: "rye", role: "spirit", parts: 1}
+      - {name: "campari", role: "bitter", parts: 1}
+      - {name: "dry vermouth", role: "wine", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Old_Pal_cocktails.jpg/500px-Old_Pal_cocktails.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Old_Pal_cocktails.jpg"
+    imageCredit: "Patrick Truby, CC BY-SA 2.0"
+  - id: cardinale
+    name: "Cardinale"
+    family: "Negroni"
+    tags: ["Negroni", "Gin", "IBA", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "4:1:2"
+    ratioOf: ["gin", "campari", "dry vermouth"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 40}
+      - {name: "campari", role: "bitter", ml: 10}
+      - {name: "dry vermouth", role: "wine", ml: 20}
+  - id: americano
+    name: "Americano"
+    family: "Negroni"
+    tags: ["Negroni", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["campari", "sweet vermouth"]
+    ingredients:
+      - {name: "campari", role: "bitter", ml: 30}
+      - {name: "sweet vermouth", role: "wine", ml: 30}
+      - {name: "soda water", role: "mixer", amount: "splash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Americano_cocktail_at_Nightwood_Restaurant.jpg/500px-Americano_cocktail_at_Nightwood_Restaurant.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Americano_cocktail_at_Nightwood_Restaurant.jpg"
+    imageCredit: "Conrad and Peter, CC BY 2.0"
+  - id: daiquiri
+    name: "Daiquiri"
+    family: "Sour"
+    tags: ["Sour", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "3:1"
+    ratioOf: ["white rum", "lime juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 60}
+      - {name: "lime juice", role: "citrus", ml: 20}
+      - {name: "sugar", role: "sweetener", amount: "2 bar spoons"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Classic_Daiquiri_in_Cocktail_Glass.jpg/500px-Classic_Daiquiri_in_Cocktail_Glass.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Classic_Daiquiri_in_Cocktail_Glass.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: whiskey-sour
+    name: "Whiskey Sour"
+    family: "Sour"
+    tags: ["Sour", "Whiskey", "IBA", "Egg", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "9:5:4"
+    ratioOf: ["bourbon", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "bourbon", role: "spirit", ml: 45}
+      - {name: "lemon juice", role: "citrus", ml: 25}
+      - {name: "sugar", role: "sweetener", ml: 20}
+      - {name: "egg white", role: "rich", optional: true, amount: "few drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Whiskey_Sour.jpg/500px-Whiskey_Sour.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Whiskey_Sour.jpg"
+    imageCredit: "Jgilgamesh, CC BY-SA 3.0"
+  - id: new-york-sour
+    name: "New York Sour"
+    family: "Sour"
+    tags: ["Sour", "Whiskey", "IBA", "Egg"]
+    weight: 3
+    source: iba
+    ratio: "8:4:3:2"
+    ratioOf: ["rye", "lemon juice", "sugar", "red wine"]
+    ingredients:
+      - {name: "rye", role: "spirit", accept: ["rye", "bourbon"], ml: 60}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 22.5}
+      - {name: "egg white", role: "rich", amount: "few drops"}
+      - {name: "red wine", role: "wine", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/New_York_Sour.jpg/500px-New_York_Sour.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:New_York_Sour.jpg"
+    imageCredit: "Erich Wagner (www.eventografie.de), CC BY-SA 4.0"
+  - id: pisco-sour
+    name: "Pisco Sour"
+    family: "Sour"
+    tags: ["Sour", "Brandy", "IBA", "Egg"]
+    weight: 5
+    source: iba
+    ratio: "6:3:2"
+    ratioOf: ["pisco", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "pisco", role: "spirit", ml: 60}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 20}
+      - {name: "egg white", role: "rich", amount: "1"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Pisco_sour_20100613b.JPG/500px-Pisco_sour_20100613b.JPG"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pisco_sour_20100613b.JPG"
+    imageCredit: "Dtarazona, CC BY-SA 4.0"
+  - id: amaretto-sour
+    name: "Amaretto Sour"
+    family: "Sour"
+    tags: ["Sour", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "1:2"
+    ratioOf: ["amaretto", "sour mix"]
+    ingredients:
+      - {name: "amaretto", role: "liqueur", ml: 45}
+      - {name: "sour mix", role: "citrus", ml: 90}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/VTR_amaretto_sour.jpg/500px-VTR_amaretto_sour.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:VTR_amaretto_sour.jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: trinidad-sour
+    name: "Trinidad Sour"
+    family: "Sour"
+    tags: ["Sour", "Whiskey", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "6:4:3:2"
+    ratioOf: ["angostura bitters", "orgeat", "lemon juice", "rye"]
+    ingredients:
+      - {name: "angostura bitters", role: "bitters", ml: 45}
+      - {name: "orgeat", role: "sweetener", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "rye", role: "spirit", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/VTR_-_Trinidad_Sour_%2818045674468%29.jpg/500px-VTR_-_Trinidad_Sour_%2818045674468%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:VTR_-_Trinidad_Sour_(18045674468).jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: tommys-margarita
+    name: "Tommy's Margarita"
+    family: "Sour"
+    tags: ["Sour", "Tequila & Mezcal", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "2:1:1"
+    ratioOf: ["tequila", "lime juice", "agave syrup"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 60}
+      - {name: "lime juice", role: "citrus", ml: 30}
+      - {name: "agave syrup", role: "sweetener", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/TommysMargarita.jpg/500px-TommysMargarita.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:TommysMargarita.jpg"
+    imageCredit: "Rick Audet, CC BY 2.0"
+  - id: bees-knees
+    name: "Bee's Knees"
+    family: "Sour"
+    tags: ["Sour", "Gin", "IBA"]
+    weight: 3
+    source: iba
+    ratio: "7:3:3"
+    ratioOf: ["gin", "lemon juice", "orange juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 52.5}
+      - {name: "honey syrup", role: "sweetener", amount: "2 tsp"}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "orange juice", role: "juice", ml: 22.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Bee%27s_Knees.jpg/500px-Bee%27s_Knees.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bee%27s_Knees.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: penicillin
+    name: "Penicillin"
+    family: "Sour"
+    tags: ["Sour", "Whiskey", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "8:1:3:3"
+    ratioOf: ["scotch", "islay scotch", "lemon juice", "honey syrup"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 60}
+      - {name: "islay scotch", role: "spirit", ml: 7.5}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "honey syrup", role: "sweetener", ml: 22.5}
+      - {name: "ginger", role: "accent", amount: "2-3 slices"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/The_Spotted_Owl_-_Penicillin.jpg/500px-The_Spotted_Owl_-_Penicillin.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:The_Spotted_Owl_-_Penicillin.jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: south-side
+    name: "South Side"
+    family: "Sour"
+    tags: ["Sour", "Gin", "IBA", "Egg"]
+    weight: 3
+    source: iba
+    ratio: "4:2:1"
+    ratioOf: ["gin", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 15}
+      - {name: "mint", role: "accent", amount: "5-6 leaves"}
+      - {name: "egg white", role: "rich", optional: true, amount: "few drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/The_Southside_-_kind_of_a_gin_mojito.jpg/500px-The_Southside_-_kind_of_a_gin_mojito.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:The_Southside_-_kind_of_a_gin_mojito.jpg"
+    imageCredit: "davidgiesberg, CC BY 2.0"
+  - id: gin-basil-smash
+    name: "Gin Basil Smash"
+    family: "Sour"
+    tags: ["Sour", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "8:3:3"
+    ratioOf: ["gin", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "sugar", role: "sweetener", ml: 22.5}
+      - {name: "basil", role: "accent", amount: "10 leaves"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Gin_Basil_Smash.jpg/500px-Gin_Basil_Smash.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Gin_Basil_Smash.jpg"
+    imageCredit: "Erich Wagner (www.eventografie.de), CC BY-SA 4.0"
+  - id: gimlet
+    name: "Gimlet"
+    family: "Sour"
+    tags: ["Sour", "Gin", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", amount: "2-4 parts"}
+      - {name: "lime cordial", role: "citrus", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Gimlet_cocktail.jpg/500px-Gimlet_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Gimlet_cocktail.jpg"
+    imageCredit: "The Delicious Life, CC BY 2.0"
+  - id: caipirinha
+    name: "Caipirinha"
+    family: "Sour"
+    tags: ["Sour", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ingredients:
+      - {name: "cachaça", role: "spirit", ml: 60}
+      - {name: "lime", role: "citrus", amount: "1"}
+      - {name: "sugar", role: "sweetener", amount: "4 tsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Caipirinha_with_lime.jpg/500px-Caipirinha_with_lime.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Caipirinha_with_lime.jpg"
+    imageCredit: "rawpixel.com, CC0"
+  - id: caipiroska
+    name: "Caipiroska"
+    family: "Sour"
+    tags: ["Sour", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 60}
+      - {name: "lime", role: "citrus", amount: "1/2"}
+      - {name: "sugar", role: "sweetener", amount: "2 tsp"}
+  - id: canchanchara
+    name: "Canchánchara"
+    family: "Sour"
+    tags: ["Sour", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "4:1:1"
+    ratioOf: ["cuban aguardiente", "lime juice", "honey syrup"]
+    ingredients:
+      - {name: "cuban aguardiente", role: "spirit", ml: 60}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "honey syrup", role: "sweetener", ml: 15}
+      - {name: "water", role: "mixer", optional: true, ml: 50}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Canchanchara.jpg/500px-Canchanchara.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Canchanchara.jpg"
+    imageCredit: "Miriam Gómez Blanes, CC BY 2.0"
+  - id: clover-club
+    name: "Clover Club"
+    family: "Sour"
+    tags: ["Sour", "Gin", "IBA", "Egg"]
+    weight: 4
+    source: iba
+    ratio: "3:1:1"
+    ratioOf: ["gin", "lemon juice", "raspberry syrup"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "raspberry syrup", role: "sweetener", ml: 15}
+      - {name: "egg white", role: "rich", amount: "few drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/15-09-26-RalfR-WLC-0126.jpg/500px-15-09-26-RalfR-WLC-0126.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0126.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: pink-lady
+    name: "Pink Lady"
+    family: "Sour"
+    tags: ["Sour", "Gin", "Egg", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "grenadine", role: "sweetener", amount: "4 dashes"}
+      - {name: "egg white", role: "rich", amount: "1"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Pink_Lady_with_a_twist_of_lime%2C_in_a_cocktail_glass.jpg/500px-Pink_Lady_with_a_twist_of_lime%2C_in_a_cocktail_glass.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pink_Lady_with_a_twist_of_lime,_in_a_cocktail_glass.jpg"
+    imageCredit: "WxMom, CC BY-SA 2.0"
+  - id: bacardi-cocktail
+    name: "Bacardi Cocktail"
+    family: "Sour"
+    tags: ["Sour", "Rum & Cachaça", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "9:4:2"
+    ratioOf: ["white rum", "lime juice", "grenadine"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 20}
+      - {name: "grenadine", role: "sweetener", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bacardi_cocktail.jpg/500px-Bacardi_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bacardi_cocktail.jpg"
+    imageCredit: "Luigi Manzo, CC BY 3.0"
+  - id: jack-rose
+    name: "Jack Rose"
+    family: "Sour"
+    tags: ["Sour", "Brandy", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "8:2:1"
+    ratioOf: ["applejack", "lemon juice", "grenadine"]
+    ingredients:
+      - {name: "applejack", role: "spirit", parts: 8}
+      - {name: "lemon juice", role: "citrus", accept: ["lemon juice", "lime juice"], parts: 2}
+      - {name: "grenadine", role: "sweetener", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/15-09-26-RalfR-WLC-0259.jpg/500px-15-09-26-RalfR-WLC-0259.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0259.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: ward-8
+    name: "Ward 8"
+    family: "Sour"
+    tags: ["Sour", "Whiskey"]
+    weight: 2
+    source: wiki
+    ratio: "4:1:1"
+    ratioOf: ["rye", "lemon juice", "orange juice"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 60}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "orange juice", role: "juice", ml: 15}
+      - {name: "grenadine", role: "sweetener", amount: "1 tsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ward_8_cocktail.jpg/500px-Ward_8_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Ward_8_cocktail.jpg"
+    imageCredit: "CApitol3 (talk)Jim Hood, CC BY-SA 3.0"
+  - id: ve-n-to
+    name: "Ve.n.to"
+    family: "Sour"
+    tags: ["Sour", "Brandy", "IBA", "Egg"]
+    weight: 1
+    source: iba
+    ratio: "6:3:2:2"
+    ratioOf: ["grappa", "lemon juice", "honey syrup", "chamomile cordial"]
+    ingredients:
+      - {name: "grappa", role: "spirit", ml: 45}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "honey syrup", role: "sweetener", ml: 15}
+      - {name: "chamomile cordial", role: "sweetener", ml: 15}
+      - {name: "egg white", role: "rich", optional: true, amount: "few drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Ve.n.to_cocktail.jpg/500px-Ve.n.to_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Ve.n.to_cocktail.jpg"
+    imageCredit: "Jonsico, CC BY-SA 4.0"
+  - id: spicy-fifty
+    name: "Spicy Fifty"
+    family: "Sour"
+    tags: ["Sour", "Vodka", "IBA"]
+    weight: 1
+    source: iba
+    ratio: "10:3:3:2"
+    ratioOf: ["vanilla vodka", "elderflower cordial", "lime juice", "honey syrup"]
+    ingredients:
+      - {name: "vanilla vodka", role: "spirit", ml: 50}
+      - {name: "elderflower cordial", role: "sweetener", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "honey syrup", role: "sweetener", ml: 10}
+      - {name: "chili", role: "accent", amount: "2 slices"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Spicy_Fifty.jpg/500px-Spicy_Fifty.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Spicy_Fifty.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: margarita
+    name: "Margarita"
+    family: "Daisy"
+    tags: ["Daisy", "Tequila & Mezcal", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "10:4:3"
+    ratioOf: ["tequila", "triple sec", "lime juice"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 50}
+      - {name: "triple sec", role: "liqueur", ml: 20}
+      - {name: "lime juice", role: "citrus", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/MargaritaReal.jpg/500px-MargaritaReal.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:MargaritaReal.jpg"
+    imageCredit: "Akke Monasso, CC BY-SA 3.0"
+  - id: grand-margarita
+    name: "Grand Margarita"
+    family: "Daisy"
+    tags: ["Daisy", "Tequila & Mezcal", "IBA", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "3:2:1"
+    ratioOf: ["tequila", "grand marnier", "lime juice"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 45}
+      - {name: "grand marnier", role: "liqueur", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 15}
+  - id: sidecar
+    name: "Sidecar"
+    family: "Daisy"
+    tags: ["Daisy", "Brandy", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "5:2:2"
+    ratioOf: ["cognac", "triple sec", "lemon juice"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 50}
+      - {name: "triple sec", role: "liqueur", ml: 20}
+      - {name: "lemon juice", role: "citrus", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Sidecar-cocktail.jpg/500px-Sidecar-cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Sidecar-cocktail.jpg"
+    imageCredit: "Evan Swigart from Chicago, USA, CC BY 2.0"
+  - id: white-lady
+    name: "White Lady"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "4:3:2"
+    ratioOf: ["gin", "triple sec", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 40}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/White_Lady_-_Beefeater_gin%2C_Cointreau%2C_fresh_lemon_juice_%2812403540403%29.jpg/500px-White_Lady_-_Beefeater_gin%2C_Cointreau%2C_fresh_lemon_juice_%2812403540403%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:White_Lady_-_Beefeater_gin,_Cointreau,_fresh_lemon_juice_(12403540403).jpg"
+    imageCredit: "City Foodsters, CC BY 2.0"
+  - id: between-the-sheets
+    name: "Between the Sheets"
+    family: "Daisy"
+    tags: ["Daisy", "Brandy", "Rum & Cachaça", "IBA"]
+    weight: 3
+    source: iba
+    ratio: "3:3:3:2"
+    ratioOf: ["white rum", "cognac", "triple sec", "lemon juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 30}
+      - {name: "cognac", role: "spirit", ml: 30}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Between_The_Sheets_Cocktail.jpg/500px-Between_The_Sheets_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Between_The_Sheets_Cocktail.jpg"
+    imageCredit: "Zach, CC BY-SA 4.0"
+  - id: kamikaze
+    name: "Kamikaze"
+    family: "Daisy"
+    tags: ["Daisy", "Vodka", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["vodka", "triple sec", "lime juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 30}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kamikaze-cocktail.jpg/500px-Kamikaze-cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Kamikaze-cocktail.jpg"
+    imageCredit: "Bevvy, CC BY-SA 3.0"
+  - id: lemon-drop-martini
+    name: "Lemon Drop Martini"
+    aliases: ["Lemon Drop"]
+    family: "Daisy"
+    tags: ["Daisy", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "6:4:3"
+    ratioOf: ["vodka", "triple sec", "lemon juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 30}
+      - {name: "triple sec", role: "liqueur", ml: 20}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lemon_Drop_cocktails.jpg/500px-Lemon_Drop_cocktails.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Lemon_Drop_cocktails.jpg"
+    imageCredit: "Schezar from New York City, USA, CC BY 2.0"
+  - id: cosmopolitan
+    name: "Cosmopolitan"
+    aliases: ["Cosmo"]
+    family: "Daisy"
+    tags: ["Daisy", "Vodka", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "8:3:3:6"
+    ratioOf: ["citron vodka", "triple sec", "lime juice", "cranberry juice"]
+    ingredients:
+      - {name: "citron vodka", role: "spirit", ml: 40}
+      - {name: "triple sec", role: "liqueur", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "cranberry juice", role: "juice", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Cosmopolitan_%285076906532%29.jpg/500px-Cosmopolitan_%285076906532%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cosmopolitan_(5076906532).jpg"
+    imageCredit: "TheCulinaryGeek from Chicago, USA, CC BY 2.0"
+  - id: appletini
+    name: "Appletini"
+    family: "Daisy"
+    tags: ["Daisy", "Brandy", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "3:1:1"
+    ratioOf: ["vodka", "apple schnapps", "triple sec"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 45}
+      - {name: "apple schnapps", role: "liqueur", accept: ["apple schnapps", "calvados"], ml: 15}
+      - {name: "triple sec", role: "liqueur", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Appletini.jpg/500px-Appletini.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Appletini.jpg"
+    imageCredit: "Jessica Merz from Novato, USA, CC BY 2.0"
+  - id: breakfast-martini
+    name: "Breakfast Martini"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 50}
+      - {name: "triple sec", role: "liqueur", ml: 18.75}
+      - {name: "lemon juice", role: "citrus", ml: 18.75}
+      - {name: "orange marmalade", role: "sweetener", amount: "1 spoon"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Breakfast_Martini.jpg/500px-Breakfast_Martini.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Breakfast_Martini.jpg"
+    imageCredit: "popvoid, CC BY 2.0"
+  - id: corpse-reviver-no-2
+    name: "Corpse Reviver No. 2"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1:1"
+    ratioOf: ["gin", "triple sec", "lillet blanc", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "lillet blanc", role: "wine", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "absinthe", role: "liqueur", amount: "1 dash"}
+  - id: pegu-club
+    name: "Pegu Club"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 3
+    source: wiki
+    ratio: "2:1"
+    ratioOf: ["gin", "orange curaçao"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "orange curaçao", role: "liqueur", ml: 22.5}
+      - {name: "lime juice", role: "citrus", amount: "1 tsp"}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+      - {name: "orange bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Pegu_Club_cocktail.jpg/500px-Pegu_Club_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pegu_Club_cocktail.jpg"
+    imageCredit: "Paxsimius, CC BY-SA 4.0"
+  - id: japanese-slipper
+    name: "Japanese Slipper"
+    family: "Daisy"
+    tags: ["Daisy", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["midori", "triple sec", "lemon juice"]
+    ingredients:
+      - {name: "midori", role: "liqueur", ml: 30}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Japanese_slipper.jpg/500px-Japanese_slipper.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Japanese_slipper.jpg"
+    imageCredit: "Luigi Manzo, CC BY 3.0"
+  - id: brandy-crusta
+    name: "Brandy Crusta"
+    family: "Daisy"
+    tags: ["Daisy", "Brandy", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "7:1:2"
+    ratioOf: ["brandy", "maraschino", "lemon juice"]
+    ingredients:
+      - {name: "brandy", role: "spirit", ml: 52.5}
+      - {name: "maraschino", role: "liqueur", ml: 7.5}
+      - {name: "orange curaçao", role: "liqueur", amount: "1 bar spoon"}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "sugar", role: "sweetener", amount: "1 bar spoon"}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/15-09-26-RalfR-WLC-0306.jpg/500px-15-09-26-RalfR-WLC-0306.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0306.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: aviation
+    name: "Aviation"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "3:1:1"
+    ratioOf: ["gin", "maraschino", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "maraschino", role: "liqueur", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "crème de violette", role: "liqueur", amount: "1 bar spoon"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Aviation_Cocktail.jpg/500px-Aviation_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Aviation_Cocktail.jpg"
+    imageCredit: "Bskinner112 at English Wikipedia, Public domain"
+  - id: casino
+    name: "Casino"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "4:1:1"
+    ratioOf: ["gin", "maraschino", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 40}
+      - {name: "maraschino", role: "liqueur", ml: 10}
+      - {name: "lemon juice", role: "citrus", ml: 10}
+      - {name: "orange bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Casino_Cocktail_%289120690108%29.jpg/500px-Casino_Cocktail_%289120690108%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Casino_Cocktail_(9120690108).jpg"
+    imageCredit: "Adrian Scottow from London, England, CC BY-SA 2.0"
+  - id: last-word
+    name: "Last Word"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA", "Equal Parts"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1:1"
+    ratioOf: ["gin", "green chartreuse", "maraschino", "lime juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 22.5}
+      - {name: "green chartreuse", role: "liqueur", ml: 22.5}
+      - {name: "maraschino", role: "liqueur", ml: 22.5}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/The_Last_Word_cocktail_raised.jpg/500px-The_Last_Word_cocktail_raised.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:The_Last_Word_cocktail_raised.jpg"
+    imageCredit: "Don LaVange, CC BY-SA 2.0"
+  - id: naked-and-famous
+    name: "Naked and Famous"
+    family: "Daisy"
+    tags: ["Daisy", "Tequila & Mezcal", "IBA", "Equal Parts"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1:1"
+    ratioOf: ["mezcal", "yellow chartreuse", "aperol", "lime juice"]
+    ingredients:
+      - {name: "mezcal", role: "spirit", ml: 22.5}
+      - {name: "yellow chartreuse", role: "liqueur", ml: 22.5}
+      - {name: "aperol", role: "bitter", ml: 22.5}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Naked_and_Famous_cocktail.jpg/500px-Naked_and_Famous_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Naked_and_Famous_cocktail.jpg"
+    imageCredit: "Rascalisimo, CC BY 4.0"
+  - id: paper-plane
+    name: "Paper Plane"
+    family: "Daisy"
+    tags: ["Daisy", "Whiskey", "IBA", "Equal Parts"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1:1"
+    ratioOf: ["bourbon", "amaro nonino", "aperol", "lemon juice"]
+    ingredients:
+      - {name: "bourbon", role: "spirit", ml: 30}
+      - {name: "amaro nonino", role: "bitter", ml: 30}
+      - {name: "aperol", role: "bitter", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Taub_Family_Outpost_-_June_11_2021_-_Sarah_Stierch_02.jpg/500px-Taub_Family_Outpost_-_June_11_2021_-_Sarah_Stierch_02.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Taub_Family_Outpost_-_June_11_2021_-_Sarah_Stierch_02.jpg"
+    imageCredit: "Missvain, CC BY 4.0"
+  - id: hemingway-special
+    name: "Hemingway Special"
+    aliases: ["Hemingway Daiquiri"]
+    family: "Daisy"
+    tags: ["Daisy", "Rum & Cachaça", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "12:8:3:3"
+    ratioOf: ["white rum", "grapefruit juice", "maraschino", "lime juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 60}
+      - {name: "grapefruit juice", role: "juice", ml: 40}
+      - {name: "maraschino", role: "liqueur", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hemingway_Daiquiri.jpg/500px-Hemingway_Daiquiri.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Hemingway_Daiquiri.jpg"
+    imageCredit: "Achim Schleuning (E-Mail: comander02_de@yahoo.de), CC BY-SA 3.0 de"
+  - id: bramble
+    name: "Bramble"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 50}
+      - {name: "lemon juice", role: "citrus", ml: 25}
+      - {name: "sugar", role: "sweetener", ml: 12.5}
+      - {name: "crème de mûre", role: "liqueur", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bramble_Cocktail1.jpg/500px-Bramble_Cocktail1.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bramble_Cocktail1.jpg"
+    imageCredit: "Erich Wagner (www.eventografie.de), CC BY-SA 4.0"
+  - id: 20th-century
+    name: "20th Century"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 2
+    source: wiki
+    ratio: "9:4:3:4"
+    ratioOf: ["gin", "lillet blanc", "white crème de cacao", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lillet blanc", role: "wine", ml: 20}
+      - {name: "white crème de cacao", role: "liqueur", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 20}
+  - id: pendennis-club
+    name: "Pendennis Club"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 2
+    source: wiki
+    ratio: "6:3:2"
+    ratioOf: ["gin", "apricot brandy", "lime juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "apricot brandy", role: "liqueur", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 20}
+      - {name: "peychaud's bitters", role: "bitters", amount: "2 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Pendennis_Club_cocktail.jpg/500px-Pendennis_Club_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pendennis_Club_cocktail.jpg"
+    imageCredit: "Adrian Scottow, CC BY-SA 2.0"
+  - id: cloister
+    name: "Cloister"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 1
+    source: wiki
+    ratio: "6:2:2:1:1"
+    ratioOf: ["gin", "yellow chartreuse", "grapefruit juice", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "yellow chartreuse", role: "liqueur", ml: 15}
+      - {name: "grapefruit juice", role: "juice", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 7.5}
+      - {name: "sugar", role: "sweetener", ml: 7.5}
+  - id: sunflower
+    name: "Sunflower"
+    family: "Daisy"
+    tags: ["Daisy", "Gin"]
+    weight: 1
+    source: wiki
+    ratio: "1:1:1:1"
+    ratioOf: ["gin", "triple sec", "elderflower liqueur", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 22.5}
+      - {name: "triple sec", role: "liqueur", ml: 22.5}
+      - {name: "elderflower liqueur", role: "liqueur", ml: 22.5}
+      - {name: "lemon juice", role: "citrus", ml: 22.5}
+      - {name: "absinthe", role: "liqueur", amount: "rinse"}
+  - id: water-lily
+    name: "Water Lily"
+    family: "Daisy"
+    tags: ["Daisy", "Gin", "Equal Parts"]
+    weight: 1
+    source: wiki
+    ratio: "1:1:1:1"
+    ratioOf: ["gin", "triple sec", "crème de violette", "lemon juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", parts: 1}
+      - {name: "triple sec", role: "liqueur", parts: 1}
+      - {name: "crème de violette", role: "liqueur", parts: 1}
+      - {name: "lemon juice", role: "citrus", parts: 1}
+  - id: yellow-bird
+    name: "Yellow Bird"
+    family: "Daisy"
+    tags: ["Daisy", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ratio: "2:1:1:1"
+    ratioOf: ["white rum", "galliano", "triple sec", "lime juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 30}
+      - {name: "galliano", role: "liqueur", ml: 15}
+      - {name: "triple sec", role: "liqueur", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Yellow_Bird_at_Bar_Blanc%2C_Atlanta_GA.jpg/500px-Yellow_Bird_at_Bar_Blanc%2C_Atlanta_GA.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Yellow_Bird_at_Bar_Blanc,_Atlanta_GA.jpg"
+    imageCredit: "John Phelan, CC BY 4.0"
+  - id: john-collins
+    name: "John Collins"
+    aliases: ["Tom Collins"]
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "3:2:1:4"
+    ratioOf: ["gin", "lemon juice", "sugar", "soda water"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 15}
+      - {name: "soda water", role: "mixer", ml: 60}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/IBA_Cocktail_John_Collins_%2829221732881%29.jpg/500px-IBA_Cocktail_John_Collins_%2829221732881%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:IBA_Cocktail_John_Collins_(29221732881).jpg"
+    imageCredit: "Michael Styne from Averill Park, NY, USA, CC BY-SA 2.0"
+  - id: gin-fizz
+    name: "Gin Fizz"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "9:6:2"
+    ratioOf: ["gin", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lemon juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 10}
+      - {name: "soda water", role: "mixer", amount: "splash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Gin_Fizz_en_El_Bulli.jpg/500px-Gin_Fizz_en_El_Bulli.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Gin_Fizz_en_El_Bulli.jpg"
+    imageCredit: "Charles Haynes, CC BY-SA 2.0"
+  - id: ramos-fizz
+    name: "Ramos Fizz"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Gin", "IBA", "Egg"]
+    weight: 3
+    source: iba
+    ratio: "3:1:1:2:4:2"
+    ratioOf: ["gin", "lime juice", "lemon juice", "sugar", "cream", "egg white"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "sugar", role: "sweetener", ml: 30}
+      - {name: "cream", role: "rich", ml: 60}
+      - {name: "egg white", role: "rich", ml: 30}
+      - {name: "orange flower water", role: "accent", amount: "3 dashes"}
+      - {name: "vanilla", role: "accent", amount: "2 drops"}
+      - {name: "soda water", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ramos_Gin_Fizz.jpg/500px-Ramos_Gin_Fizz.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Ramos_Gin_Fizz.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: mojito
+    name: "Mojito"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Rum & Cachaça", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "9:4"
+    ratioOf: ["white rum", "lime juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 20}
+      - {name: "mint", role: "accent", amount: "6 sprigs"}
+      - {name: "sugar", role: "sweetener", amount: "2 tsp"}
+      - {name: "soda water", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/15-09-26-RalfR-WLC-0072.jpg/500px-15-09-26-RalfR-WLC-0072.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0072.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: gin-rickey
+    name: "Gin Rickey"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Gin", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 60}
+      - {name: "lime juice", role: "citrus", amount: "1/2 lime"}
+      - {name: "soda water", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gin_Rickey.jpg/500px-Gin_Rickey.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Gin_Rickey.jpg"
+    imageCredit: "Scott Veg, CC BY 2.0"
+  - id: ranch-water
+    name: "Ranch Water"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Tequila & Mezcal", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "tequila", role: "spirit"}
+      - {name: "lime juice", role: "citrus"}
+      - {name: "soda water", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ranch_water.jpg/500px-Ranch_water.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Ranch_water.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: french-75
+    name: "French 75"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Gin", "IBA", "Sparkling"]
+    weight: 5
+    source: iba
+    ratio: "2:1:1:4"
+    ratioOf: ["gin", "lemon juice", "sugar", "champagne"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "sugar", role: "sweetener", ml: 15}
+      - {name: "champagne", role: "mixer", ml: 60}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/French_75.jpg/500px-French_75.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:French_75.jpg"
+    imageCredit: "https://www.flickr.com/people/garyjwood/, CC BY-SA 2.0"
+  - id: old-cuban
+    name: "Old Cuban"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Rum & Cachaça", "IBA", "Sparkling"]
+    weight: 3
+    source: iba
+    ratio: "6:3:4:8"
+    ratioOf: ["aged rum", "lime juice", "sugar", "champagne"]
+    ingredients:
+      - {name: "aged rum", role: "spirit", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+      - {name: "sugar", role: "sweetener", ml: 30}
+      - {name: "mint", role: "accent", amount: "6-8 leaves"}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+      - {name: "champagne", role: "mixer", accept: ["champagne", "prosecco"], ml: 60}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/VTR_-_The_%22Old_Cuban%22_%286038903420%29.jpg/500px-VTR_-_The_%22Old_Cuban%22_%286038903420%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:VTR_-_The_%22Old_Cuban%22_(6038903420).jpg"
+    imageCredit: "Edsel Little, CC BY-SA 2.0"
+  - id: russian-spring-punch
+    name: "Russian Spring Punch"
+    family: "Collins & Fizz"
+    tags: ["Collins & Fizz", "Vodka", "IBA", "Sparkling"]
+    weight: 2
+    source: iba
+    ratio: "5:5:3:2"
+    ratioOf: ["vodka", "lemon juice", "crème de cassis", "sugar"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 25}
+      - {name: "lemon juice", role: "citrus", ml: 25}
+      - {name: "crème de cassis", role: "liqueur", ml: 15}
+      - {name: "sugar", role: "sweetener", ml: 10}
+      - {name: "sparkling wine", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Russian_spring_punch.jpg/500px-Russian_spring_punch.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Russian_spring_punch.jpg"
+    imageCredit: "charlene mcbride, CC BY 2.0"
+  - id: moscow-mule
+    name: "Moscow Mule"
+    family: "Highball"
+    tags: ["Highball", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 45}
+      - {name: "ginger beer", role: "mixer", ml: 120}
+      - {name: "lime juice", role: "citrus", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Cocktail_Moscow_Mule_im_Kupferbecher_mit_Minze.jpg/500px-Cocktail_Moscow_Mule_im_Kupferbecher_mit_Minze.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cocktail_Moscow_Mule_im_Kupferbecher_mit_Minze.jpg"
+    imageCredit: "Gordito1869, CC BY-SA 4.0"
+  - id: dark-n-stormy
+    name: "Dark 'n' Stormy"
+    family: "Highball"
+    tags: ["Highball", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "3:5"
+    ratioOf: ["dark rum", "ginger beer"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", ml: 60}
+      - {name: "ginger beer", role: "mixer", ml: 100}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/DarknStormy.jpg/500px-DarknStormy.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:DarknStormy.jpg"
+    imageCredit: "GXBltd, CC BY-SA 3.0"
+  - id: suffering-bastard
+    name: "Suffering Bastard"
+    family: "Highball"
+    tags: ["Highball", "Brandy", "Gin", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "2:2:1"
+    ratioOf: ["cognac", "gin", "lime juice"]
+    ingredients:
+      - {name: "cognac", role: "spirit", accept: ["cognac", "brandy"], ml: 30}
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+      - {name: "ginger beer", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Suffering_Bastard_Cocktail.jpg/500px-Suffering_Bastard_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Suffering_Bastard_Cocktail.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: horses-neck
+    name: "Horse's Neck"
+    family: "Highball"
+    tags: ["Highball", "Brandy", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "1:3"
+    ratioOf: ["cognac", "ginger ale"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 40}
+      - {name: "ginger ale", role: "mixer", ml: 120}
+      - {name: "angostura bitters", role: "bitters", optional: true, amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/16-09-17-WikiLovesCocktails-Drink-Img0266_1.jpg/500px-16-09-17-WikiLovesCocktails-Drink-Img0266_1.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:16-09-17-WikiLovesCocktails-Drink-Img0266_1.jpg"
+    imageCredit: "Ralf Roletschek, GFDL 1.2"
+  - id: horsefeather
+    name: "Horsefeather"
+    family: "Highball"
+    tags: ["Highball", "Whiskey"]
+    weight: 1
+    source: wiki
+    ratio: "3:8"
+    ratioOf: ["rye", "ginger beer"]
+    ingredients:
+      - {name: "rye", role: "spirit", ml: 45}
+      - {name: "ginger beer", role: "mixer", ml: 120}
+      - {name: "angostura bitters", role: "bitters", amount: "3 dashes"}
+      - {name: "lemon juice", role: "citrus", amount: "squirt"}
+  - id: cuba-libre
+    name: "Cuba Libre"
+    aliases: ["Rum and Coke"]
+    family: "Highball"
+    tags: ["Highball", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "5:12:1"
+    ratioOf: ["white rum", "cola", "lime juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 50}
+      - {name: "cola", role: "mixer", ml: 120}
+      - {name: "lime juice", role: "citrus", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/15-09-26-RalfR-WLC-0056.jpg/500px-15-09-26-RalfR-WLC-0056.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0056.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: fernandito
+    name: "Fernandito"
+    aliases: ["Fernet con Coca"]
+    family: "Highball"
+    tags: ["Highball", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ingredients:
+      - {name: "fernet", role: "bitter", ml: 50}
+      - {name: "cola", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Fernet_and_Coke_%28Fernet_con_Coca%29.jpg/500px-Fernet_and_Coke_%28Fernet_con_Coca%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Fernet_and_Coke_(Fernet_con_Coca).jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: whiskey-and-coke
+    name: "Whiskey and Coke"
+    aliases: ["Jack and Coke"]
+    family: "Highball"
+    tags: ["Highball", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "tennessee whiskey", role: "spirit", parts: 1}
+      - {name: "cola", role: "mixer", amount: "3-5 parts"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Jack_%26_Coke_at_Encounter_Restaurant_%26_Bar_at_Los_Angeles_International_Airport_%2811300470795%29.jpg/500px-Jack_%26_Coke_at_Encounter_Restaurant_%26_Bar_at_Los_Angeles_International_Airport_%2811300470795%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Jack_%26_Coke_at_Encounter_Restaurant_%26_Bar_at_Los_Angeles_International_Airport_(11300470795).jpg"
+    imageCredit: "Sam Howzit, CC BY 2.0"
+  - id: long-island-iced-tea
+    name: "Long Island Iced Tea"
+    family: "Highball"
+    tags: ["Highball", "Gin", "Rum & Cachaça", "Tequila & Mezcal", "Vodka", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "3:3:3:3:3:5:6"
+    ratioOf: ["vodka", "tequila", "white rum", "gin", "triple sec", "lemon juice", "sugar"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 15}
+      - {name: "tequila", role: "spirit", ml: 15}
+      - {name: "white rum", role: "spirit", ml: 15}
+      - {name: "gin", role: "spirit", ml: 15}
+      - {name: "triple sec", role: "liqueur", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 25}
+      - {name: "sugar", role: "sweetener", ml: 30}
+      - {name: "cola", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Long_Island_Iced_Teas.jpg/500px-Long_Island_Iced_Teas.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Long_Island_Iced_Teas.jpg"
+    imageCredit: "Eduardo Quagliato from Curitiba, Paraná, Brasil, CC BY 2.0"
+  - id: gin-and-tonic
+    name: "Gin and Tonic"
+    family: "Highball"
+    tags: ["Highball", "Gin", "3 Ingredients or Fewer"]
+    weight: 5
+    source: wiki
+    ingredients:
+      - {name: "gin", role: "spirit"}
+      - {name: "tonic water", role: "mixer"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Gin_and_Tonic_with_ingredients.jpg/500px-Gin_and_Tonic_with_ingredients.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Gin_and_Tonic_with_ingredients.jpg"
+    imageCredit: "NotFromUtrecht, CC BY-SA 3.0"
+  - id: vodka-tonic
+    name: "Vodka Tonic"
+    family: "Highball"
+    tags: ["Highball", "Vodka", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ingredients:
+      - {name: "vodka", role: "spirit", parts: 1}
+      - {name: "tonic water", role: "mixer", amount: "1-3 parts"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Vodka_tonic.jpg/500px-Vodka_tonic.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Vodka_tonic.jpg"
+    imageCredit: "FIshstick at English Wikipedia, Public domain"
+  - id: scotch-and-soda
+    name: "Scotch and Soda"
+    family: "Highball"
+    tags: ["Highball", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "scotch", role: "spirit"}
+      - {name: "soda water", role: "mixer"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Glass_of_Scotch_and_soda.jpg/500px-Glass_of_Scotch_and_soda.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Glass_of_Scotch_and_soda.jpg"
+    imageCredit: "DoubleGrazing, CC BY-SA 4.0"
+  - id: paloma
+    name: "Paloma"
+    family: "Highball"
+    tags: ["Highball", "Tequila & Mezcal", "IBA"]
+    weight: 4
+    source: iba
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 50}
+      - {name: "lime juice", role: "citrus", ml: 5}
+      - {name: "salt", role: "accent", amount: "1 pinch"}
+      - {name: "grapefruit soda", role: "mixer", ml: 100}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Paloma_Cocktail2.jpg/500px-Paloma_Cocktail2.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Paloma_Cocktail2.jpg"
+    imageCredit: "Erich Wagner (www.eventografie.de), CC BY-SA 4.0"
+  - id: cantarito
+    name: "Cantarito"
+    family: "Highball"
+    tags: ["Highball", "Tequila & Mezcal"]
+    weight: 2
+    source: wiki
+    ratio: "8:8:4:3"
+    ratioOf: ["tequila", "orange juice", "grapefruit juice", "lime juice"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 60}
+      - {name: "orange juice", role: "juice", ml: 60}
+      - {name: "grapefruit juice", role: "juice", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+      - {name: "grapefruit soda", role: "mixer", amount: "1 dash"}
+      - {name: "salt", role: "accent", amount: "1 pinch"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Cantarito_2025.jpg/500px-Cantarito_2025.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cantarito_2025.jpg"
+    imageCredit: "मल्ल, CC0"
+  - id: lynchburg-lemonade
+    name: "Lynchburg Lemonade"
+    family: "Highball"
+    tags: ["Highball", "Whiskey"]
+    weight: 3
+    source: wiki
+    ratio: "5:3:8"
+    ratioOf: ["tennessee whiskey", "triple sec", "sour mix"]
+    ingredients:
+      - {name: "tennessee whiskey", role: "spirit", ml: 37.5}
+      - {name: "triple sec", role: "liqueur", ml: 22.5}
+      - {name: "sour mix", role: "citrus", ml: 60}
+      - {name: "lemon-lime soda", role: "mixer", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Lynchburg_Lemonade%2C_Grindhouse_Killer_Burgers%2C_Atlanta_GA.jpg/500px-Lynchburg_Lemonade%2C_Grindhouse_Killer_Burgers%2C_Atlanta_GA.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Lynchburg_Lemonade,_Grindhouse_Killer_Burgers,_Atlanta_GA.jpg"
+    imageCredit: "John Phelan, CC BY-SA 3.0"
+  - id: blue-lagoon
+    name: "Blue Lagoon"
+    family: "Highball"
+    tags: ["Highball", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "5:2:10"
+    ratioOf: ["vodka", "blue curaçao", "lemonade"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 50}
+      - {name: "blue curaçao", role: "liqueur", ml: 20}
+      - {name: "lemonade", role: "mixer", ml: 100}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Blue_Lagoon_at_the_Mandarin_Oriental%2C_Washington_DC.jpg/500px-Blue_Lagoon_at_the_Mandarin_Oriental%2C_Washington_DC.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Blue_Lagoon_at_the_Mandarin_Oriental,_Washington_DC.jpg"
+    imageCredit: "John Phelan, CC BY-SA 3.0"
+  - id: honey-deuce
+    name: "Honey Deuce"
+    family: "Highball"
+    tags: ["Highball", "Vodka", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "5:12:2"
+    ratioOf: ["vodka", "lemonade", "raspberry liqueur"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 37.5}
+      - {name: "lemonade", role: "mixer", ml: 90}
+      - {name: "raspberry liqueur", role: "liqueur", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Grey_Goose_Honey_Deuce_%289613544882%29_%282%29.jpg/500px-Grey_Goose_Honey_Deuce_%289613544882%29_%282%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Grey_Goose_Honey_Deuce_(9613544882)_(2).jpg"
+    imageCredit: "slgckgc, CC BY 2.0"
+  - id: pimms-cup
+    name: "Pimm's Cup"
+    family: "Highball"
+    tags: ["Highball", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "1:3"
+    ratioOf: ["pimm's no. 1", "lemonade"]
+    ingredients:
+      - {name: "pimm's no. 1", role: "liqueur", ml: 45}
+      - {name: "lemonade", role: "mixer", ml: 135}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Pimm%27s_Cup.jpg/500px-Pimm%27s_Cup.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pimm%27s_Cup.jpg"
+    imageCredit: "whitneyinchicago, CC BY 2.0"
+  - id: tequila-slammer
+    name: "Tequila Slammer"
+    family: "Highball"
+    tags: ["Highball", "Tequila & Mezcal", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["tequila", "lemon-lime soda"]
+    ingredients:
+      - {name: "tequila", role: "spirit", parts: 1}
+      - {name: "lemon-lime soda", role: "mixer", parts: 1}
+  - id: shirley-temple
+    name: "Shirley Temple"
+    family: "Highball"
+    tags: ["Highball", "3 Ingredients or Fewer", "Zero Proof"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "ginger ale", role: "mixer"}
+      - {name: "grenadine", role: "sweetener"}
+    image: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Shirley_Temple_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Shirley_Temple_cocktail.jpg"
+    imageCredit: "cbgrfx123, CC BY-SA 2.0"
+  - id: roy-rogers
+    name: "Roy Rogers"
+    family: "Highball"
+    tags: ["Highball", "3 Ingredients or Fewer", "Zero Proof"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "cola", role: "mixer"}
+      - {name: "grenadine", role: "sweetener"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Roy_Rogers_Drink.JPG/500px-Roy_Rogers_Drink.JPG"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Roy_Rogers_Drink.JPG"
+    imageCredit: "Johnl4th, CC BY-SA 3.0"
+  - id: arnold-palmer
+    name: "Arnold Palmer"
+    family: "Highball"
+    tags: ["Highball", "3 Ingredients or Fewer", "Zero Proof"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "iced tea", role: "mixer"}
+      - {name: "lemonade", role: "mixer"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/My_new_obsession_the_arnold_palmer%21%21%21_%285184944881%29.jpg/500px-My_new_obsession_the_arnold_palmer%21%21%21_%285184944881%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:My_new_obsession_the_arnold_palmer!!!_(5184944881).jpg"
+    imageCredit: "irina slutsky from san francisco, USA, CC BY 2.0"
+  - id: aperol-spritz
+    name: "Aperol Spritz"
+    aliases: ["Spritz"]
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "IBA", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "3:2"
+    ratioOf: ["prosecco", "aperol"]
+    ingredients:
+      - {name: "prosecco", role: "mixer", ml: 90}
+      - {name: "aperol", role: "bitter", ml: 60}
+      - {name: "soda water", role: "mixer", amount: "splash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aperol_Spritz_aboard_Viking_Mariella.jpg/500px-Aperol_Spritz_aboard_Viking_Mariella.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Aperol_Spritz_aboard_Viking_Mariella.jpg"
+    imageCredit: "JIP, CC BY-SA 4.0"
+  - id: hugo
+    name: "Hugo"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ingredients:
+      - {name: "prosecco", role: "mixer"}
+      - {name: "elderflower liqueur", role: "liqueur"}
+      - {name: "soda water", role: "mixer"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/15-09-26-RalfR-WLC-0059.jpg/500px-15-09-26-RalfR-WLC-0059.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0059.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: bellini
+    name: "Bellini"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "IBA", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "2:1"
+    ratioOf: ["prosecco", "peach purée"]
+    ingredients:
+      - {name: "prosecco", role: "mixer", ml: 100}
+      - {name: "peach purée", role: "juice", ml: 50}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Bellini_Cipriani%2C_Macaroni_Grill%2C_Dunwoody_GA.jpg/500px-Bellini_Cipriani%2C_Macaroni_Grill%2C_Dunwoody_GA.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bellini_Cipriani,_Macaroni_Grill,_Dunwoody_GA.jpg"
+    imageCredit: "John Phelan, CC BY-SA 3.0"
+  - id: mimosa
+    name: "Mimosa"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "IBA", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["orange juice", "prosecco"]
+    ingredients:
+      - {name: "orange juice", role: "juice", ml: 75}
+      - {name: "prosecco", role: "mixer", accept: ["prosecco", "champagne"], ml: 75}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Pool-side_Mimosas_at_The_Standard_Hotel.jpg/500px-Pool-side_Mimosas_at_The_Standard_Hotel.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pool-side_Mimosas_at_The_Standard_Hotel.jpg"
+    imageCredit: "vxla, CC BY 2.0"
+  - id: bucks-fizz
+    name: "Buck's Fizz"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:2"
+    ratioOf: ["orange juice", "champagne"]
+    ingredients:
+      - {name: "orange juice", role: "juice", ml: 50}
+      - {name: "champagne", role: "mixer", ml: 100}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Buck_Fizz._A_UK_Christmas_morning_drink.jpg/500px-Buck_Fizz._A_UK_Christmas_morning_drink.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Buck_Fizz._A_UK_Christmas_morning_drink.jpg"
+    imageCredit: "Natmcs, CC0"
+  - id: kir
+    name: "Kir"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "9:1"
+    ratioOf: ["white wine", "crème de cassis"]
+    ingredients:
+      - {name: "white wine", role: "wine", ml: 90}
+      - {name: "crème de cassis", role: "liqueur", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Kir_cocktail.jpg/500px-Kir_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Kir_cocktail.jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: kir-royal
+    name: "Kir Royal"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "9:1"
+    ratioOf: ["champagne", "crème de cassis"]
+    ingredients:
+      - {name: "champagne", role: "mixer", ml: 90}
+      - {name: "crème de cassis", role: "liqueur", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/15-09-26-RalfR-WLC-0299.jpg/500px-15-09-26-RalfR-WLC-0299.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:15-09-26-RalfR-WLC-0299.jpg"
+    imageCredit: "Ralf Roletschek, CC BY-SA 3.0"
+  - id: champagne-cocktail
+    name: "Champagne Cocktail"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Brandy", "IBA", "Sparkling"]
+    weight: 4
+    source: iba
+    ratio: "9:1"
+    ratioOf: ["champagne", "cognac"]
+    ingredients:
+      - {name: "champagne", role: "mixer", ml: 90}
+      - {name: "cognac", role: "spirit", ml: 10}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+      - {name: "grand marnier", role: "liqueur", optional: true, amount: "few drops"}
+      - {name: "sugar", role: "sweetener", amount: "1 cube"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Champagne_cocktail_-_Portal%2C_Clerkenwell%2C_London_%284356768748%29_%28cropped%29.jpg/500px-Champagne_cocktail_-_Portal%2C_Clerkenwell%2C_London_%284356768748%29_%28cropped%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Champagne_cocktail_-_Portal,_Clerkenwell,_London_(4356768748)_(cropped).jpg"
+    imageCredit: "Ewan Munro from London, UK, CC BY-SA 2.0"
+  - id: death-in-the-afternoon
+    name: "Death in the Afternoon"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "absinthe", role: "liqueur"}
+      - {name: "champagne", role: "mixer"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Death_In_The_Afternoon.jpg/500px-Death_In_The_Afternoon.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Death_In_The_Afternoon.jpg"
+    imageCredit: "Butterbean, CC BY 2.0"
+  - id: black-velvet
+    name: "Black Velvet"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "Sparkling", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "stout", role: "mixer"}
+      - {name: "champagne", role: "mixer"}
+  - id: tinto-de-verano
+    name: "Tinto de Verano"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["red wine", "lemon-lime soda"]
+    ingredients:
+      - {name: "red wine", role: "wine", parts: 1}
+      - {name: "lemon-lime soda", role: "mixer", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Tinto_de_Verano_2.jpg/500px-Tinto_de_Verano_2.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Tinto_de_Verano_2.jpg"
+    imageCredit: "Xemenendura, CC BY-SA 4.0"
+  - id: kalimotxo
+    name: "Kalimotxo"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["red wine", "cola"]
+    ingredients:
+      - {name: "red wine", role: "wine", parts: 1}
+      - {name: "cola", role: "mixer", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Porr%C3%B3n_1.jpg/500px-Porr%C3%B3n_1.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Porr%C3%B3n_1.jpg"
+    imageCredit: "Unknown author, CC BY-SA 2.0"
+  - id: sherry-cobbler
+    name: "Sherry Cobbler"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["amontillado sherry", "palo cortado sherry"]
+    ingredients:
+      - {name: "amontillado sherry", role: "wine", ml: 45}
+      - {name: "palo cortado sherry", role: "wine", ml: 45}
+      - {name: "sugar", role: "sweetener", amount: "1 tsp"}
+      - {name: "orange", role: "juice", amount: "1/2 wheel"}
+      - {name: "lemon", role: "citrus", amount: "1/2 wheel"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Sherry_cobbler.jpg/500px-Sherry_cobbler.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Sherry_cobbler.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: spaghett
+    name: "Spaghett"
+    family: "Spritz & Sparkling"
+    tags: ["Spritz & Sparkling", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "lager", role: "mixer", ml: 300}
+      - {name: "aperol", role: "bitter", ml: 30}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Spaghett.jpg/500px-Spaghett.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Spaghett.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: black-russian
+    name: "Black Russian"
+    family: "Duo"
+    tags: ["Duo", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "5:2"
+    ratioOf: ["vodka", "coffee liqueur"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 50}
+      - {name: "coffee liqueur", role: "liqueur", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Black_Russian.jpg/500px-Black_Russian.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Black_Russian.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: rusty-nail
+    name: "Rusty Nail"
+    family: "Duo"
+    tags: ["Duo", "Whiskey", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "9:5"
+    ratioOf: ["scotch", "drambuie"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 45}
+      - {name: "drambuie", role: "liqueur", ml: 25}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Rusty_Nail_a_cocktail_by_%40tokenchick13_%2816503594826%29.jpg/500px-Rusty_Nail_a_cocktail_by_%40tokenchick13_%2816503594826%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Rusty_Nail_a_cocktail_by_@tokenchick13_(16503594826).jpg"
+    imageCredit: "Brian Child, CC BY-SA 2.0"
+  - id: black-nail
+    name: "Black Nail"
+    family: "Duo"
+    tags: ["Duo", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["irish whiskey", "irish mist"]
+    ingredients:
+      - {name: "irish whiskey", role: "spirit", ml: 25}
+      - {name: "irish mist", role: "liqueur", ml: 25}
+  - id: godfather
+    name: "Godfather"
+    family: "Duo"
+    tags: ["Duo", "Whiskey", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["scotch", "amaretto"]
+    ingredients:
+      - {name: "scotch", role: "spirit", ml: 35}
+      - {name: "amaretto", role: "liqueur", ml: 35}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Godfather_cocktail.jpg/500px-Godfather_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Godfather_cocktail.jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: french-connection
+    name: "French Connection"
+    family: "Duo"
+    tags: ["Duo", "Brandy", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["cognac", "amaretto"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 35}
+      - {name: "amaretto", role: "liqueur", ml: 35}
+  - id: stinger
+    name: "Stinger"
+    family: "Duo"
+    tags: ["Duo", "Brandy", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "5:2"
+    ratioOf: ["cognac", "white crème de menthe"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 50}
+      - {name: "white crème de menthe", role: "liqueur", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Stinger_Cocktail.jpg/500px-Stinger_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Stinger_Cocktail.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: red-russian
+    name: "Red Russian"
+    family: "Duo"
+    tags: ["Duo", "Vodka", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["vodka", "cherry liqueur"]
+    ingredients:
+      - {name: "vodka", role: "spirit", parts: 1}
+      - {name: "cherry liqueur", role: "liqueur", parts: 1}
+  - id: alexander
+    name: "Alexander"
+    aliases: ["Brandy Alexander"]
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Brandy", "IBA", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1"
+    ratioOf: ["cognac", "dark crème de cacao", "cream"]
+    ingredients:
+      - {name: "cognac", role: "spirit", ml: 30}
+      - {name: "dark crème de cacao", role: "liqueur", ml: 30}
+      - {name: "cream", role: "rich", ml: 30}
+    image: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Alexander_Cocktail.png"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Alexander_Cocktail.png"
+    imageCredit: "Bruce The Deus, CC BY-SA 4.0"
+  - id: grasshopper
+    name: "Grasshopper"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "IBA", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "1:1:1"
+    ratioOf: ["white crème de cacao", "green crème de menthe", "cream"]
+    ingredients:
+      - {name: "white crème de cacao", role: "liqueur", ml: 20}
+      - {name: "green crème de menthe", role: "liqueur", ml: 20}
+      - {name: "cream", role: "rich", ml: 20}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Grasshopper_cocktail.jpg/500px-Grasshopper_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Grasshopper_cocktail.jpg"
+    imageCredit: "TexasDex, CC BY-SA 3.0"
+  - id: golden-dream
+    name: "Golden Dream"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee"]
+    weight: 2
+    source: wiki
+    ratio: "2:2:2:1"
+    ratioOf: ["galliano", "triple sec", "orange juice", "cream"]
+    ingredients:
+      - {name: "galliano", role: "liqueur", ml: 20}
+      - {name: "triple sec", role: "liqueur", ml: 20}
+      - {name: "orange juice", role: "juice", ml: 20}
+      - {name: "cream", role: "rich", ml: 10}
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/15/Godlen-Dream_Mixed_Drink_Cocktail_%282360538105%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Godlen-Dream_Mixed_Drink_Cocktail_(2360538105).jpg"
+    imageCredit: "jtiano, CC BY 2.0"
+  - id: white-russian
+    name: "White Russian"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Vodka", "3 Ingredients or Fewer"]
+    weight: 5
+    source: wiki
+    ratio: "5:2:3"
+    ratioOf: ["vodka", "coffee liqueur", "cream"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 50}
+      - {name: "coffee liqueur", role: "liqueur", ml: 20}
+      - {name: "cream", role: "rich", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/White-Russian.jpg/500px-White-Russian.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:White-Russian.jpg"
+    imageCredit: "Marcelo Braga, CC BY 2.0"
+  - id: espresso-martini
+    name: "Espresso Martini"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Vodka", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "5:3:1"
+    ratioOf: ["vodka", "coffee liqueur", "sugar"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 50}
+      - {name: "coffee liqueur", role: "liqueur", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 10}
+      - {name: "espresso", role: "mixer", amount: "1"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Bistrot_Bruno_Loubet%2C_Clerkenwell%2C_London_%284574785649%29.jpg/500px-Bistrot_Bruno_Loubet%2C_Clerkenwell%2C_London_%284574785649%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bistrot_Bruno_Loubet,_Clerkenwell,_London_(4574785649).jpg"
+    imageCredit: "Ewan Munro from London, UK, CC BY-SA 2.0"
+  - id: irish-coffee
+    name: "Irish Coffee"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Whiskey", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "5:12:5"
+    ratioOf: ["irish whiskey", "coffee", "cream"]
+    ingredients:
+      - {name: "irish whiskey", role: "spirit", ml: 50}
+      - {name: "coffee", role: "mixer", ml: 120}
+      - {name: "cream", role: "rich", ml: 50}
+      - {name: "sugar", role: "sweetener", amount: "1 tsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Irish_coffee_glass.jpg/500px-Irish_coffee_glass.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Irish_coffee_glass.jpg"
+    imageCredit: "jules / stone soup, CC BY 2.0"
+  - id: b-52
+    name: "B-52"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["coffee liqueur", "irish cream", "grand marnier"]
+    ingredients:
+      - {name: "coffee liqueur", role: "liqueur", ml: 20}
+      - {name: "irish cream", role: "liqueur", ml: 20}
+      - {name: "grand marnier", role: "liqueur", ml: 20}
+    image: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Cocktail_B52.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cocktail_B52.jpg"
+    imageCredit: "Morpheus1703 / de.wikipedia.org, CC BY-SA 3.0"
+  - id: baby-guinness
+    name: "Baby Guinness"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "3:1"
+    ratioOf: ["coffee liqueur", "irish cream"]
+    ingredients:
+      - {name: "coffee liqueur", role: "liqueur", parts: 3}
+      - {name: "irish cream", role: "liqueur", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Baby_Guinness.jpg/500px-Baby_Guinness.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Baby_Guinness.jpg"
+    imageCredit: "Brian Child, CC BY-SA 2.0"
+  - id: slippery-nipple
+    name: "Slippery Nipple"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["sambuca", "irish cream"]
+    ingredients:
+      - {name: "sambuca", role: "liqueur", parts: 1}
+      - {name: "irish cream", role: "liqueur", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Slippery_Nipple.jpg/500px-Slippery_Nipple.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Slippery_Nipple.jpg"
+    imageCredit: "Squelle, Public domain"
+  - id: bushwacker
+    name: "Bushwacker"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ratio: "1:1:1:2:2"
+    ratioOf: ["dark rum", "coffee liqueur", "dark crème de cacao", "coconut cream", "milk"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", ml: 30}
+      - {name: "coffee liqueur", role: "liqueur", ml: 30}
+      - {name: "dark crème de cacao", role: "liqueur", ml: 30}
+      - {name: "coconut cream", role: "rich", ml: 60}
+      - {name: "milk", role: "rich", ml: 60}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bushwacker2_%28cocktail%29.png/500px-Bushwacker2_%28cocktail%29.png"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bushwacker2_(cocktail).png"
+    imageCredit: "Corvus, CC BY-SA 4.0"
+  - id: orange-whip
+    name: "Orange Whip"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Rum & Cachaça", "Vodka"]
+    weight: 1
+    source: wiki
+    ratio: "1:1:4:2"
+    ratioOf: ["white rum", "vodka", "orange juice", "cream"]
+    ingredients:
+      - {name: "white rum", role: "spirit", parts: 1}
+      - {name: "vodka", role: "spirit", parts: 1}
+      - {name: "orange juice", role: "juice", parts: 4}
+      - {name: "cream", role: "rich", parts: 2}
+  - id: porto-flip
+    name: "Porto Flip"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Brandy", "IBA", "Egg", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "3:9:2"
+    ratioOf: ["brandy", "ruby port", "egg yolk"]
+    ingredients:
+      - {name: "brandy", role: "spirit", ml: 15}
+      - {name: "ruby port", role: "wine", accept: ["ruby port", "tawny port"], ml: 45}
+      - {name: "egg yolk", role: "rich", ml: 10}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Porto_Flip.jpg/500px-Porto_Flip.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Porto_Flip.jpg"
+    imageCredit: "Stuart Webster, CC BY 2.0"
+  - id: bombardino
+    name: "Bombardino"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Brandy", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["brandy", "advocaat"]
+    ingredients:
+      - {name: "brandy", role: "spirit", parts: 1}
+      - {name: "advocaat", role: "liqueur", parts: 1}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Bombardino.jpg/500px-Bombardino.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bombardino.jpg"
+    imageCredit: "Ondřej Žváček, CC BY 4.0"
+  - id: hot-buttered-rum
+    name: "Hot Buttered Rum"
+    family: "Creamy & Coffee"
+    tags: ["Creamy & Coffee", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "dark rum", role: "spirit"}
+      - {name: "butter", role: "rich"}
+      - {name: "hot water", role: "mixer"}
+      - {name: "sugar", role: "sweetener"}
+      - {name: "spices", role: "accent"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hot_buttered_rum_-_close-up.jpg/500px-Hot_buttered_rum_-_close-up.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Hot_buttered_rum_-_close-up.jpg"
+    imageCredit: "Jill Robidoux from beantown, CC BY 2.0"
+  - id: pina-colada
+    name: "Piña Colada"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "5:3:5"
+    ratioOf: ["white rum", "coconut cream", "pineapple juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 50}
+      - {name: "coconut cream", role: "rich", ml: 30}
+      - {name: "pineapple juice", role: "juice", ml: 50}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Pi%C3%B1a_Colada.jpg/500px-Pi%C3%B1a_Colada.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pi%C3%B1a_Colada.jpg"
+    imageCredit: "User Barmix on de.wikipedia, Public domain"
+  - id: painkiller
+    name: "Painkiller"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça"]
+    weight: 4
+    source: wiki
+    ratio: "4:1:1"
+    ratioOf: ["pineapple juice", "orange juice", "coconut cream"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", amount: "2-4 parts"}
+      - {name: "pineapple juice", role: "juice", parts: 4}
+      - {name: "orange juice", role: "juice", parts: 1}
+      - {name: "coconut cream", role: "rich", parts: 1}
+      - {name: "nutmeg", role: "accent", amount: "sprinkle"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Pussers_Rum_Painkiller.JPG/500px-Pussers_Rum_Painkiller.JPG"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pussers_Rum_Painkiller.JPG"
+    imageCredit: "Aneil Lutchman, CC BY-SA 2.0"
+  - id: mai-tai
+    name: "Mai Tai"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "4:4:2:2:4:1"
+    ratioOf: ["jamaican rum", "agricole rum", "orange curaçao", "orgeat", "lime juice", "sugar"]
+    ingredients:
+      - {name: "jamaican rum", role: "spirit", ml: 30}
+      - {name: "agricole rum", role: "spirit", ml: 30}
+      - {name: "orange curaçao", role: "liqueur", ml: 15}
+      - {name: "orgeat", role: "sweetener", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 30}
+      - {name: "sugar", role: "sweetener", ml: 7.5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mai_Tai_at_Trader_Vic%27s_Emeryville.jpg/500px-Mai_Tai_at_Trader_Vic%27s_Emeryville.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Mai_Tai_at_Trader_Vic%27s_Emeryville.jpg"
+    imageCredit: "Kevdo, CC BY-SA 4.0"
+  - id: zombie
+    name: "Zombie"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 3
+    source: iba
+    ratio: "9:9:6:4:3:3"
+    ratioOf: ["jamaican rum", "gold rum", "demerara rum", "lime juice", "falernum", "don's mix"]
+    ingredients:
+      - {name: "jamaican rum", role: "spirit", ml: 45}
+      - {name: "gold rum", role: "spirit", ml: 45}
+      - {name: "demerara rum", role: "spirit", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 20}
+      - {name: "falernum", role: "liqueur", ml: 15}
+      - {name: "don's mix", role: "juice", ml: 15}
+      - {name: "grenadine", role: "sweetener", amount: "1 tsp"}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+      - {name: "absinthe", role: "liqueur", accept: ["absinthe", "pernod"], amount: "6 drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/ZombieCocktail.jpg/500px-ZombieCocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:ZombieCocktail.jpg"
+    imageCredit: "Pitel, CC BY-SA 4.0"
+  - id: jungle-bird
+    name: "Jungle Bird"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 4
+    source: iba
+    ratio: "6:3:6:2:2"
+    ratioOf: ["blackstrap rum", "campari", "pineapple juice", "lime juice", "demerara syrup"]
+    ingredients:
+      - {name: "blackstrap rum", role: "spirit", ml: 45}
+      - {name: "campari", role: "bitter", ml: 22.5}
+      - {name: "pineapple juice", role: "juice", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "demerara syrup", role: "sweetener", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Jungle_bird_cocktail.jpg/500px-Jungle_bird_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Jungle_bird_cocktail.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: hurricane
+    name: "Hurricane"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça"]
+    weight: 4
+    source: wiki
+    ratio: "1:1"
+    ratioOf: ["dark rum", "white rum"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", parts: 1}
+      - {name: "white rum", role: "spirit", parts: 1}
+      - {name: "overproof rum", role: "spirit", amount: "1/2 part"}
+      - {name: "passion fruit syrup", role: "sweetener", accept: ["passion fruit syrup", "fassionola"]}
+      - {name: "lemon juice", role: "citrus"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hurricane_at_Pat_O%27Brien%27s.JPG/500px-Hurricane_at_Pat_O%27Brien%27s.JPG"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Hurricane_at_Pat_O%27Brien%27s.JPG"
+    imageCredit: "NOLAskip, CC BY-SA 3.0"
+  - id: planters-punch
+    name: "Planter's Punch"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "3:1:2"
+    ratioOf: ["jamaican rum", "lime juice", "sugar cane juice"]
+    ingredients:
+      - {name: "jamaican rum", role: "spirit", ml: 45}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "sugar cane juice", role: "juice", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Planters_Punch_2.jpg/500px-Planters_Punch_2.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Planters_Punch_2.jpg"
+    imageCredit: "Achim Schleuning (E-Mail: comander02_de@yahoo.de), CC BY-SA 3.0 de"
+  - id: mary-pickford
+    name: "Mary Pickford"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 3
+    source: iba
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 45}
+      - {name: "pineapple juice", role: "juice", ml: 45}
+      - {name: "maraschino", role: "liqueur", ml: 7.5}
+      - {name: "grenadine", role: "sweetener", ml: 5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Mary_Pickford_Cocktail.jpg/500px-Mary_Pickford_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Mary_Pickford_Cocktail.jpg"
+    imageCredit: "Will Shenton, CC BY-SA 3.0"
+  - id: dons-special-daiquiri
+    name: "Don's Special Daiquiri"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 1
+    source: iba
+    ratio: "2:1:1:1:1"
+    ratioOf: ["gold rum", "white rum", "passion fruit syrup", "lime juice", "honey syrup"]
+    ingredients:
+      - {name: "gold rum", role: "spirit", ml: 30}
+      - {name: "white rum", role: "spirit", ml: 15}
+      - {name: "passion fruit syrup", role: "sweetener", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "honey syrup", role: "sweetener", ml: 15}
+  - id: three-dots-and-a-dash
+    name: "Three Dots and a Dash"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "6:2:1:1:2:2:2"
+    ratioOf: ["agricole rum", "aged rum", "falernum", "allspice dram", "lime juice", "orange juice", "honey syrup"]
+    ingredients:
+      - {name: "agricole rum", role: "spirit", ml: 45}
+      - {name: "aged rum", role: "spirit", ml: 15}
+      - {name: "falernum", role: "liqueur", ml: 7.5}
+      - {name: "allspice dram", role: "liqueur", ml: 7.5}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "orange juice", role: "juice", ml: 15}
+      - {name: "honey syrup", role: "sweetener", ml: 15}
+      - {name: "angostura bitters", role: "bitters", amount: "2 dashes"}
+  - id: missionarys-downfall
+    name: "Missionary's Downfall"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 1
+    source: iba
+    ratio: "2:1:1:2"
+    ratioOf: ["white rum", "peach brandy", "lime juice", "honey syrup"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 30}
+      - {name: "peach brandy", role: "liqueur", ml: 15}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "honey syrup", role: "sweetener", ml: 30}
+      - {name: "mint", role: "accent", amount: "10 leaves"}
+      - {name: "pineapple", role: "juice", amount: "3-4 chunks"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Missionary%27s_downfall.jpg/500px-Missionary%27s_downfall.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Missionary%27s_downfall.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: iba-tiki
+    name: "IBA Tiki"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "IBA"]
+    weight: 1
+    source: iba
+    ingredients:
+      - {name: "aged rum", role: "spirit", ml: 30}
+      - {name: "smoky rum", role: "spirit", ml: 30}
+      - {name: "amaretto", role: "liqueur", ml: 15}
+      - {name: "frangelico", role: "liqueur", ml: 5}
+      - {name: "maraschino", role: "liqueur", amount: "5 drops"}
+      - {name: "passion fruit purée", role: "juice", ml: 30}
+      - {name: "pineapple juice", role: "juice", ml: 90}
+      - {name: "lime juice", role: "citrus", ml: 30}
+      - {name: "ginger", role: "accent", amount: "1 slice"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/IBA_Tiki.jpg/500px-IBA_Tiki.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:IBA_Tiki.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: chartreuse-swizzle
+    name: "Chartreuse Swizzle"
+    family: "Tropical"
+    tags: ["Tropical", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "6:4:3:2"
+    ratioOf: ["green chartreuse", "pineapple juice", "lime juice", "falernum"]
+    ingredients:
+      - {name: "green chartreuse", role: "liqueur", ml: 45}
+      - {name: "pineapple juice", role: "juice", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+      - {name: "falernum", role: "liqueur", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Chartreuse_swizzle.jpg/500px-Chartreuse_swizzle.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Chartreuse_swizzle.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: queens-park-swizzle
+    name: "Queen's Park Swizzle"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ingredients:
+      - {name: "demerara rum", role: "spirit", accept: ["demerara rum", "dark rum"]}
+      - {name: "lime juice", role: "citrus"}
+      - {name: "mint", role: "accent"}
+      - {name: "sugar", role: "sweetener"}
+      - {name: "angostura bitters", role: "bitters"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Trader_vic%27s_queens_park_swizzle.jpg/500px-Trader_vic%27s_queens_park_swizzle.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Trader_vic%27s_queens_park_swizzle.jpg"
+    imageCredit: "Krista, CC BY 2.0"
+  - id: rum-swizzle
+    name: "Rum Swizzle"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ratio: "4:4:5:5:2"
+    ratioOf: ["dark rum", "gold rum", "pineapple juice", "orange juice", "falernum"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", ml: 120}
+      - {name: "gold rum", role: "spirit", ml: 120}
+      - {name: "lemon juice", role: "citrus", amount: "2 lemons"}
+      - {name: "pineapple juice", role: "juice", ml: 150}
+      - {name: "orange juice", role: "juice", ml: 150}
+      - {name: "falernum", role: "liqueur", ml: 60}
+      - {name: "angostura bitters", role: "bitters", amount: "6 dashes"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Rum_Swizzle.jpg/500px-Rum_Swizzle.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Rum_Swizzle.jpg"
+    imageCredit: "xrayspx, CC BY-SA 2.0"
+  - id: fog-cutter
+    name: "Fog Cutter"
+    family: "Tropical"
+    tags: ["Tropical", "Brandy", "Gin", "Rum & Cachaça"]
+    weight: 2
+    source: wiki
+    ratio: "4:2:1:1:4:2:1"
+    ratioOf: ["white rum", "brandy", "gin", "cream sherry", "lemon juice", "orange juice", "orgeat"]
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 60}
+      - {name: "brandy", role: "spirit", ml: 30}
+      - {name: "gin", role: "spirit", ml: 15}
+      - {name: "cream sherry", role: "wine", ml: 15}
+      - {name: "lemon juice", role: "citrus", ml: 60}
+      - {name: "orange juice", role: "juice", ml: 30}
+      - {name: "orgeat", role: "sweetener", ml: 15}
+  - id: illegal
+    name: "Illegal"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "Tequila & Mezcal", "IBA", "Egg"]
+    weight: 1
+    source: iba
+    ratio: "4:2:2:3:2"
+    ratioOf: ["mezcal", "overproof rum", "falernum", "lime juice", "sugar"]
+    ingredients:
+      - {name: "mezcal", role: "spirit", ml: 30}
+      - {name: "overproof rum", role: "spirit", ml: 15}
+      - {name: "falernum", role: "liqueur", ml: 15}
+      - {name: "maraschino", role: "liqueur", amount: "1 bar spoon"}
+      - {name: "lime juice", role: "citrus", ml: 22.5}
+      - {name: "sugar", role: "sweetener", ml: 15}
+      - {name: "egg white", role: "rich", optional: true, amount: "few drops"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Illegal_cocktail.jpg/500px-Illegal_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Illegal_cocktail.jpg"
+    imageCredit: "BanjoZebra, CC BY 4.0"
+  - id: pisco-punch
+    name: "Pisco Punch"
+    family: "Tropical"
+    tags: ["Tropical", "Brandy", "IBA"]
+    weight: 2
+    source: iba
+    ingredients:
+      - {name: "pisco", role: "spirit", ml: 60}
+      - {name: "pineapple juice", role: "juice", ml: 22.5}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "sugar", role: "sweetener", ml: 15}
+      - {name: "white wine", role: "wine", ml: 30}
+      - {name: "cloves", role: "accent", ml: 3}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Pisco_Punch.jpg/500px-Pisco_Punch.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pisco_Punch.jpg"
+    imageCredit: "Ministerio de Relaciones Exteriores, CC BY-SA 2.0"
+  - id: singapore-sling
+    name: "Singapore Sling"
+    family: "Tropical"
+    tags: ["Tropical", "Gin", "IBA"]
+    weight: 4
+    source: iba
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "cherry liqueur", role: "liqueur", ml: 15}
+      - {name: "triple sec", role: "liqueur", ml: 7.5}
+      - {name: "benedictine", role: "liqueur", ml: 7.5}
+      - {name: "pineapple juice", role: "juice", ml: 120}
+      - {name: "lime juice", role: "citrus", ml: 15}
+      - {name: "grenadine", role: "sweetener", ml: 10}
+      - {name: "angostura bitters", role: "bitters", amount: "1 dash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Singapore_Sling_and_peanuts_at_the_Raffles_Hotel_Long_Bar_in_Singapore.jpg/500px-Singapore_Sling_and_peanuts_at_the_Raffles_Hotel_Long_Bar_in_Singapore.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Singapore_Sling_and_peanuts_at_the_Raffles_Hotel_Long_Bar_in_Singapore.jpg"
+    imageCredit: "Paul2520, CC BY 4.0"
+  - id: blue-hawaii
+    name: "Blue Hawaii"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça", "Vodka"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "white rum", role: "spirit", ml: 20}
+      - {name: "vodka", role: "spirit", ml: 20}
+      - {name: "blue curaçao", role: "liqueur", ml: 15}
+      - {name: "pineapple juice", role: "juice", ml: 90}
+      - {name: "sour mix", role: "citrus", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Bluehawaiian.jpg/500px-Bluehawaiian.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bluehawaiian.jpg"
+    imageCredit: "Monoukotori at English Wikipedia, Public domain"
+  - id: porn-star-martini
+    name: "Porn Star Martini"
+    aliases: ["Passion Fruit Martini"]
+    family: "Tropical"
+    tags: ["Tropical", "Vodka", "IBA", "Sparkling"]
+    weight: 5
+    source: iba
+    ratio: "5:2:5:5"
+    ratioOf: ["vanilla vodka", "passion fruit liqueur", "passion fruit purée", "champagne"]
+    ingredients:
+      - {name: "vanilla vodka", role: "spirit", ml: 50}
+      - {name: "passion fruit liqueur", role: "liqueur", ml: 20}
+      - {name: "passion fruit purée", role: "juice", ml: 50}
+      - {name: "vanilla sugar", role: "sweetener", amount: "2 bar spoons"}
+      - {name: "champagne", role: "mixer", ml: 50}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pornstar_martini_cocktail_-_own_work.jpg/500px-Pornstar_martini_cocktail_-_own_work.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pornstar_martini_cocktail_-_own_work.jpg"
+    imageCredit: "DobbAY, CC BY-SA 4.0"
+  - id: macua
+    name: "Macuá"
+    family: "Tropical"
+    tags: ["Tropical", "Rum & Cachaça"]
+    weight: 1
+    source: wiki
+    ratio: "2:2:1"
+    ratioOf: ["white rum", "guava juice", "lemon juice"]
+    ingredients:
+      - {name: "white rum", role: "spirit", parts: 2}
+      - {name: "guava juice", role: "juice", parts: 2}
+      - {name: "lemon juice", role: "citrus", parts: 1}
+      - {name: "sugar", role: "sweetener", amount: "to taste"}
+    image: "https://upload.wikimedia.org/wikipedia/commons/c/c4/Macua.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Macua.jpg"
+    imageCredit: "LaNicoya~commonswiki, CC BY 2.5"
+  - id: screwdriver
+    name: "Screwdriver"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "3 Ingredients or Fewer"]
+    weight: 5
+    source: wiki
+    ratio: "1:2"
+    ratioOf: ["vodka", "orange juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 50}
+      - {name: "orange juice", role: "juice", ml: 100}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Screwdriver%2C_Birmingham-Shuttlesworth_International_Airport%2C_Birmingham_AL.jpg/500px-Screwdriver%2C_Birmingham-Shuttlesworth_International_Airport%2C_Birmingham_AL.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Screwdriver,_Birmingham-Shuttlesworth_International_Airport,_Birmingham_AL.jpg"
+    imageCredit: "John Phelan, CC BY-SA 3.0"
+  - id: harvey-wallbanger
+    name: "Harvey Wallbanger"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "3:1:6"
+    ratioOf: ["vodka", "galliano", "orange juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 45}
+      - {name: "galliano", role: "liqueur", ml: 15}
+      - {name: "orange juice", role: "juice", ml: 90}
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/44/Harvey_Wallbanger.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Harvey_Wallbanger.jpg"
+    imageCredit: "User JayKeaton on English Wikipedia, http://en.wikipedia.org/wiki/User:JayKeaton, Public domain"
+  - id: tequila-sunrise
+    name: "Tequila Sunrise"
+    family: "Juicy"
+    tags: ["Juicy", "Tequila & Mezcal", "IBA", "3 Ingredients or Fewer"]
+    weight: 5
+    source: iba
+    ratio: "3:6:1"
+    ratioOf: ["tequila", "orange juice", "grenadine"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 45}
+      - {name: "orange juice", role: "juice", ml: 90}
+      - {name: "grenadine", role: "sweetener", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tequila_Sunrise_%285084102035%29.jpg/500px-Tequila_Sunrise_%285084102035%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Tequila_Sunrise_(5084102035).jpg"
+    imageCredit: "TheCulinaryGeek from Chicago, USA, CC BY 2.0"
+  - id: garibaldi
+    name: "Garibaldi"
+    family: "Juicy"
+    tags: ["Juicy", "IBA", "3 Ingredients or Fewer"]
+    weight: 3
+    source: iba
+    ratio: "3:8"
+    ratioOf: ["campari", "orange juice"]
+    ingredients:
+      - {name: "campari", role: "bitter", ml: 45}
+      - {name: "orange juice", role: "juice", ml: 120}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Garibaldi_cocktail_bright.jpg/500px-Garibaldi_cocktail_bright.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Garibaldi_cocktail_bright.jpg"
+    imageCredit: "User:BanjoZebra, CC BY 4.0"
+  - id: brass-monkey
+    name: "Brass Monkey"
+    family: "Juicy"
+    tags: ["Juicy", "Rum & Cachaça", "Vodka", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ratio: "1:1:2"
+    ratioOf: ["dark rum", "vodka", "orange juice"]
+    ingredients:
+      - {name: "dark rum", role: "spirit", parts: 1}
+      - {name: "vodka", role: "spirit", parts: 1}
+      - {name: "orange juice", role: "juice", parts: 2}
+    image: "https://upload.wikimedia.org/wikipedia/commons/9/9b/Brass_monkey_drink.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Brass_monkey_drink.jpg"
+    imageCredit: "Unknown author, CC BY-SA 3.0"
+  - id: alabama-slammer
+    name: "Alabama Slammer"
+    family: "Juicy"
+    tags: ["Juicy"]
+    weight: 2
+    source: wiki
+    ratio: "1:1:1"
+    ratioOf: ["amaretto", "southern comfort", "sloe gin"]
+    ingredients:
+      - {name: "amaretto", role: "liqueur", ml: 15}
+      - {name: "southern comfort", role: "liqueur", ml: 15}
+      - {name: "sloe gin", role: "liqueur", ml: 15}
+      - {name: "orange juice", role: "juice", amount: "top"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Alabama_Slammer_02.jpg/500px-Alabama_Slammer_02.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Alabama_Slammer_02.jpg"
+    imageCredit: "Tim Evanson from Washington, D.C., United States of America, CC BY-SA 2.0"
+  - id: orange-crush
+    name: "Orange Crush"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka"]
+    weight: 2
+    source: wiki
+    ratio: "2:1:3"
+    ratioOf: ["vodka", "triple sec", "orange juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 60}
+      - {name: "triple sec", role: "liqueur", ml: 30}
+      - {name: "orange juice", role: "juice", ml: 90}
+      - {name: "lemon-lime soda", role: "mixer", amount: "splash"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Wes_Moore_holds_an_Orange_Crush_cocktail_%28drink_crop%29.jpg/500px-Wes_Moore_holds_an_Orange_Crush_cocktail_%28drink_crop%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Wes_Moore_holds_an_Orange_Crush_cocktail_(drink_crop).jpg"
+    imageCredit: "Unknown author, CC BY 4.0"
+  - id: sex-on-the-beach
+    name: "Sex on the Beach"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "2:1:2:2"
+    ratioOf: ["vodka", "peach schnapps", "orange juice", "cranberry juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 40}
+      - {name: "peach schnapps", role: "liqueur", ml: 20}
+      - {name: "orange juice", role: "juice", ml: 40}
+      - {name: "cranberry juice", role: "juice", ml: 40}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Sex_On_The_Beach.jpg/500px-Sex_On_The_Beach.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Sex_On_The_Beach.jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: woo-woo
+    name: "Woo Woo"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "3 Ingredients or Fewer"]
+    weight: 2
+    source: wiki
+    ratio: "4:1:5"
+    ratioOf: ["vodka", "peach schnapps", "cranberry juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", parts: 4}
+      - {name: "peach schnapps", role: "liqueur", parts: 1}
+      - {name: "cranberry juice", role: "juice", parts: 5}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Woo_Woo.jpg/500px-Woo_Woo.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Woo_Woo.jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: cape-codder
+    name: "Cape Codder"
+    aliases: ["Vodka Cranberry"]
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "3 Ingredients or Fewer"]
+    weight: 4
+    source: wiki
+    ingredients:
+      - {name: "vodka", role: "spirit"}
+      - {name: "cranberry juice", role: "juice"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Cape_Cod_Tall_%285076311093%29.jpg/500px-Cape_Cod_Tall_%285076311093%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cape_Cod_Tall_(5076311093).jpg"
+    imageCredit: "TheCulinaryGeek from Chicago, USA, CC BY 2.0"
+  - id: sea-breeze
+    name: "Sea Breeze"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "4:12:3"
+    ratioOf: ["vodka", "cranberry juice", "grapefruit juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 40}
+      - {name: "cranberry juice", role: "juice", ml: 120}
+      - {name: "grapefruit juice", role: "juice", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Cocktail_with_vodka.jpg/500px-Cocktail_with_vodka.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Cocktail_with_vodka.jpg"
+    imageCredit: "Wendy from Minneapolis, MN, CC BY 2.0"
+  - id: greyhound
+    name: "Greyhound"
+    family: "Juicy"
+    tags: ["Juicy", "Gin", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:4"
+    ratioOf: ["gin", "grapefruit juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", accept: ["gin", "vodka"], ml: 50}
+      - {name: "grapefruit juice", role: "juice", ml: 200}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Greyhound_Cocktail.jpg/500px-Greyhound_Cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Greyhound_Cocktail.jpg"
+    imageCredit: "Scott Veg, CC BY 2.0"
+  - id: salty-dog
+    name: "Salty Dog"
+    family: "Juicy"
+    tags: ["Juicy", "Gin", "Vodka", "3 Ingredients or Fewer"]
+    weight: 3
+    source: wiki
+    ratio: "1:2"
+    ratioOf: ["gin", "grapefruit juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", accept: ["gin", "vodka"], ml: 60}
+      - {name: "grapefruit juice", role: "juice", ml: 120}
+      - {name: "salt", role: "accent", amount: "rim"}
+    image: "https://upload.wikimedia.org/wikipedia/commons/c/c2/Salty_Dog.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Salty_Dog.jpg"
+    imageCredit: "Momoji3, CC BY-SA 3.0"
+  - id: matador
+    name: "Matador"
+    family: "Juicy"
+    tags: ["Juicy", "Tequila & Mezcal", "3 Ingredients or Fewer"]
+    weight: 1
+    source: wiki
+    ingredients:
+      - {name: "tequila", role: "spirit", amount: "1-1.5 parts"}
+      - {name: "pineapple juice", role: "juice", amount: "2-3 parts"}
+      - {name: "lime juice", role: "citrus", amount: "1/2 lime"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pineapple-2540622.jpg/500px-Pineapple-2540622.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Pineapple-2540622.jpg"
+    imageCredit: "public domain, CC0"
+  - id: french-martini
+    name: "French Martini"
+    family: "Juicy"
+    tags: ["Juicy", "Vodka", "IBA", "3 Ingredients or Fewer"]
+    weight: 4
+    source: iba
+    ratio: "3:1:1"
+    ratioOf: ["vodka", "raspberry liqueur", "pineapple juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 45}
+      - {name: "raspberry liqueur", role: "liqueur", ml: 15}
+      - {name: "pineapple juice", role: "juice", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/French_Martini.jpg/500px-French_Martini.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:French_Martini.jpg"
+    imageCredit: "Keithchief, CC BY-SA 4.0"
+  - id: monkey-gland
+    name: "Monkey Gland"
+    family: "Juicy"
+    tags: ["Juicy", "Gin", "IBA"]
+    weight: 2
+    source: iba
+    ratio: "1:1"
+    ratioOf: ["gin", "orange juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 45}
+      - {name: "orange juice", role: "juice", ml: 45}
+      - {name: "absinthe", role: "liqueur", amount: "1 tbsp"}
+      - {name: "grenadine", role: "sweetener", amount: "1 tbsp"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Monkey_Gland_%2811677703163%29.jpg/500px-Monkey_Gland_%2811677703163%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Monkey_Gland_(11677703163).jpg"
+    imageCredit: "Adrian Scottow from London, England, CC BY-SA 2.0"
+  - id: paradise
+    name: "Paradise"
+    family: "Juicy"
+    tags: ["Juicy", "Gin", "IBA", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "6:4:3"
+    ratioOf: ["gin", "apricot brandy", "orange juice"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "apricot brandy", role: "liqueur", ml: 20}
+      - {name: "orange juice", role: "juice", ml: 15}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Paradise_cocktail.jpg/500px-Paradise_cocktail.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Paradise_cocktail.jpg"
+    imageCredit: "Stuart Webster from Southampton, England, CC BY 2.0"
+  - id: angel-face
+    name: "Angel Face"
+    family: "Duo"
+    tags: ["Duo", "Brandy", "Gin", "IBA", "Equal Parts", "3 Ingredients or Fewer"]
+    weight: 2
+    source: iba
+    ratio: "1:1:1"
+    ratioOf: ["gin", "apricot brandy", "calvados"]
+    ingredients:
+      - {name: "gin", role: "spirit", ml: 30}
+      - {name: "apricot brandy", role: "liqueur", ml: 30}
+      - {name: "calvados", role: "spirit", ml: 30}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/IBA_Cocktail_Angel_Face_%2828068833805%29.jpg/500px-IBA_Cocktail_Angel_Face_%2828068833805%29.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:IBA_Cocktail_Angel_Face_(28068833805).jpg"
+    imageCredit: "Michael Styne from Averill Park, NY, USA, CC BY-SA 2.0"
+  - id: bloody-mary
+    name: "Bloody Mary"
+    family: "Savoury"
+    tags: ["Savoury", "Vodka", "IBA"]
+    weight: 5
+    source: iba
+    ratio: "3:6:1"
+    ratioOf: ["vodka", "tomato juice", "lemon juice"]
+    ingredients:
+      - {name: "vodka", role: "spirit", ml: 45}
+      - {name: "tomato juice", role: "juice", ml: 90}
+      - {name: "lemon juice", role: "citrus", ml: 15}
+      - {name: "worcestershire sauce", role: "accent", amount: "2 dashes"}
+      - {name: "hot sauce", role: "accent", amount: "to taste"}
+      - {name: "celery salt", role: "accent", amount: "to taste"}
+      - {name: "pepper", role: "accent", amount: "to taste"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Bloody_Mary_Coctail_with_celery_stalk_-_Evan_Swigart.jpg/500px-Bloody_Mary_Coctail_with_celery_stalk_-_Evan_Swigart.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bloody_Mary_Coctail_with_celery_stalk_-_Evan_Swigart.jpg"
+    imageCredit: "Evan Swigart from Chicago, USA, CC BY 2.0"
+  - id: caesar
+    name: "Caesar"
+    aliases: ["Bloody Caesar"]
+    family: "Savoury"
+    tags: ["Savoury", "Vodka"]
+    weight: 3
+    source: wiki
+    ingredients:
+      - {name: "vodka", role: "spirit", amount: "30-45 ml"}
+      - {name: "clamato", role: "juice", ml: 180}
+      - {name: "hot sauce", role: "accent", amount: "2 dashes"}
+      - {name: "worcestershire sauce", role: "accent", amount: "4 dashes"}
+      - {name: "celery salt", role: "accent"}
+      - {name: "pepper", role: "accent"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bloody_Caesar.jpg/500px-Bloody_Caesar.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Bloody_Caesar.jpg"
+    imageCredit: "A Minty Penguin, CC BY-SA 4.0"
+  - id: vampiro
+    name: "Vampiro"
+    family: "Savoury"
+    tags: ["Savoury", "Tequila & Mezcal"]
+    weight: 2
+    source: wiki
+    ratio: "5:7:3:1"
+    ratioOf: ["tequila", "tomato juice", "orange juice", "lime juice"]
+    ingredients:
+      - {name: "tequila", role: "spirit", ml: 50}
+      - {name: "tomato juice", role: "juice", ml: 70}
+      - {name: "orange juice", role: "juice", ml: 30}
+      - {name: "lime juice", role: "citrus", ml: 10}
+      - {name: "honey syrup", role: "sweetener", amount: "1 tsp"}
+      - {name: "onion", role: "accent", amount: "1/2 slice"}
+      - {name: "chili", role: "accent", amount: "few slices"}
+      - {name: "worcestershire sauce", role: "accent", amount: "few drops"}
+      - {name: "salt", role: "accent"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Vampiro_coctail_Orange.jpg/500px-Vampiro_coctail_Orange.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Vampiro_coctail_Orange.jpg"
+    imageCredit: "Corvus, CC BY-SA 4.0"
+  - id: michelada
+    name: "Michelada"
+    family: "Savoury"
+    tags: ["Savoury"]
+    weight: 4
+    source: wiki
+    ingredients:
+      - {name: "mexican beer", role: "mixer"}
+      - {name: "lime juice", role: "citrus"}
+      - {name: "hot sauce", role: "accent"}
+      - {name: "salt", role: "accent", amount: "rim"}
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Michelada_2.jpg/500px-Michelada_2.jpg"
+    imagePage: "https://commons.wikimedia.org/wiki/File:Michelada_2.jpg"
+    imageCredit: "Popo le Chien, CC BY-SA 3.0"

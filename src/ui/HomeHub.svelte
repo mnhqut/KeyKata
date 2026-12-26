@@ -36,6 +36,7 @@
     Algorithms: '🌳',
     Rubik: '🧊',
     Cuisine: '🍽️',
+    Cocktails: '🍸',
     Fallacies: '⚖️',
     Rhetoric: '🎭',
     Manipulation: '🛡️',

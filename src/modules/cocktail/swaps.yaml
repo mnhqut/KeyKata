@@ -1,0 +1,150 @@
+# Generated file. swap1: one ingredient changes, same role. swap2: two change. add1: one drink has one extra.
+swap1:
+  - {from: martinez, to: bijou, remove: ["maraschino"], add: ["green chartreuse"]}
+  - {from: manhattan, to: rob-roy, remove: ["rye"], add: ["scotch"]}
+  - {from: hanky-panky, to: negroni, remove: ["fernet"], add: ["campari"]}
+  - {from: bronx, to: queens, remove: ["orange juice"], add: ["pineapple juice"]}
+  - {from: negroni, to: boulevardier, remove: ["gin"], add: ["bourbon"]}
+  - {from: negroni, to: cardinale, remove: ["sweet vermouth"], add: ["dry vermouth"]}
+  - {from: boulevardier, to: old-pal, remove: ["sweet vermouth"], add: ["dry vermouth"]}
+  - {from: old-pal, to: cardinale, remove: ["rye"], add: ["gin"]}
+  - {from: daiquiri, to: caipirinha, remove: ["white rum"], add: ["cachaça"]}
+  - {from: daiquiri, to: caipiroska, remove: ["white rum"], add: ["vodka"]}
+  - {from: daiquiri, to: bacardi-cocktail, remove: ["sugar"], add: ["grenadine"]}
+  - {from: south-side, to: gin-basil-smash, remove: ["mint"], add: ["basil"]}
+  - {from: caipirinha, to: caipiroska, remove: ["cachaça"], add: ["vodka"]}
+  - {from: bacardi-cocktail, to: jack-rose, remove: ["white rum"], add: ["applejack"]}
+  - {from: margarita, to: grand-margarita, remove: ["triple sec"], add: ["grand marnier"]}
+  - {from: margarita, to: kamikaze, remove: ["tequila"], add: ["vodka"]}
+  - {from: sidecar, to: white-lady, remove: ["cognac"], add: ["gin"]}
+  - {from: sidecar, to: lemon-drop-martini, remove: ["cognac"], add: ["vodka"]}
+  - {from: white-lady, to: lemon-drop-martini, remove: ["gin"], add: ["vodka"]}
+  - {from: kamikaze, to: lemon-drop-martini, remove: ["lime juice"], add: ["lemon juice"]}
+  - {from: aviation, to: water-lily, remove: ["maraschino"], add: ["triple sec"]}
+  - {from: john-collins, to: french-75, remove: ["soda water"], add: ["champagne"]}
+  - {from: gin-fizz, to: french-75, remove: ["soda water"], add: ["champagne"]}
+  - {from: gin-rickey, to: ranch-water, remove: ["gin"], add: ["tequila"]}
+  - {from: gin-and-tonic, to: vodka-tonic, remove: ["gin"], add: ["vodka"]}
+  - {from: blue-lagoon, to: honey-deuce, remove: ["blue curaçao"], add: ["raspberry liqueur"]}
+  - {from: shirley-temple, to: roy-rogers, remove: ["ginger ale"], add: ["cola"]}
+  - {from: bellini, to: mimosa, remove: ["peach purée"], add: ["orange juice"]}
+  - {from: kir-royal, to: death-in-the-afternoon, remove: ["crème de cassis"], add: ["absinthe"]}
+  - {from: tinto-de-verano, to: kalimotxo, remove: ["lemon-lime soda"], add: ["cola"]}
+  - {from: black-russian, to: red-russian, remove: ["coffee liqueur"], add: ["cherry liqueur"]}
+  - {from: rusty-nail, to: godfather, remove: ["drambuie"], add: ["amaretto"]}
+  - {from: godfather, to: french-connection, remove: ["scotch"], add: ["cognac"]}
+  - {from: french-connection, to: stinger, remove: ["amaretto"], add: ["white crème de menthe"]}
+  - {from: baby-guinness, to: slippery-nipple, remove: ["coffee liqueur"], add: ["sambuca"]}
+  - {from: screwdriver, to: cape-codder, remove: ["orange juice"], add: ["cranberry juice"]}
+  - {from: screwdriver, to: greyhound, remove: ["orange juice"], add: ["grapefruit juice"]}
+  - {from: cape-codder, to: greyhound, remove: ["cranberry juice"], add: ["grapefruit juice"]}
+swap1_other_role:
+  - {from: old-fashioned, to: mint-julep, remove: ["angostura bitters"], add: ["mint"]}
+  - {from: old-fashioned, to: manhattan, remove: ["sugar"], add: ["sweet vermouth"]}
+  - {from: old-fashioned, to: whiskey-sour, remove: ["angostura bitters"], add: ["lemon juice"]}
+  - {from: mint-julep, to: whiskey-sour, remove: ["mint"], add: ["lemon juice"]}
+  - {from: martinez, to: casino, remove: ["sweet vermouth"], add: ["lemon juice"]}
+  - {from: manhattan, to: boulevardier, remove: ["angostura bitters"], add: ["campari"]}
+  - {from: rob-roy, to: bobby-burns, remove: ["angostura bitters"], add: ["benedictine"]}
+  - {from: bronx, to: damn-the-weather, remove: ["dry vermouth"], add: ["triple sec"]}
+  - {from: negroni, to: americano, remove: ["gin"], add: ["soda water"]}
+  - {from: boulevardier, to: americano, remove: ["bourbon"], add: ["soda water"]}
+  - {from: daiquiri, to: cuba-libre, remove: ["sugar"], add: ["cola"]}
+  - {from: trinidad-sour, to: horsefeather, remove: ["orgeat"], add: ["ginger beer"]}
+  - {from: tommys-margarita, to: margarita, remove: ["agave syrup"], add: ["triple sec"]}
+  - {from: tommys-margarita, to: grand-margarita, remove: ["agave syrup"], add: ["grand marnier"]}
+  - {from: tommys-margarita, to: ranch-water, remove: ["agave syrup"], add: ["soda water"]}
+  - {from: tommys-margarita, to: matador, remove: ["agave syrup"], add: ["pineapple juice"]}
+  - {from: south-side, to: bramble, remove: ["mint"], add: ["crème de mûre"]}
+  - {from: south-side, to: john-collins, remove: ["mint"], add: ["soda water"]}
+  - {from: south-side, to: gin-fizz, remove: ["mint"], add: ["soda water"]}
+  - {from: south-side, to: french-75, remove: ["mint"], add: ["champagne"]}
+  - {from: gin-basil-smash, to: bramble, remove: ["basil"], add: ["crème de mûre"]}
+  - {from: gin-basil-smash, to: john-collins, remove: ["basil"], add: ["soda water"]}
+  - {from: gin-basil-smash, to: gin-fizz, remove: ["basil"], add: ["soda water"]}
+  - {from: gin-basil-smash, to: french-75, remove: ["basil"], add: ["champagne"]}
+  - {from: caipiroska, to: kamikaze, remove: ["sugar"], add: ["triple sec"]}
+  - {from: caipiroska, to: moscow-mule, remove: ["sugar"], add: ["ginger beer"]}
+  - {from: bacardi-cocktail, to: cuba-libre, remove: ["grenadine"], add: ["cola"]}
+  - {from: margarita, to: ranch-water, remove: ["triple sec"], add: ["soda water"]}
+  - {from: margarita, to: matador, remove: ["triple sec"], add: ["pineapple juice"]}
+  - {from: grand-margarita, to: ranch-water, remove: ["grand marnier"], add: ["soda water"]}
+  - {from: grand-margarita, to: matador, remove: ["grand marnier"], add: ["pineapple juice"]}
+  - {from: sidecar, to: japanese-slipper, remove: ["cognac"], add: ["midori"]}
+  - {from: white-lady, to: japanese-slipper, remove: ["gin"], add: ["midori"]}
+  - {from: kamikaze, to: appletini, remove: ["lime juice"], add: ["apple schnapps"]}
+  - {from: kamikaze, to: moscow-mule, remove: ["triple sec"], add: ["ginger beer"]}
+  - {from: lemon-drop-martini, to: appletini, remove: ["lemon juice"], add: ["apple schnapps"]}
+  - {from: lemon-drop-martini, to: japanese-slipper, remove: ["vodka"], add: ["midori"]}
+  - {from: breakfast-martini, to: water-lily, remove: ["orange marmalade"], add: ["crème de violette"]}
+  - {from: corpse-reviver-no-2, to: sunflower, remove: ["lillet blanc"], add: ["elderflower liqueur"]}
+  - {from: aviation, to: casino, remove: ["crème de violette"], add: ["orange bitters"]}
+  - {from: bramble, to: john-collins, remove: ["crème de mûre"], add: ["soda water"]}
+  - {from: bramble, to: gin-fizz, remove: ["crème de mûre"], add: ["soda water"]}
+  - {from: bramble, to: french-75, remove: ["crème de mûre"], add: ["champagne"]}
+  - {from: ranch-water, to: matador, remove: ["soda water"], add: ["pineapple juice"]}
+  - {from: honey-deuce, to: french-martini, remove: ["lemonade"], add: ["pineapple juice"]}
+  - {from: aperol-spritz, to: hugo, remove: ["aperol"], add: ["elderflower liqueur"]}
+  - {from: harvey-wallbanger, to: brass-monkey, remove: ["galliano"], add: ["dark rum"]}
+  - {from: woo-woo, to: sea-breeze, remove: ["peach schnapps"], add: ["grapefruit juice"]}
+  - {from: sea-breeze, to: salty-dog, remove: ["cranberry juice"], add: ["salt"]}
+  - {from: paradise, to: angel-face, remove: ["orange juice"], add: ["calvados"]}
+swap2:
+  - {from: martinez, to: old-etonian, remove: ["sweet vermouth", "maraschino"], add: ["lillet blanc", "crème de noyaux"]}
+  - {from: tipperary, to: bijou, remove: ["irish whiskey", "angostura bitters"], add: ["gin", "orange bitters"]}
+  - {from: hanky-panky, to: rabo-de-galo, remove: ["gin", "fernet"], add: ["cachaça", "cynar"]}
+  - {from: bijou, to: old-etonian, remove: ["green chartreuse", "sweet vermouth"], add: ["lillet blanc", "crème de noyaux"]}
+  - {from: damn-the-weather, to: blood-and-sand, remove: ["gin", "triple sec"], add: ["scotch", "cherry liqueur"]}
+  - {from: negroni, to: old-pal, remove: ["gin", "sweet vermouth"], add: ["rye", "dry vermouth"]}
+  - {from: boulevardier, to: cardinale, remove: ["bourbon", "sweet vermouth"], add: ["gin", "dry vermouth"]}
+  - {from: daiquiri, to: whiskey-sour, remove: ["white rum", "lime juice"], add: ["bourbon", "lemon juice"]}
+  - {from: daiquiri, to: tommys-margarita, remove: ["white rum", "sugar"], add: ["tequila", "agave syrup"]}
+  - {from: daiquiri, to: canchanchara, remove: ["white rum", "sugar"], add: ["cuban aguardiente", "honey syrup"]}
+  - {from: daiquiri, to: jack-rose, remove: ["white rum", "sugar"], add: ["applejack", "grenadine"]}
+  - {from: whiskey-sour, to: caipirinha, remove: ["bourbon", "lemon juice"], add: ["cachaça", "lime"]}
+  - {from: whiskey-sour, to: caipiroska, remove: ["bourbon", "lemon juice"], add: ["vodka", "lime"]}
+  - {from: whiskey-sour, to: jack-rose, remove: ["bourbon", "sugar"], add: ["applejack", "grenadine"]}
+  - {from: pisco-sour, to: clover-club, remove: ["pisco", "sugar"], add: ["gin", "raspberry syrup"]}
+  - {from: tommys-margarita, to: caipirinha, remove: ["tequila", "agave syrup"], add: ["cachaça", "sugar"]}
+  - {from: tommys-margarita, to: caipiroska, remove: ["tequila", "agave syrup"], add: ["vodka", "sugar"]}
+  - {from: tommys-margarita, to: canchanchara, remove: ["tequila", "agave syrup"], add: ["cuban aguardiente", "honey syrup"]}
+  - {from: tommys-margarita, to: bacardi-cocktail, remove: ["tequila", "agave syrup"], add: ["white rum", "grenadine"]}
+  - {from: tommys-margarita, to: jack-rose, remove: ["tequila", "agave syrup"], add: ["applejack", "grenadine"]}
+  - {from: bees-knees, to: ward-8, remove: ["gin", "honey syrup"], add: ["rye", "grenadine"]}
+  - {from: caipirinha, to: canchanchara, remove: ["cachaça", "sugar"], add: ["cuban aguardiente", "honey syrup"]}
+  - {from: caipirinha, to: bacardi-cocktail, remove: ["cachaça", "sugar"], add: ["white rum", "grenadine"]}
+  - {from: caipirinha, to: jack-rose, remove: ["cachaça", "sugar"], add: ["applejack", "grenadine"]}
+  - {from: caipiroska, to: canchanchara, remove: ["vodka", "sugar"], add: ["cuban aguardiente", "honey syrup"]}
+  - {from: caipiroska, to: bacardi-cocktail, remove: ["vodka", "sugar"], add: ["white rum", "grenadine"]}
+  - {from: caipiroska, to: jack-rose, remove: ["vodka", "sugar"], add: ["applejack", "grenadine"]}
+  - {from: canchanchara, to: bacardi-cocktail, remove: ["cuban aguardiente", "honey syrup"], add: ["white rum", "grenadine"]}
+  - {from: canchanchara, to: jack-rose, remove: ["cuban aguardiente", "honey syrup"], add: ["applejack", "grenadine"]}
+  - {from: margarita, to: sidecar, remove: ["tequila", "lime juice"], add: ["cognac", "lemon juice"]}
+  - {from: margarita, to: white-lady, remove: ["tequila", "lime juice"], add: ["gin", "lemon juice"]}
+  - {from: margarita, to: lemon-drop-martini, remove: ["tequila", "lime juice"], add: ["vodka", "lemon juice"]}
+  - {from: grand-margarita, to: kamikaze, remove: ["tequila", "grand marnier"], add: ["vodka", "triple sec"]}
+  - {from: sidecar, to: kamikaze, remove: ["cognac", "lemon juice"], add: ["vodka", "lime juice"]}
+  - {from: white-lady, to: kamikaze, remove: ["gin", "lemon juice"], add: ["vodka", "lime juice"]}
+  - {from: breakfast-martini, to: bramble, remove: ["triple sec", "orange marmalade"], add: ["sugar", "crème de mûre"]}
+  - {from: aviation, to: last-word, remove: ["lemon juice", "crème de violette"], add: ["green chartreuse", "lime juice"]}
+  - {from: moscow-mule, to: cuba-libre, remove: ["vodka", "ginger beer"], add: ["white rum", "cola"]}
+  - {from: alexander, to: white-russian, remove: ["cognac", "dark crème de cacao"], add: ["vodka", "coffee liqueur"]}
+  - {from: harvey-wallbanger, to: woo-woo, remove: ["galliano", "orange juice"], add: ["peach schnapps", "cranberry juice"]}
+  - {from: harvey-wallbanger, to: french-martini, remove: ["galliano", "orange juice"], add: ["raspberry liqueur", "pineapple juice"]}
+  - {from: harvey-wallbanger, to: paradise, remove: ["vodka", "galliano"], add: ["gin", "apricot brandy"]}
+  - {from: woo-woo, to: french-martini, remove: ["peach schnapps", "cranberry juice"], add: ["raspberry liqueur", "pineapple juice"]}
+add1:
+  - {from: old-fashioned, to: toronto, remove: [], add: ["fernet"]}
+  - {from: dry-martini, to: cardinale, remove: [], add: ["campari"]}
+  - {from: sidecar, to: between-the-sheets, remove: [], add: ["white rum"]}
+  - {from: white-lady, to: breakfast-martini, remove: [], add: ["orange marmalade"]}
+  - {from: white-lady, to: water-lily, remove: [], add: ["crème de violette"]}
+  - {from: black-russian, to: white-russian, remove: [], add: ["cream"]}
+  - {from: b-52, to: baby-guinness, remove: ["grand marnier"], add: []}
+  - {from: screwdriver, to: harvey-wallbanger, remove: [], add: ["galliano"]}
+  - {from: screwdriver, to: brass-monkey, remove: [], add: ["dark rum"]}
+  - {from: sex-on-the-beach, to: woo-woo, remove: ["orange juice"], add: []}
+  - {from: woo-woo, to: cape-codder, remove: ["peach schnapps"], add: []}
+  - {from: cape-codder, to: sea-breeze, remove: [], add: ["grapefruit juice"]}
+  - {from: sea-breeze, to: greyhound, remove: ["cranberry juice"], add: []}
+  - {from: greyhound, to: salty-dog, remove: [], add: ["salt"]}
