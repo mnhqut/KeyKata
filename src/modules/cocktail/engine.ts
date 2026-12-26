@@ -1,3 +1,4 @@
+import { pickWeighted, shuffle, type Rng } from '../../core/random';
 import {
   DRINKS,
   FAMILIES,
@@ -13,7 +14,6 @@ import {
 } from './catalog';
 
 export type CocktailTopic = 'build' | 'swap' | 'family';
-export type Rng = () => number;
 
 /** How much the Build prompt gives away. `ratio` asks for the proportions after the ingredients. */
 export type BuildLevel = 'family' | 'slots' | 'name' | 'ratio';
@@ -208,25 +208,6 @@ export function familyMembers(family: string): Drink[] {
 /** Same curve as the cuisine module: a weight-5 item is about 8× as likely as a weight-1 item, and misses raise it further. */
 export function pickScore(weight: number, misses: number): number {
   return Math.pow(weight, 1.3) * (1 + misses * 1.5);
-}
-
-function pickWeighted<T>(items: readonly T[], score: (item: T) => number, rng: Rng): T {
-  const scores = items.map(score);
-  let r = rng() * scores.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < items.length; i++) {
-    r -= scores[i];
-    if (r <= 0) return items[i];
-  }
-  return items[items.length - 1];
-}
-
-function shuffle<T>(items: readonly T[], rng: Rng): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
 }
 
 function pickDrink(pool: readonly Drink[], rng: Rng, weakness: ReadonlyMap<string, number>, avoidId?: string | null): Drink {

@@ -1,8 +1,7 @@
+import { pickWeighted, shuffle, type Rng } from '../../core/random';
 import { DISHES, INGREDIENT_FREQ, type Dish } from './catalog';
 
 export type CuisineTopic = 'match' | 'impostor' | 'reveal';
-
-export type Rng = () => number;
 
 export interface MatchRound {
   kind: 'match';
@@ -42,15 +41,6 @@ export interface ImpostorEvaluation {
   falseAlarms: string[];
 }
 
-function shuffle<T>(items: readonly T[], rng: Rng): T[] {
-  const arr = [...items];
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
 function pickWeightedDish(
   pool: readonly Dish[],
   rng: Rng,
@@ -58,17 +48,11 @@ function pickWeightedDish(
   avoidId?: string | null,
 ): Dish {
   const eligible = pool.length > 1 && avoidId ? pool.filter((d) => d.id !== avoidId) : pool;
-  const weights = eligible.map((d) => {
-    const misses = weakness.get(d.id) ?? 0;
-    return Math.pow(d.weight, 1.3) * (1 + misses * 1.5);
-  });
-  const total = weights.reduce((a, b) => a + b, 0);
-  let r = rng() * total;
-  for (let i = 0; i < eligible.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return eligible[i];
-  }
-  return eligible[eligible.length - 1];
+  return pickWeighted(
+    eligible,
+    (d) => Math.pow(d.weight, 1.3) * (1 + (weakness.get(d.id) ?? 0) * 1.5),
+    rng,
+  );
 }
 
 export function dishHasAll(dish: Dish, ingredients: readonly string[]): boolean {

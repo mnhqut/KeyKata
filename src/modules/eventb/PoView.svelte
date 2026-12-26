@@ -1,5 +1,5 @@
 <script lang="ts">
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import Note from './Note.svelte';
   import { isNamed, poNote, type PoState } from './po';
   import Prompt from './Prompt.svelte';

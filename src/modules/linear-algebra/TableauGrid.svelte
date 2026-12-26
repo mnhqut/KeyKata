@@ -79,8 +79,8 @@
   .tableau {
     border-collapse: collapse;
     font: 0.95rem/1.25 ui-monospace, monospace;
-    background: #101216;
-    border: 1px solid #2e3340;
+    background: var(--bg);
+    border: 1px solid var(--border);
     border-radius: 6px;
     overflow: hidden;
   }
@@ -91,7 +91,7 @@
   td {
     padding: 0.38rem 0.6rem;
     text-align: center;
-    border-bottom: 1px solid #222630;
+    border-bottom: 1px solid var(--border);
     white-space: nowrap;
   }
   .tableau.compact th,
@@ -101,13 +101,13 @@
   thead th {
     color: var(--muted);
     font-weight: 600;
-    border-bottom: 1.5px solid #353b4a;
+    border-bottom: 1.5px solid var(--border-strong);
   }
   .basis-col,
   .basis-cell {
     text-align: left;
     color: var(--muted);
-    border-right: 1px solid #2e3340;
+    border-right: 1px solid var(--border);
     font-weight: 600;
   }
   .row-idx {
@@ -118,15 +118,15 @@
   }
   .rhs-head,
   .rhs-cell {
-    border-left: 1.5px solid #3a4152;
+    border-left: 1.5px solid var(--border-strong);
   }
   .ratio-head,
   .ratio-cell {
-    border-left: 1px dashed #353b4a;
+    border-left: 1px dashed var(--border-strong);
     color: var(--muted);
   }
   .z-row td {
-    border-top: 1.5px solid #3a4152;
+    border-top: 1.5px solid var(--border-strong);
     border-bottom: none;
     font-weight: 600;
   }
@@ -137,18 +137,18 @@
     background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
   .pivot-cell {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid var(--warn);
     outline-offset: -2px;
     border-radius: 4px;
-    color: #fbbf24;
+    color: var(--warn);
     font-weight: 700;
-    background: color-mix(in srgb, #fbbf24 18%, transparent) !important;
+    background: color-mix(in srgb, var(--warn) 18%, transparent) !important;
   }
   .neg-z {
     color: var(--wrong);
   }
   .best-ratio {
-    color: #fbbf24;
+    color: var(--warn);
     font-weight: 700;
   }
 </style>

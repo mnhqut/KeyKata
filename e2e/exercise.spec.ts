@@ -299,16 +299,16 @@ test('fallacies: Spot the Fallacies and Guard Check keyboard flows', async ({ pa
 
   await page.getByRole('button', { name: 'Generate' }).click();
   await expect(page.locator('.passage-text')).toBeVisible();
-  await expect(page.locator('.opt-card')).toHaveCount(6);
+  await expect(page.locator('.options-grid .option-card')).toHaveCount(6);
   await page.keyboard.press('1');
   await page.keyboard.press('Enter');
   await expect(page.locator('.banner')).toBeVisible();
 
   await selectSkill(page, 'Fallacies', 'Guard Check');
   await page.getByRole('button', { name: 'Generate' }).click();
-  await expect(page.locator('.guard-prompt')).toBeVisible();
+  await expect(page.locator('.judge-prompt')).toBeVisible();
   await page.keyboard.press('1');
-  await expect(page.locator('.guard-explain')).toBeVisible();
+  await expect(page.locator('.judge-explain')).toBeVisible();
 });
 
 test('shareable #skill URL, Home Hub, How it works guide, and light/dark theme toggle', async ({ page }) => {
@@ -358,7 +358,7 @@ test('rhetoric: Spot the Devices, 1-click definition, and Effective vs. Misfire'
 
   await page.getByRole('button', { name: 'Generate' }).click();
   await expect(page.locator('.passage-text')).toBeVisible();
-  await expect(page.locator('.opt-card')).toHaveCount(6);
+  await expect(page.locator('.options-grid .option-card')).toHaveCount(6);
 
   // Click ? button on first option to inspect 1-click definition
   await page.locator('.btn-def').first().click();
@@ -370,9 +370,9 @@ test('rhetoric: Spot the Devices, 1-click definition, and Effective vs. Misfire'
 
   await selectSkill(page, 'Rhetoric', 'Effective vs. Misfire');
   await page.getByRole('button', { name: 'Generate' }).click();
-  await expect(page.locator('.grade-prompt')).toBeVisible();
+  await expect(page.locator('.judge-prompt')).toBeVisible();
   await page.keyboard.press('1');
-  await expect(page.locator('.grade-explain')).toBeVisible();
+  await expect(page.locator('.judge-explain')).toBeVisible();
 });
 
 test('manipulation: Spot the Tactics, 1-click definition, and Manipulation vs. Boundary', async ({ page }) => {
@@ -382,7 +382,7 @@ test('manipulation: Spot the Tactics, 1-click definition, and Manipulation vs. B
 
   await page.getByRole('button', { name: 'Generate' }).click();
   await expect(page.locator('.passage-text')).toBeVisible();
-  await expect(page.locator('.opt-card')).toHaveCount(6);
+  await expect(page.locator('.options-grid .option-card')).toHaveCount(6);
 
   // Click ? button on first option to inspect 1-click definition & boundary note
   await page.locator('.btn-def').first().click();
@@ -394,7 +394,7 @@ test('manipulation: Spot the Tactics, 1-click definition, and Manipulation vs. B
 
   await selectSkill(page, 'Manipulation', 'Manipulation vs. Boundary');
   await page.getByRole('button', { name: 'Generate' }).click();
-  await expect(page.locator('.boundary-prompt')).toBeVisible();
+  await expect(page.locator('.judge-prompt')).toBeVisible();
   await page.keyboard.press('1');
-  await expect(page.locator('.boundary-explain')).toBeVisible();
+  await expect(page.locator('.judge-explain')).toBeVisible();
 });

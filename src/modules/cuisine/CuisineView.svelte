@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { loadSettings, type Settings } from '../../core/settings';
+  import { syncedDemoSpeed } from '../../ui/workspace/demoSpeed.svelte';
+  import ScorePill from '../../ui/workspace/ScorePill.svelte';
+  import TagDrawer from '../../ui/workspace/TagDrawer.svelte';
+  import '../../ui/workspace/workspace.css';
   import { CUISINE_TAGS, DISHES, STYLE_TAGS, type Dish } from './catalog';
   import type { CuisineModuleState } from './model';
   import {
@@ -24,16 +27,7 @@
     }
   });
 
-  // Live sync with KeyKata's top-bar Demo speed button (0.5×, 1×, 2×).
-  let demoSpeed = $state(loadSettings().speed);
-  $effect(() => {
-    const onSettings = (e: Event) => {
-      const detail = (e as CustomEvent<Settings>).detail;
-      if (detail?.speed) demoSpeed = detail.speed;
-    };
-    window.addEventListener('keykata:settings', onSettings);
-    return () => window.removeEventListener('keykata:settings', onSettings);
-  });
+  const demoSpeed = syncedDemoSpeed();
 
   const pool = $derived(activeDishPool());
   const round = $derived(cuisineStore.activeRound);
@@ -109,6 +103,15 @@
     return TAG_ICONS[tag] ?? '';
   }
 
+  function tagGroup(label: string, tags: readonly string[]) {
+    return {
+      label,
+      tags: tags.map((name) => ({ name, icon: tagIcon(name) })),
+      selected: cuisineStore.selectedTags,
+      toggle: toggleCuisineTag,
+    };
+  }
+
   // Single-pass Progressive Reveal timer (only in workspace mount `demo === false`).
   let revealPlaying = $state(false);
   let revealToken = 0;
@@ -124,7 +127,7 @@
     revealPlaying = true;
     cuisineStore.revealClueCount = 1;
     for (let i = 2; i <= r.clues.length; i++) {
-      await sleep(Math.round(1400 / demoSpeed));
+      await sleep(Math.round(1400 / demoSpeed.current));
       if (myToken !== revealToken || cuisineStore.revealed) {
         revealPlaying = false;
         return;
@@ -242,7 +245,7 @@
 
 {#if demo}
   <!-- Top control bar (mounted in App.svelte's demo stage) -->
-  <div class="cuisine-bar">
+  <div class="ws ws-bar">
     <div class="bar-row">
       <div class="bar-title">
         <strong>{topicTitle()}</strong>
@@ -255,7 +258,7 @@
         </button>
 
         <button
-          class="btn-tag-toggle"
+          class="btn-filter"
           class:active={cuisineStore.showTagDrawer || cuisineStore.selectedTags.length > 0}
           type="button"
           onclick={toggleTagDrawer}
@@ -264,63 +267,27 @@
           ({pool.length}/{DISHES.length})
         </button>
 
-        {#if cuisineStore.attemptCount > 0}
-          <span class="score-pill" title="Streak · Solved / Attempts">
-            🔥 {cuisineStore.streak} · {cuisineStore.solvedCount}/{cuisineStore.attemptCount}
-          </span>
-        {/if}
+        <ScorePill streak={cuisineStore.streak} solved={cuisineStore.solvedCount} attempts={cuisineStore.attemptCount} />
       </div>
     </div>
 
     {#if cuisineStore.showTagDrawer}
-      <div class="tag-drawer">
-        <div class="tag-group">
-          <span class="tag-group-label">Cuisines</span>
-          <div class="tag-chips">
-            {#each CUISINE_TAGS as tag (tag)}
-              <button
-                type="button"
-                class="tag-chip"
-                class:selected={cuisineStore.selectedTags.includes(tag)}
-                onclick={() => toggleCuisineTag(tag)}
-              >
-                {#if tagIcon(tag)}<span class="chip-ico" aria-hidden="true">{tagIcon(tag)}</span>{/if}{tag}
-              </button>
-            {/each}
-          </div>
-        </div>
-
-        <div class="tag-group">
-          <span class="tag-group-label">Styles</span>
-          <div class="tag-chips">
-            {#each STYLE_TAGS as tag (tag)}
-              <button
-                type="button"
-                class="tag-chip"
-                class:selected={cuisineStore.selectedTags.includes(tag)}
-                onclick={() => toggleCuisineTag(tag)}
-              >
-                {#if tagIcon(tag)}<span class="chip-ico" aria-hidden="true">{tagIcon(tag)}</span>{/if}{tag}
-              </button>
-            {/each}
-          </div>
-        </div>
-
-        <div class="tag-drawer-foot">
+      <TagDrawer
+        groups={[tagGroup('Cuisines', CUISINE_TAGS), tagGroup('Styles', STYLE_TAGS)]}
+        note={`${pool.length} matching dish${pool.length === 1 ? '' : 'es'}`}
+        onClear={clearCuisineTags}
+      >
+        {#snippet options()}
           <button type="button" class="btn-mini" onclick={toggleMatchAllTags}>
             Match: {cuisineStore.matchAllTags ? 'ALL tags (AND)' : 'ANY tag (OR)'}
           </button>
-          {#if cuisineStore.selectedTags.length > 0}
-            <button type="button" class="btn-mini" onclick={clearCuisineTags}>Clear filters</button>
-          {/if}
-          <span class="pool-note">{pool.length} matching dish{pool.length === 1 ? '' : 'es'}</span>
-        </div>
-      </div>
+        {/snippet}
+      </TagDrawer>
     {/if}
   </div>
 {:else}
   <!-- Interactive workspace (mounted in App.svelte's user stage) -->
-  <div class="cuisine-work">
+  <div class="ws ws-work">
     {#if !round}
       <div class="empty-state">
         <p class="empty-title">{topicTitle()}</p>
@@ -627,223 +594,6 @@
 {/if}
 
 <style>
-  .cuisine-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    width: 100%;
-  }
-
-  .bar-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .bar-title {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .bar-title strong {
-    font-size: 0.98rem;
-    color: var(--fg);
-  }
-
-  .bar-sub {
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-
-  .bar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0b0d12;
-    border: none;
-    border-radius: 6px;
-    padding: 0.42rem 0.9rem;
-    font-weight: 650;
-    font-size: 0.84rem;
-    cursor: pointer;
-  }
-  .btn-primary:hover {
-    filter: brightness(1.08);
-  }
-
-  .btn-tag-toggle {
-    background: var(--panel);
-    color: var(--fg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.38rem 0.72rem;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-  .btn-tag-toggle.active {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .score-pill {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.28rem 0.6rem;
-    border-radius: 999px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--fg);
-  }
-
-  .tag-drawer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.7rem 0.8rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-  }
-
-  .tag-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .tag-group-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    min-width: 4.5rem;
-  }
-
-  .tag-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.32rem;
-    flex: 1;
-  }
-
-  .tag-chip {
-    background: var(--panel);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.2rem 0.62rem;
-    font-size: 0.76rem;
-    cursor: pointer;
-  }
-  .tag-chip:hover {
-    color: var(--fg);
-    border-color: var(--muted);
-  }
-  .tag-chip.selected {
-    background: color-mix(in srgb, var(--accent) 18%, var(--panel));
-    border-color: var(--accent);
-    color: var(--fg);
-    font-weight: 600;
-  }
-
-  .tag-drawer-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    padding-top: 0.25rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .pool-note {
-    margin-left: auto;
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-
-  .btn-mini {
-    background: var(--panel);
-    color: var(--fg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 0.22rem 0.55rem;
-    font-size: 0.75rem;
-    cursor: pointer;
-  }
-  .btn-mini:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-
-  .cuisine-work {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    width: 100%;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 1.8rem 1rem;
-    color: var(--muted);
-  }
-  .empty-title {
-    font-size: 1.08rem;
-    font-weight: 650;
-    color: var(--fg);
-    margin: 0 0 0.4rem;
-  }
-  .empty-desc {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-
-  .banner {
-    padding: 0.55rem 0.8rem;
-    border-radius: 7px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    background: var(--panel);
-    border: 1px solid var(--border);
-  }
-  .banner.ok {
-    border-color: #2ecc71;
-    color: #2ecc71;
-    background: color-mix(in srgb, #2ecc71 10%, var(--panel));
-  }
-  .banner.wrong {
-    border-color: #e74c3c;
-    color: #ff7675;
-    background: color-mix(in srgb, #e74c3c 10%, var(--panel));
-  }
-
-  .prompt-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-  }
-
-  .prompt-label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-
   .reveal-head {
     display: flex;
     flex-wrap: wrap;
@@ -855,23 +605,6 @@
   .reveal-controls {
     display: flex;
     gap: 0.4rem;
-  }
-
-  .ingredient-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .ing-pill {
-    padding: 0.34rem 0.78rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 16%, var(--panel));
-    border: 1px solid var(--accent);
-    color: var(--fg);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-transform: capitalize;
   }
 
   .ing-pill.latest {
@@ -926,58 +659,10 @@
     gap: 0.48rem;
   }
 
-  .option-card {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-align: left;
-    padding: 0.62rem 0.8rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    cursor: pointer;
-    transition: border-color 0.12s, background 0.12s;
-  }
-
-  .option-card:hover:not(:disabled) {
-    border-color: var(--muted);
-  }
-
-  .option-card.selected {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  }
-
-  .option-card.correct {
-    border-color: #2ecc71;
-    background: color-mix(in srgb, #2ecc71 12%, var(--bg));
-  }
-
-  .option-card.missed {
-    border-color: #f1c40f;
-    background: color-mix(in srgb, #f1c40f 12%, var(--bg));
-  }
-
-  .option-card.wrong {
-    border-color: #e74c3c;
-    background: color-mix(in srgb, #e74c3c 12%, var(--bg));
-  }
-
-  .option-card:disabled,
-  .option-card.disabled {
-    cursor: default;
-  }
-
   .selectable {
     user-select: text;
     -webkit-user-select: text;
     cursor: text;
-  }
-
-  .btn-ico,
-  .chip-ico {
-    margin-right: 0.3rem;
   }
 
   .option-meta {
@@ -998,10 +683,12 @@
     cursor: pointer;
     transition: border-color 0.12s, color 0.12s;
   }
+
   .btn-copy:hover {
     color: var(--fg);
     border-color: var(--muted);
   }
+
   .btn-copy.copied {
     color: #2ecc71;
     border-color: #2ecc71;
@@ -1009,27 +696,6 @@
 
   .option-card.compact .option-name {
     text-transform: capitalize;
-  }
-
-  .key-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 5px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-
-  .option-card.selected .key-badge {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0b0d12;
   }
 
   .option-body {
@@ -1045,11 +711,6 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem;
-  }
-
-  .option-name {
-    font-size: 0.94rem;
-    font-weight: 600;
   }
 
   .option-cuisine {
@@ -1096,90 +757,6 @@
     background: color-mix(in srgb, #e74c3c 14%, transparent);
   }
 
-  .action-row {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-
-  .btn-submit {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    background: var(--accent);
-    color: #0b0d12;
-    border: none;
-    border-radius: 6px;
-    padding: 0.48rem 1rem;
-    font-size: 0.86rem;
-    font-weight: 650;
-    cursor: pointer;
-  }
-  .btn-submit:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-  .btn-submit kbd {
-    font-size: 0.72rem;
-    padding: 0.08rem 0.32rem;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.16);
-  }
-
-  .reveal-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 22rem));
-    justify-content: center;
-    gap: 0.85rem;
-    margin-top: 0.2rem;
-  }
-
-  .photo-card {
-    margin: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .photo-card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 17rem;
-    object-fit: contain;
-    display: block;
-    background: var(--panel-alt);
-  }
-
-  .photo-fallback {
-    aspect-ratio: 4 / 3;
-    max-height: 17rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
-  .photo-card figcaption {
-    padding: 0.6rem 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .cap-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-  }
-
   .cap-cuisine {
     font-size: 0.74rem;
     color: var(--muted);
@@ -1190,14 +767,5 @@
     color: var(--muted);
     line-height: 1.4;
     text-transform: capitalize;
-  }
-
-  kbd {
-    font-family: inherit;
-    font-size: 0.74rem;
-    padding: 0.08rem 0.34rem;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    background: var(--panel);
   }
 </style>

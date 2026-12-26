@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { loadSettings, type Settings } from '../../core/settings';
   import { caseMoves, PLL_CASES, type PllCase } from './catalog';
   import Cube3D from './Cube3D.svelte';
   import {
@@ -29,6 +28,8 @@
     undoCubeMove,
   } from './store.svelte';
   import TopLayerSvg from './TopLayerSvg.svelte';
+  import { syncedDemoSpeed } from '../../ui/workspace/demoSpeed.svelte';
+  import '../../ui/workspace/workbench.css';
 
   let { state: viewState, demo }: { state: CubeModuleState; demo: boolean } = $props();
 
@@ -38,16 +39,7 @@
     }
   });
 
-  // Live sync with KeyKata's top-bar Demo speed button (0.5×, 1×, 2×).
-  let demoSpeed = $state(loadSettings().speed);
-  $effect(() => {
-    const onSettings = (e: Event) => {
-      const detail = (e as CustomEvent<Settings>).detail;
-      if (detail?.speed) demoSpeed = detail.speed;
-    };
-    window.addEventListener('keykata:settings', onSettings);
-    return () => window.removeEventListener('keykata:settings', onSettings);
-  });
+  const demoSpeed = syncedDemoSpeed();
 
   const userCube = $derived(cubeStore.stack.at(-1) ?? null);
   const activeCase = $derived(cubeStore.activeCase);
@@ -65,7 +57,7 @@
   let pllGuess = $state('');
   let selectedCaseId = $state('');
 
-  const turnDurationMs = $derived(Math.round(320 / demoSpeed));
+  const turnDurationMs = $derived(Math.round(320 / demoSpeed.current));
 
   function sleep(ms: number) {
     return new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -111,7 +103,7 @@
     turningMove = null;
     turnActive = false;
 
-    await sleep(Math.round(450 / demoSpeed));
+    await sleep(Math.round(450 / demoSpeed.current));
     if (myToken !== animToken) return;
 
     for (let i = 0; i < moves.length; i++) {
@@ -122,18 +114,18 @@
       await sleep(20);
       if (myToken !== animToken) return;
       turnActive = true;
-      await sleep(Math.round(380 / demoSpeed));
+      await sleep(Math.round(380 / demoSpeed.current));
       if (myToken !== animToken) return;
       cur = applyMove(cur, mv);
       animCube = cur;
       turningMove = null;
       turnActive = false;
-      await sleep(Math.round(240 / demoSpeed));
+      await sleep(Math.round(240 / demoSpeed.current));
       if (myToken !== animToken) return;
     }
 
     // Hold briefly on solved result, then return control to user's cube state.
-    await sleep(Math.round(900 / demoSpeed));
+    await sleep(Math.round(900 / demoSpeed.current));
     if (myToken !== animToken) return;
     demoPlaying = false;
     demoMoveIdx = -1;
@@ -211,7 +203,7 @@
 </script>
 
 {#if demo}
-  <div class="header-bar">
+  <div class="wb header-bar">
     <div class="control-group">
       <span class="label">Mode</span>
       <button type="button" class:active={cubeStore.mode === 'demo'} onclick={() => setCubeMode('demo')}>
@@ -251,7 +243,7 @@
     </div>
   </div>
 {:else if !activeCase || !shownCube}
-  <div class="empty-state">
+  <div class="wb empty-state">
     <p>
       <strong>{topicTitle}</strong> ·
       <strong>{cubeStore.mode === 'demo' ? 'Demo mode' : 'Practice mode'}</strong>
@@ -270,7 +262,7 @@
     <p class="sub">Press <strong>Generate</strong> above to start.</p>
   </div>
 {:else}
-  <div class="workspace">
+  <div class="wb workspace">
     <!-- Case title + Demo controls -->
     <div class="meta">
       {#if cubeStore.topic !== 'pll' || cubeStore.mode === 'demo' || cubeStore.done}
@@ -444,103 +436,28 @@
 {/if}
 
 <style>
-  .header-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-    width: 100%;
-  }
-  .control-group {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-wrap: wrap;
-  }
-  .control-group button {
-    font-size: 0.82rem;
-    padding: 0.24rem 0.58rem;
-    color: var(--fg);
-    border-color: #4b5563;
-    background: #181c24;
-  }
-  .control-group button:hover {
-    border-color: #9ca3af;
-  }
-  .control-group button.active {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
-    font-weight: 600;
-  }
   .case-select {
     font: 0.82rem system-ui, sans-serif;
-    background: #181c24;
+    background: var(--panel);
     color: var(--fg);
-    border: 1px solid #4b5563;
+    border: 1px solid var(--border-strong);
     border-radius: 5px;
     padding: 0.24rem 0.45rem;
     max-width: 13rem;
   }
-  .generate-btn {
-    border-color: var(--accent);
-    color: #0b111a;
-    background: var(--accent);
-    font-weight: 700;
-    padding: 0.3rem 0.9rem;
-  }
-  .label {
-    color: var(--muted);
-    font-size: 0.78rem;
-    margin-right: 0.1rem;
-  }
-  .empty-state {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 1rem 0;
-    text-align: center;
-    color: var(--muted);
-  }
-  .empty-state p {
-    margin: 0;
-  }
-  .empty-state strong {
-    color: var(--fg);
-  }
-  .empty-state .sub {
-    font-size: 0.88rem;
-    max-width: 34rem;
-  }
   .workspace {
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
-    width: 100%;
-  }
-  .meta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    font-size: 0.84rem;
   }
   .badge {
+    text-transform: none;
+    letter-spacing: normal;
     font-weight: 700;
-    color: var(--accent);
+    margin-right: 0;
   }
   .streak {
     font-size: 0.82rem;
-    color: #fbbf24;
+    color: var(--warn);
     font-weight: 600;
-  }
-  .replay-btn {
-    font-size: 0.78rem;
-    padding: 0.16rem 0.55rem;
   }
   .visual-row {
     display: flex;
@@ -575,15 +492,15 @@
     font: 0.95rem ui-monospace, monospace;
     padding: 0.22rem 0.6rem;
     border-radius: 6px;
-    border: 1px solid #353b48;
-    background: #14171f;
+    border: 1px solid var(--border-strong);
+    background: var(--panel-alt);
     color: var(--fg);
     transition: border-color 0.15s, background 0.15s, color 0.15s;
   }
   .chunk-pill.active {
-    border-color: #fbbf24;
-    color: #fbbf24;
-    background: color-mix(in srgb, #fbbf24 16%, transparent);
+    border-color: var(--warn);
+    color: var(--warn);
+    background: color-mix(in srgb, var(--warn) 16%, transparent);
     font-weight: 700;
   }
   .cue {
@@ -596,13 +513,6 @@
   .controls-card {
     width: 100%;
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    padding: 0.75rem;
-    border: 1px solid #2a2e36;
-    border-radius: 8px;
-    background: color-mix(in srgb, #14171c 75%, transparent);
   }
   .move-pad {
     display: grid;
@@ -617,8 +527,8 @@
   .move-btn {
     font: 600 0.84rem ui-monospace, monospace;
     padding: 0.32rem 0.2rem;
-    border-color: #3b4254;
-    background: #171b24;
+    border-color: var(--border-strong);
+    background: var(--panel);
   }
   .move-btn:hover:not(:disabled) {
     border-color: var(--accent);
@@ -634,27 +544,12 @@
     min-width: 3.4rem;
     font: 700 0.9rem ui-monospace, monospace;
     padding: 0.35rem 0.7rem;
-    border-color: #3b4254;
-    background: #171b24;
+    border-color: var(--border-strong);
+    background: var(--panel);
   }
   .pll-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
-  }
-  .type-row {
-    display: flex;
-    gap: 0.45rem;
-    flex-wrap: wrap;
-  }
-  .op-input {
-    flex: 1;
-    min-width: 14rem;
-    font: 0.92rem ui-monospace, monospace;
-    background: #101216;
-    color: inherit;
-    border: 1px solid #383d48;
-    border-radius: 5px;
-    padding: 0.3rem 0.5rem;
   }
   .log {
     margin: 0;
@@ -666,40 +561,6 @@
     font-family: ui-monospace, monospace;
   }
   .actions {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    justify-content: center;
     width: 100%;
-  }
-  button.primary {
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 600;
-  }
-  button.declare-btn {
-    margin-left: auto;
-    border-color: #fbbf24;
-    color: #fbbf24;
-    font-weight: 600;
-  }
-  .hint-box {
-    margin: 0;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .status {
-    margin: 0;
-    text-align: center;
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-  .status.ok {
-    color: var(--accent);
-  }
-  .status.wrong {
-    color: var(--wrong);
   }
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { goalNote, isGoal, type GoalState } from './goal';
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import Note from './Note.svelte';
   import Prompt from './Prompt.svelte';
   import { toSymbols } from './term';

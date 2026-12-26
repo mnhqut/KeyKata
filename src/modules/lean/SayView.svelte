@@ -1,4 +1,5 @@
 <script lang="ts">
+  import InputLine from '../../ui/InputLine.svelte';
   import { flush } from './input';
   import { isSaid, isSaidOtherwise, type SayState } from './say';
 
@@ -18,9 +19,7 @@
   </dl>
   {#if say.hint}<p class="hint">{say.hint}</p>{/if}
 {:else}
-  <pre class="source">{#if frame}<span class="frame">{frame[0]}</span>{/if}{typed}<span class="caret"></span>{#if frame}<span
-        class="frame">{frame[1]}</span
-      >{/if}</pre>
+  <InputLine text={typed} before={frame?.[0]} after={frame?.[1]} />
   {#if !solved && isSaidOtherwise(say)}
     <p class="hint">Means the same in Lean. This exercise practises another way to say it.</p>
   {/if}
@@ -63,22 +62,5 @@
     text-align: center;
     color: var(--muted);
     font-size: 0.95rem;
-  }
-  .source {
-    margin: 0;
-    min-height: 1.6em;
-    font: 1.15rem/1.6 ui-monospace, monospace;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .frame {
-    color: var(--muted);
-  }
-  .caret {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    vertical-align: text-bottom;
-    background: var(--accent);
   }
 </style>

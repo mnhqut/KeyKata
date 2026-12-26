@@ -1,5 +1,5 @@
 <script lang="ts">
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import Note from './Note.svelte';
   import { sayVerdict, wantedKind, type SayState } from './say';
   import { toSymbols } from './term';

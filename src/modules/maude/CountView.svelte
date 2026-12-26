@@ -1,5 +1,5 @@
 <script lang="ts">
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import { isCounted, type MatchState } from './match';
   import Matchers from './Matchers.svelte';
   import Note from './Note.svelte';

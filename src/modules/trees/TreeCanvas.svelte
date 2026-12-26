@@ -96,15 +96,15 @@
     width: min(100%, 19rem);
   }
   .tree-edge {
-    stroke: #475063;
+    stroke: var(--border-strong);
     stroke-width: 2;
   }
   .node-group.clickable {
     cursor: pointer;
   }
   .node-circle {
-    fill: #181c24;
-    stroke: #64748b;
+    fill: var(--panel);
+    stroke: var(--muted);
     stroke-width: 2.2;
     transition: stroke 0.18s, fill 0.18s;
   }
@@ -125,7 +125,7 @@
     stroke-width: 3.2;
   }
   .node-circle.highlighted {
-    stroke: #fbbf24;
+    stroke: var(--warn);
     stroke-width: 3.4;
   }
   .node-group.clickable:hover .node-circle {
@@ -133,6 +133,10 @@
   }
   .node-key {
     font: 700 13px ui-monospace, monospace;
+    fill: var(--fg);
+  }
+  .node-circle.rb-red + .node-key,
+  .node-circle.rb-black + .node-key {
     fill: #f8fafc;
   }
   .bf-badge {

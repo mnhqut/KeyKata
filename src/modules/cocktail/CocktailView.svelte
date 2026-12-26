@@ -1,5 +1,8 @@
 <script lang="ts">
   import { tick } from 'svelte';
+  import ScorePill from '../../ui/workspace/ScorePill.svelte';
+  import TagDrawer from '../../ui/workspace/TagDrawer.svelte';
+  import '../../ui/workspace/workspace.css';
   import { BASE_TAGS, DRINKS, drinkById, FAMILIES, STYLE_TAGS, type Drink, type Ingredient } from './catalog';
   import { familyMembers, required, type CocktailTopic } from './engine';
   import type { CocktailModuleState } from './model';
@@ -267,7 +270,7 @@
 {/snippet}
 
 {#if demo}
-  <div class="cocktail-bar">
+  <div class="ws ws-bar">
     <div class="bar-row">
       <div class="bar-title">
         <strong>{topic.title}</strong>
@@ -279,7 +282,7 @@
           <span class="btn-ico" aria-hidden="true">{round ? '➡️' : '🎲'}</span>{round ? 'Next Round' : 'Generate'}
         </button>
         <button
-          class="btn-tag-toggle"
+          class="btn-filter"
           class:active={cocktailStore.showTagDrawer || settings.tags.length > 0}
           type="button"
           aria-expanded={cocktailStore.showTagDrawer}
@@ -288,11 +291,7 @@
           <span class="btn-ico" aria-hidden="true">🏷️</span>Tags: {settings.tags.length === 0 ? 'All' : settings.tags.length}
           ({pool.length}/{DRINKS.length})
         </button>
-        {#if cocktailStore.attemptCount > 0}
-          <span class="score-pill" title="Streak · Solved / Attempts">
-            🔥 {cocktailStore.streak} · {cocktailStore.solvedCount}/{cocktailStore.attemptCount}
-          </span>
-        {/if}
+        <ScorePill streak={cocktailStore.streak} solved={cocktailStore.solvedCount} attempts={cocktailStore.attemptCount} />
       </div>
     </div>
 
@@ -316,39 +315,26 @@
     </div>
 
     {#if cocktailStore.showTagDrawer}
-      <div class="tag-drawer">
-        {#each TAG_GROUPS as [label, tags] (label)}
-          <div class="tag-group">
-            <span class="tag-group-label">{label}</span>
-            <div class="tag-chips">
-              {#each tags as tag (tag)}
-                <button
-                  type="button"
-                  class="tag-chip"
-                  class:selected={settings.tags.includes(tag)}
-                  aria-pressed={settings.tags.includes(tag)}
-                  onclick={() => toggleCocktailTag(tag)}
-                >
-                  {tag}
-                </button>
-              {/each}
-            </div>
-          </div>
-        {/each}
-        <div class="tag-drawer-foot">
+      <TagDrawer
+        groups={TAG_GROUPS.map(([label, tags]) => ({
+          label,
+          tags: tags.map((name) => ({ name })),
+          selected: settings.tags,
+          toggle: toggleCocktailTag,
+        }))}
+        note={`${pool.length} matching drink${pool.length === 1 ? '' : 's'}`}
+        onClear={() => updateCocktailSettings({ tags: [] })}
+      >
+        {#snippet options()}
           <button type="button" class="btn-mini" onclick={() => updateCocktailSettings({ matchAll: !settings.matchAll })}>
             Match: {settings.matchAll ? 'ALL tags (AND)' : 'ANY tag (OR)'}
           </button>
-          {#if settings.tags.length > 0}
-            <button type="button" class="btn-mini" onclick={() => updateCocktailSettings({ tags: [] })}>Clear filters</button>
-          {/if}
-          <span class="pool-note">{pool.length} matching drink{pool.length === 1 ? '' : 's'}</span>
-        </div>
-      </div>
+        {/snippet}
+      </TagDrawer>
     {/if}
   </div>
 {:else}
-  <div class="cocktail-work">
+  <div class="ws ws-work">
     {#if !round}
       <div class="empty-state">
         <p class="empty-title">{topic.title}</p>
@@ -581,395 +567,6 @@
 {/if}
 
 <style>
-  .cocktail-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    width: 100%;
-  }
-
-  .bar-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .bar-title {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .bar-title strong {
-    font-size: 0.98rem;
-    color: var(--fg);
-  }
-
-  .bar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .btn-primary {
-    background: var(--accent);
-    color: #0b0d12;
-    border: none;
-    border-radius: 6px;
-    padding: 0.42rem 0.9rem;
-    font-weight: 650;
-    font-size: 0.84rem;
-    cursor: pointer;
-  }
-
-  .btn-primary:hover {
-    filter: brightness(1.08);
-  }
-
-  .btn-tag-toggle {
-    background: var(--panel);
-    color: var(--fg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.38rem 0.72rem;
-    font-size: 0.8rem;
-    cursor: pointer;
-  }
-
-  .btn-tag-toggle.active {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .score-pill {
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 0.28rem 0.6rem;
-    border-radius: 999px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    color: var(--fg);
-  }
-
-  .tag-drawer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.7rem 0.8rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-  }
-
-  .tag-group {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .tag-group-label {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    min-width: 4.5rem;
-  }
-
-  .tag-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.32rem;
-    flex: 1;
-  }
-
-  .tag-chip {
-    background: var(--panel);
-    color: var(--muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.2rem 0.62rem;
-    font-size: 0.76rem;
-    cursor: pointer;
-  }
-
-  .tag-chip:hover {
-    color: var(--fg);
-    border-color: var(--muted);
-  }
-
-  .tag-chip.selected {
-    background: color-mix(in srgb, var(--accent) 18%, var(--panel));
-    border-color: var(--accent);
-    color: var(--fg);
-    font-weight: 600;
-  }
-
-  .tag-drawer-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    padding-top: 0.25rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .pool-note {
-    margin-left: auto;
-    font-size: 0.76rem;
-    color: var(--muted);
-  }
-
-  .btn-mini {
-    background: var(--panel);
-    color: var(--fg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 0.22rem 0.55rem;
-    font-size: 0.75rem;
-    cursor: pointer;
-  }
-
-  .btn-mini:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-
-  .cocktail-work {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    width: 100%;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 1.8rem 1rem;
-    color: var(--muted);
-  }
-
-  .empty-title {
-    font-size: 1.08rem;
-    font-weight: 650;
-    color: var(--fg);
-    margin: 0 0 0.4rem;
-  }
-
-  .empty-desc {
-    margin: 0;
-    font-size: 0.88rem;
-    line-height: 1.5;
-  }
-
-  .banner {
-    padding: 0.55rem 0.8rem;
-    border-radius: 7px;
-    font-size: 0.86rem;
-    font-weight: 600;
-    background: var(--panel);
-    border: 1px solid var(--border);
-  }
-
-  .banner.ok {
-    border-color: #2ecc71;
-    color: #2ecc71;
-    background: color-mix(in srgb, #2ecc71 10%, var(--panel));
-  }
-
-  .banner.wrong {
-    border-color: #e74c3c;
-    color: color-mix(in srgb, #e74c3c 75%, var(--fg));
-    background: color-mix(in srgb, #e74c3c 10%, var(--panel));
-  }
-
-  .prompt-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    padding: 0.85rem 1rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-  }
-
-  .prompt-label {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-
-  .ingredient-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .ing-pill {
-    padding: 0.34rem 0.78rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 16%, var(--panel));
-    border: 1px solid var(--accent);
-    color: var(--fg);
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-transform: capitalize;
-  }
-
-  .option-card {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    text-align: left;
-    padding: 0.62rem 0.8rem;
-    border-radius: 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--fg);
-    cursor: pointer;
-    transition: border-color 0.12s, background 0.12s;
-  }
-
-  .option-card:hover:not(:disabled) {
-    border-color: var(--muted);
-  }
-
-  .option-card.correct {
-    border-color: #2ecc71;
-    background: color-mix(in srgb, #2ecc71 12%, var(--bg));
-  }
-
-  .option-card.wrong {
-    border-color: #e74c3c;
-    background: color-mix(in srgb, #e74c3c 12%, var(--bg));
-  }
-
-  .option-card:disabled {
-    cursor: default;
-  }
-
-  .btn-ico {
-    margin-right: 0.3rem;
-  }
-
-  .key-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border-radius: 5px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-
-  .option-name {
-    font-size: 0.94rem;
-    font-weight: 600;
-  }
-
-  .action-row {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.5rem;
-  }
-
-  .btn-submit {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    background: var(--accent);
-    color: #0b0d12;
-    border: none;
-    border-radius: 6px;
-    padding: 0.48rem 1rem;
-    font-size: 0.86rem;
-    font-weight: 650;
-    cursor: pointer;
-  }
-
-  .btn-submit:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-
-  .btn-submit kbd {
-    font-size: 0.72rem;
-    padding: 0.08rem 0.32rem;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.16);
-  }
-
-  .reveal-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 22rem));
-    justify-content: center;
-    gap: 0.85rem;
-    margin-top: 0.2rem;
-  }
-
-  .photo-card {
-    margin: 0;
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-  }
-
-  .photo-card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: 17rem;
-    object-fit: contain;
-    display: block;
-    background: var(--panel-alt);
-  }
-
-  .photo-fallback {
-    aspect-ratio: 4 / 3;
-    max-height: 17rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-
-  .photo-card figcaption {
-    padding: 0.6rem 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-
-  .cap-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-  }
-
-  kbd {
-    font-family: inherit;
-    font-size: 0.74rem;
-    padding: 0.08rem 0.34rem;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-  }
-
   .segments {
     display: flex;
     flex-wrap: wrap;
@@ -1036,6 +633,7 @@
     border-radius: 8px;
     border: 1px solid transparent;
   }
+
   .change-slot.current {
     border-color: var(--accent);
   }
@@ -1074,6 +672,7 @@
     color: var(--fg);
     font: inherit;
   }
+
   .answer-input:focus {
     outline: none;
     border-color: var(--accent);
@@ -1087,11 +686,13 @@
     border: 1px solid var(--border);
     background: var(--panel);
   }
+
   .suggestions li {
     padding: 0.34rem 0.6rem;
     border-radius: 5px;
     cursor: pointer;
   }
+
   .suggestions li[aria-selected='true'] {
     background: color-mix(in srgb, var(--accent) 22%, var(--panel));
   }
@@ -1110,15 +711,19 @@
     background: color-mix(in srgb, var(--tone) 14%, var(--panel));
     color: var(--fg);
   }
+
   .result-pill.hit {
     --tone: #2ecc71;
   }
+
   .result-pill.near {
     --tone: #e67e22;
   }
+
   .result-pill.missed {
     --tone: #f1c40f;
   }
+
   .result-pill.extra {
     --tone: #e74c3c;
   }
@@ -1129,6 +734,7 @@
     padding: 0;
     font-size: 0.8rem;
   }
+
   .recipe li {
     display: flex;
     justify-content: space-between;
@@ -1149,6 +755,7 @@
     margin: 0;
     padding: 0;
   }
+
   .members li {
     font-size: 0.82rem;
     padding: 0.16rem 0.55rem;
@@ -1156,6 +763,7 @@
     border: 1px solid var(--border);
     color: var(--muted);
   }
+
   .members li.named {
     border-color: #2ecc71;
     color: var(--fg);

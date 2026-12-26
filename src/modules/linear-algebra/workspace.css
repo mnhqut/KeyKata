@@ -1,0 +1,39 @@
+/* Layout shared by the Gaussian and Simplex workspaces, on top of ui/workspace/workbench.css. */
+.la .current-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.la .current-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+.la .block-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.la .builder-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font: 0.95rem ui-monospace, monospace;
+}
+.la select,
+.la .coef-input {
+  font: 0.92rem ui-monospace, monospace;
+  background: var(--bg);
+  color: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 0.3rem 0.45rem;
+}
+.la .err {
+  margin: 0;
+  color: var(--wrong);
+  font-size: 0.82rem;
+}

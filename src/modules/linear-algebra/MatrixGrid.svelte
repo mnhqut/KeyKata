@@ -131,7 +131,7 @@
     outline: 1.5px solid color-mix(in srgb, #60a5fa 70%, transparent);
   }
   .cell.pivot {
-    border: 1.5px solid #fbbf24;
+    border: 1.5px solid var(--warn);
     border-radius: 999px;
   }
 </style>

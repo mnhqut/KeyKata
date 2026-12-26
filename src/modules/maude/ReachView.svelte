@@ -1,6 +1,6 @@
 <script lang="ts">
   import Derivation from './Derivation.svelte';
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import Note from './Note.svelte';
   import Prompt from './Prompt.svelte';
   import { isReached, isStuck, type ReachState } from './reach';

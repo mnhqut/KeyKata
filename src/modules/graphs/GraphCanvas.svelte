@@ -162,7 +162,7 @@
     cursor: pointer;
   }
   .edge-line {
-    stroke: #3b4254;
+    stroke: var(--border-strong);
     stroke-width: 2.2;
     transition: stroke 0.2s, stroke-width 0.2s;
   }
@@ -176,7 +176,7 @@
     stroke-width: 3.4;
   }
   .edge-line.highlighted {
-    stroke: #fbbf24;
+    stroke: var(--warn);
     stroke-width: 3.8;
   }
   .edge-line.skipped {
@@ -189,29 +189,29 @@
     stroke-width: 3;
   }
   .weight-bg {
-    fill: #151820;
-    stroke: #353b48;
+    fill: var(--panel);
+    stroke: var(--border-strong);
     stroke-width: 1;
   }
   .weight-bg.selected {
     stroke: var(--ok, #4ade80);
   }
   .weight-bg.highlighted {
-    stroke: #fbbf24;
-    fill: #241e10;
+    stroke: var(--warn);
+    fill: color-mix(in srgb, var(--warn) 14%, var(--panel));
   }
   .weight-bg.skipped {
     opacity: 0.45;
   }
   .weight-text {
     font: 600 11px ui-monospace, monospace;
-    fill: #cbd5e1;
+    fill: var(--fg-soft);
   }
   .weight-text.selected {
     fill: var(--ok, #4ade80);
   }
   .weight-text.highlighted {
-    fill: #fbbf24;
+    fill: var(--warn);
   }
   .weight-text.skipped {
     fill: var(--wrong);
@@ -219,18 +219,18 @@
     opacity: 0.6;
   }
   .node-circle {
-    fill: #151820;
-    stroke: #4b5563;
+    fill: var(--panel);
+    stroke: var(--border-strong);
     stroke-width: 2.2;
     transition: stroke 0.2s, fill 0.2s;
   }
   .node-circle.settled {
-    fill: color-mix(in srgb, var(--ok, #4ade80) 16%, #151820);
+    fill: color-mix(in srgb, var(--ok, #4ade80) 16%, var(--panel));
     stroke: var(--ok, #4ade80);
   }
   .node-circle.active {
-    fill: color-mix(in srgb, #fbbf24 22%, #151820);
-    stroke: #fbbf24;
+    fill: color-mix(in srgb, var(--warn) 22%, var(--panel));
+    stroke: var(--warn);
     stroke-width: 3;
   }
   .node-group.clickable:hover .node-circle:not(.settled) {
@@ -244,13 +244,13 @@
     fill: var(--ok, #4ade80);
   }
   .node-id.active {
-    fill: #fbbf24;
+    fill: var(--warn);
   }
   .node-sub {
     font: 600 11px ui-monospace, monospace;
     fill: var(--accent);
   }
   .node-sub.active {
-    fill: #fbbf24;
+    fill: var(--warn);
   }
 </style>

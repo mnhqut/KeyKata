@@ -1,0 +1,290 @@
+/*
+ * Shared look of the round-based workspace modules (cuisine, cocktail, technique).
+ * Everything sits under :where(.ws), which adds no specificity, so a view's own scoped rules always win.
+ */
+.ws-bar,
+.ws-work {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.ws-bar {
+  gap: 0.7rem;
+}
+.ws-work {
+  gap: 0.9rem;
+}
+
+:where(.ws) .bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+:where(.ws) .bar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+:where(.ws) .bar-title strong {
+  font-size: 0.98rem;
+  color: var(--fg);
+}
+:where(.ws) .bar-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+:where(.ws) .bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:where(.ws) .btn-primary,
+:where(.ws) .btn-submit {
+  background: var(--accent);
+  color: #0b0d12;
+  border: none;
+  border-radius: 6px;
+  font-weight: 650;
+  cursor: pointer;
+}
+:where(.ws) .btn-primary {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.84rem;
+}
+:where(.ws) .btn-primary:hover {
+  filter: brightness(1.08);
+}
+:where(.ws) .btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 1rem;
+  font-size: 0.86rem;
+}
+:where(.ws) .btn-submit:disabled,
+:where(.ws) .btn-mini:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+:where(.ws) .btn-filter,
+:where(.ws) .btn-mini {
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+:where(.ws) .btn-filter {
+  border-radius: 6px;
+  padding: 0.38rem 0.72rem;
+  font-size: 0.8rem;
+}
+:where(.ws) .btn-filter.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:where(.ws) .btn-mini {
+  border-radius: 5px;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.75rem;
+}
+:where(.ws) .btn-ico {
+  margin-right: 0.3rem;
+}
+
+:where(.ws) .empty-state {
+  text-align: center;
+  padding: 1.8rem 1rem;
+  color: var(--muted);
+}
+:where(.ws) .empty-title {
+  font-size: 1.08rem;
+  font-weight: 650;
+  color: var(--fg);
+  margin: 0 0 0.4rem;
+}
+:where(.ws) .empty-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+:where(.ws) .banner {
+  padding: 0.55rem 0.8rem;
+  border-radius: 7px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+:where(.ws) .banner.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, var(--panel));
+}
+:where(.ws) .banner.wrong {
+  border-color: var(--wrong);
+  color: var(--wrong);
+  background: color-mix(in srgb, var(--wrong) 10%, var(--panel));
+}
+
+:where(.ws) .option-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+:where(.ws) .option-card:hover:where(:not(:disabled, .disabled)) {
+  border-color: var(--muted);
+}
+:where(.ws) .option-card.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+:where(.ws) .option-card.correct {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, var(--bg));
+}
+:where(.ws) .option-card.missed {
+  border-color: #f1c40f;
+  background: color-mix(in srgb, #f1c40f 12%, var(--bg));
+}
+:where(.ws) .option-card.wrong {
+  border-color: var(--wrong);
+  background: color-mix(in srgb, var(--wrong) 12%, var(--bg));
+}
+:where(.ws) .option-card:where(:disabled, .disabled) {
+  cursor: default;
+}
+:where(.ws) .option-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+:where(.ws) .key-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 5px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+:where(.ws) .option-card.selected .key-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0d12;
+}
+
+:where(.ws) .action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+:where(.ws) kbd {
+  font-family: inherit;
+  font-size: 0.74rem;
+  padding: 0.08rem 0.34rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+:where(.ws) .btn-submit kbd {
+  font-size: 0.72rem;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+/* Shared by the picture-based modules (cuisine, cocktail). */
+:where(.ws) .prompt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+:where(.ws) .prompt-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+:where(.ws) .ingredient-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+:where(.ws) .ing-pill {
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+  border: 1px solid var(--accent);
+  color: var(--fg);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+:where(.ws) .reveal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 22rem));
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.2rem;
+}
+:where(.ws) .photo-card {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+:where(.ws) .photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 17rem;
+  object-fit: contain;
+  display: block;
+  background: var(--panel-alt);
+}
+:where(.ws) .photo-fallback {
+  aspect-ratio: 4 / 3;
+  max-height: 17rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+:where(.ws) .photo-card figcaption {
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+:where(.ws) .cap-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}

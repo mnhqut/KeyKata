@@ -1,6 +1,6 @@
 <script lang="ts">
   import { fixNote, isFixed, type FixState } from './fix';
-  import InputLine from './InputLine.svelte';
+  import InputLine from '../../ui/InputLine.svelte';
   import Note from './Note.svelte';
   import Prompt from './Prompt.svelte';
   import { toSymbols } from './term';

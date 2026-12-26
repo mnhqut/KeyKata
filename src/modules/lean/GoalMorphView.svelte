@@ -1,5 +1,6 @@
 <script lang="ts">
   import { fade } from 'svelte/transition';
+  import InputLine from '../../ui/InputLine.svelte';
   import GoalCard from './GoalCard.svelte';
   import { flush } from './input';
   import { isOtherRoute, isSolved, parseGoal, type MorphState } from './model';
@@ -33,7 +34,7 @@
     </section>
   </div>
 {:else}
-  <pre class="source">{solved ? flush(morph.source) : morph.source}<span class="caret"></span></pre>
+  <InputLine text={solved ? flush(morph.source) : morph.source} />
   {#key solved}
     <div class="live" in:fade={{ duration: fadeMs }}>
       {#if solved}
@@ -86,18 +87,8 @@
     color: var(--ok);
     text-align: left;
   }
-  .source {
-    margin: 0 0 0.75rem;
-    font: 1.15rem ui-monospace, monospace;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .caret {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    vertical-align: text-bottom;
-    background: var(--accent);
+  .live {
+    margin-top: 0.75rem;
   }
   .note {
     margin: 0.75rem 0 0;

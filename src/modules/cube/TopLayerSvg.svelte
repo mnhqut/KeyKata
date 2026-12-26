@@ -97,8 +97,8 @@
     width: 112px;
     height: 112px;
     display: block;
-    background: #101216;
-    border: 1px solid #2e3340;
+    background: var(--bg);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 4px;
   }

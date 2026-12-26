@@ -20,3 +20,19 @@ export function applyLinearAlgebra(state: LinearAlgebraState, _input: KeyInput):
 
 export const matchesLinearAlgebra = (_state: LinearAlgebraState, _target: string) => false;
 export const isLinearAlgebraError = (_input: KeyInput, _after: LinearAlgebraState) => false;
+
+export interface GaussianDraft {
+  opKind: 'replace' | 'scale' | 'swap';
+  rowI: number;
+  rowJ: number;
+  coefText: string;
+  typedOp: string;
+  inputMode: 'buttons' | 'type';
+}
+
+export interface SimplexDraft {
+  enterCol: number;
+  leaveRow: number;
+  typed: string;
+  inputMode: 'buttons' | 'type';
+}
