@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { allModuleSummaries, type ModuleProgressSummary } from '../core/storage';
+  import { moduleSummaries, type ModuleProgressSummary } from '../core/storage';
   import type { SkillEntry } from '../modules';
 
   let {
@@ -60,7 +60,7 @@
   const totalAttempts = $derived([...stats.values()].reduce((acc, s) => acc + s.attempts, 0));
 
   onMount(async () => {
-    stats = await allModuleSummaries();
+    stats = await moduleSummaries(items.map((it) => it.id));
   });
 
   async function copyShareUrl(id: string, e: MouseEvent) {

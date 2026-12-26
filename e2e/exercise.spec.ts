@@ -398,3 +398,30 @@ test('manipulation: Spot the Tactics, 1-click definition, and Manipulation vs. B
   await page.keyboard.press('1');
   await expect(page.locator('.judge-explain')).toBeVisible();
 });
+
+test('attempt log from the previous database version is upgraded and counted on the Home Hub', async ({ page }) => {
+  await page.route('**/blank', (route) => route.fulfill({ contentType: 'text/html', body: '' }));
+  await page.goto('/blank');
+  await page.evaluate(async () => {
+    // Dexie stores version 2 as native version 20.
+    const open = indexedDB.open('keykata', 20);
+    open.onupgradeneeded = () => {
+      const store = open.result.createObjectStore('attempts', { keyPath: 'id', autoIncrement: true });
+      for (const index of ['itemId', 'module', 'sessionId', 'tDone']) store.createIndex(index, index);
+      const row = { itemId: 'x', sessionId: 's', tDone: 1, errors: 0, keystrokes: [] };
+      store.add({ ...row, module: 'cuisine-match' });
+      store.add({ ...row, module: 'cuisine-match' });
+      store.add({ ...row, module: 'cuisine-match', errors: 2 });
+      store.add(row); // no module: counts as editor-text
+    };
+    await new Promise((resolve) => (open.onsuccess = resolve));
+    open.result.close();
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'KeyKata', exact: true }).click();
+  const hub = page.locator('.hub');
+  await expect(hub.locator('.skill-row', { hasText: 'Find the Dishes' }).locator('.stat-pill')).toHaveText('3 · 67%');
+  await expect(hub.locator('.skill-row', { hasText: 'Text editing' }).locator('.stat-pill')).toHaveText('1 · 100%');
+  await expect(hub.locator('.hub-total')).toHaveText('Lifetime: 4 completed items');
+});

@@ -8,6 +8,15 @@ class KeyKataDB extends Dexie {
     super('keykata');
     this.version(1).stores({ attempts: '++id, itemId, sessionId, tDone' });
     this.version(2).stores({ attempts: '++id, itemId, module, sessionId, tDone' });
+    // A row without a module would be missing from the module indexes; such rows count as editor-text.
+    this.version(3)
+      .stores({ attempts: '++id, itemId, module, sessionId, tDone, [module+errors]' })
+      .upgrade((tx) =>
+        tx
+          .table<Attempt>('attempts')
+          .filter((a) => a.module === undefined)
+          .modify({ module: 'editor-text' }),
+      );
   }
 }
 
@@ -27,7 +36,10 @@ export async function exportAttempts(): Promise<Blob> {
 
 /** Re-adds exported rows under new ids, skipping rows already present (same session + item + finish time). */
 export async function importAttempts(json: string): Promise<number> {
-  const rows = (JSON.parse(json) as Attempt[]).map(({ id: _id, ...row }) => row);
+  const rows = (JSON.parse(json) as Attempt[]).map(({ id: _id, ...row }) => ({
+    ...row,
+    module: row.module ?? 'editor-text',
+  }));
   const existing = new Set((await db.attempts.toArray()).map((a) => `${a.sessionId}|${a.itemId}|${a.tDone}`));
   const fresh = rows.filter((a) => !existing.has(`${a.sessionId}|${a.itemId}|${a.tDone}`));
   await db.attempts.bulkAdd(fresh);
@@ -80,21 +92,23 @@ export interface ModuleProgressSummary {
   clean: number;
 }
 
-/** Aggregates lifetime attempt counts and clean-solve counts per skill ID from IndexedDB. */
-export async function allModuleSummaries(): Promise<Map<string, ModuleProgressSummary>> {
-  const map = new Map<string, ModuleProgressSummary>();
-  if (typeof indexedDB === 'undefined') return map;
+/** Lifetime attempt and clean-solve counts of the given skills. Counts index entries only, so it stays fast on a long log. */
+export async function moduleSummaries(modules: readonly string[]): Promise<Map<string, ModuleProgressSummary>> {
+  if (typeof indexedDB === 'undefined') return new Map();
   try {
-    const all = await db.attempts.toArray();
-    for (const a of all) {
-      const mod = a.module ?? 'editor-text';
-      const entry = map.get(mod) ?? { attempts: 0, clean: 0 };
-      entry.attempts += 1;
-      if (a.errors === 0) entry.clean += 1;
-      map.set(mod, entry);
-    }
+    const entries = await db.transaction('r', db.attempts, () =>
+      Promise.all(
+        modules.map(async (module): Promise<[string, ModuleProgressSummary]> => {
+          const [attempts, clean] = await Promise.all([
+            db.attempts.where({ module }).count(),
+            db.attempts.where({ module, errors: 0 }).count(),
+          ]);
+          return [module, { attempts, clean }];
+        }),
+      ),
+    );
+    return new Map(entries);
   } catch {
-    // ignore
+    return new Map(); // the hub works without progress numbers
   }
-  return map;
 }
